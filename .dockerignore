@@ -1,0 +1,39 @@
+# Docker build context exclusions for the PQ KEM TLS benchmark platform.
+# Keep the image reproducible and free of local build artifacts, benchmark
+# results, logs and secrets. Tests fixtures and configs ARE kept.
+
+# Local build outputs / toolchain scratch
+build/
+third_party/
+dist/
+*.o
+*.a
+*.so
+*.so.*
+
+# Local benchmark results and logs: never bake generated data or test certs
+# into the image. Results are produced at runtime (bind-mount results/).
+results/
+logs/
+patches/
+
+# VCS / editor / OS noise
+.git/
+.gitignore
+.dockerignore
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python caches and virtualenvs
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/

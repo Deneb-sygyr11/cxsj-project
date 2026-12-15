@@ -1,0 +1,1 @@
+kem_bench: algorithm=Classic-McEliece-348864f pk=261120 sk=6452 ct=128 ss=32 mode=memory_probe

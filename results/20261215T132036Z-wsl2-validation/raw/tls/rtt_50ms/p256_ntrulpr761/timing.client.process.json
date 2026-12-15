@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "record_type": "process",
+  "benchmark": "tls",
+  "role": "client",
+  "run_id": "20261215T132036Z-wsl2-validation",
+  "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+  "environment_class": "wsl2",
+  "tool_version": "1.0.0",
+  "program": "tls_bench",
+  "pid": 22137,
+  "argv": ["/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench", "client", "--cert", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem", "--host", "10.200.0.1", "--port", "34551", "--handshakes", "15", "--warmup", "2", "--timeout-ms", "5000", "--jsonl", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_ntrulpr761/timing.client.jsonl", "--process-json", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_ntrulpr761/timing.client.process.json", "--group", "p256_ntrulpr761", "--algorithm", "ntrulpr761", "--family", "lattice", "--category", "hybrid", "--classical-component", "P-256", "--run-id", "20261215T132036Z-wsl2-validation", "--profile", "oqs-3.2.0-alpha2__oqsprov-0.4.0", "--environment-class", "wsl2", "--tool-version", "1.0.0", "--scenario", "rtt_50ms", "--provider-path", "/opt/pqbench/oqs-provider-0.4.0/lib", "--allow-subnet", "10.200.0.0/24", "--rss-trace"],
+  "started_utc": "2026-12-15T13:30:08Z",
+  "finished_utc": "2026-12-15T13:30:10Z",
+  "rss": {
+    "baseline_kib": 8228,
+    "peak_kib": 9576,
+    "end_kib": 9576,
+    "delta_peak_kib": 1348,
+    "delta_end_kib": 1348,
+    "source": "procfs_vmrss+procfs_vmhwm",
+    "valid": true
+  },
+  "cpu": {
+    "user_ns": 24223000,
+    "sys_ns": 4278000,
+    "total_ns": 28500354
+  },
+  "affinity": {"cpus": "2", "count": 1},
+  "memory_hook": {"loaded": false, "semantics": "LD_PRELOAD libmemcount; glibc usable heap bytes; single-threaded; see docs/METHODOLOGY.md"},
+  "status": "ok",
+  "exit_code": 0,
+  "error": null,
+  "details": {"role":"client","group":"p256_ntrulpr761","expected_group":"p256_ntrulpr761","scenario":"rtt_50ms","algorithm":"ntrulpr761","family":"lattice","category":"hybrid","classical_component":"P-256","handshakes":15,"warmup":2,"total_connections":17,"completed_connections":17,"ok_connections":17,"failed_connections":0,"timeout_ms":5000,"idle_timeout_ms":null,"status_counts":{"ok":17},"first_error":null,"first_failure_connection":null,"host":"10.200.0.1","port":34551,"target_addr":"10.200.0.1:34551","provider_path":"/opt/pqbench/oqs-provider-0.4.0/lib","providers":["default","oqsprovider"],"openssl_version":"OpenSSL 3.2.0-alpha2 28 Sep 2023","cert_path":"/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem","cert_sha256":"c256ab6bd07e8b704e6efedf8451f31e6bfdb7cfefb2d9833a2bdf7b5d1c6497","key_path":null,"cipher_suite":"TLS_AES_128_GCM_SHA256","sigalg":"ecdsa_secp256r1_sha256","min_tls_version":"TLSv1.3","max_tls_version":"TLSv1.3","bytes_scope":"wire","memory_probe":false,"memory_hook_loaded":false,"rss_trace":true,"timing_instrumented":false,"expected_group_known":true,"expected_group_wire_id":12099,"expected_group_nid":16789315,"exit_code":0,"rss_valid":true}
+}

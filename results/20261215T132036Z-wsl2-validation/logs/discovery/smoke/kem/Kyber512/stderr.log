@@ -1,0 +1,1 @@
+kem_bench: algorithm=Kyber512 pk=800 sk=1632 ct=768 ss=32 mode=self_test

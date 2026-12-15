@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:25:30Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 35529 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p256_lightsaber/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p256_lightsaber/timing.client.process.json --group p256_lightsaber --algorithm LightSaber-KEM --family lattice --category hybrid --classical-component P-256 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=p256_lightsaber host=127.0.0.1 port=35529 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.081ms dur=3.504ms cpu=2.101ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=24
+tls_bench client: conn=1 ok tcp=0.058ms dur=2.188ms cpu=0.981ms wire_in=1645 wire_out=932 ch=863/msg=2445 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=19
+tls_bench client: conn=2 ok tcp=0.065ms dur=1.559ms cpu=0.894ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=21
+tls_bench client: conn=3 ok tcp=0.049ms dur=1.597ms cpu=0.949ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=17
+tls_bench client: conn=4 ok tcp=0.067ms dur=1.718ms cpu=1.004ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=23
+tls_bench client: conn=5 ok tcp=0.067ms dur=1.666ms cpu=0.935ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=19
+tls_bench client: conn=6 ok tcp=0.079ms dur=1.851ms cpu=1.109ms wire_in=1645 wire_out=932 ch=863/msg=2445 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=27
+tls_bench client: conn=7 ok tcp=0.064ms dur=1.532ms cpu=0.893ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=21
+tls_bench client: conn=8 ok tcp=0.054ms dur=1.851ms cpu=1.232ms wire_in=1647 wire_out=932 ch=863/msg=2447 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=18
+tls_bench client: conn=9 ok tcp=0.074ms dur=1.737ms cpu=1.021ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=29
+tls_bench client: conn=10 ok tcp=0.078ms dur=1.536ms cpu=0.885ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=19
+tls_bench client: conn=11 ok tcp=0.106ms dur=1.875ms cpu=1.148ms wire_in=1645 wire_out=932 ch=863/msg=2445 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=32
+tls_bench client: conn=12 ok tcp=0.096ms dur=2.059ms cpu=1.063ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=30
+tls_bench client: conn=13 ok tcp=0.093ms dur=1.981ms cpu=1.033ms wire_in=1645 wire_out=932 ch=863/msg=2445 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=26
+tls_bench client: conn=14 ok tcp=0.081ms dur=2.686ms cpu=1.574ms wire_in=1647 wire_out=932 ch=863/msg=2447 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=28
+tls_bench client: conn=15 ok tcp=0.061ms dur=1.635ms cpu=0.955ms wire_in=1646 wire_out=932 ch=863/msg=2446 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=20
+tls_bench client: conn=16 ok tcp=0.064ms dur=1.818ms cpu=1.100ms wire_in=1645 wire_out=932 ch=863/msg=2445 key_shares=1/1 group=p256_lightsaber segs=3/5 rtt_us=21
+tls_bench client: OK 17/17 connections (group=p256_lightsaber)

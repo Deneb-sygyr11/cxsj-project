@@ -1,0 +1,70 @@
+=== OpenSSL: actual Configure arguments (configdata.pm perlargv) ===
+    "perlargv" => [
+        "linux-x86_64",
+        "--prefix=/opt/pqbench/openssl-3.2.0-alpha2",
+        "--openssldir=/opt/pqbench/openssl-3.2.0-alpha2/ssl",
+        "shared",
+        "no-docs",
+        "no-tests",
+        "-Wl,-rpath,/opt/pqbench/openssl-3.2.0-alpha2/lib"
+    ],
+    "perlenv" => {
+
+=== OpenSSL: actual resolved options (configdata.pm) ===
+    "openssldir" => "/opt/pqbench/openssl-3.2.0-alpha2/ssl",
+    "options" => "--prefix=/opt/pqbench/openssl-3.2.0-alpha2 --openssldir=/opt/pqbench/openssl-3.2.0-alpha2/ssl enable-shared -Wl,-rpath,/opt/pqbench/openssl-3.2.0-alpha2/lib no-acvp-tests no-asan no-brotli no-brotli-dynamic no-buildtest-c++ no-crypto-mdebug no-crypto-mdebug-backtrace no-devcryptoeng no-docs no-ec_nistp_64_gcc_128 no-egd no-external-tests no-fips no-fips-securitychecks no-fuzz-afl no-fuzz-libfuzzer no-ktls no-md2 no-msan no-rc5 no-sctp no-ssl3 no-ssl3-method no-tests no-tfo no-trace no-ubsan no-unit-test no-uplink no-weak-ssl-ciphers no-winstore no-zlib no-zlib-dynamic no-zstd no-zstd-dynamic",
+    "patch" => "0",
+
+=== OpenSSL: scripted Configure arguments (scripts/build_toolchain.sh) ===
+perl <src>/Configure linux-x86_64 --prefix=<prefix>/openssl-3.2.0-alpha2 --openssldir=<prefix>/openssl-3.2.0-alpha2/ssl --libdir=lib64 shared no-docs no-tests -Wl,-rpath,<prefix>/openssl-3.2.0-alpha2/lib64
+Followed by: make -j20 ; make install_sw install_ssldirs
+Note: the original (lead) build used -Wl,-rpath,.../lib while libs install to lib64; the reproducible script uses .../lib64.
+
+=== liboqs: CMakeCache options (actual build /home/sygyr11/pqbench/build/liboqs-0.7.2) ===
+BUILD_SHARED_LIBS:UNINITIALIZED=ON
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_BUILD_WITH_INSTALL_RPATH:UNINITIALIZED=ON
+CMAKE_C_COMPILER_LAUNCHER:UNINITIALIZED=/home/sygyr11/pqbench/build/gcc-compat-wrapper.sh
+CMAKE_INSTALL_LIBDIR:PATH=lib
+CMAKE_INSTALL_PREFIX:PATH=/opt/pqbench/liboqs-0.7.2
+CMAKE_INSTALL_RPATH:UNINITIALIZED=/opt/pqbench/openssl-3.2.0-alpha2/lib64
+OPENSSL_ROOT_DIR:UNINITIALIZED=/opt/pqbench/openssl-3.2.0-alpha2
+OQS_BUILD_ONLY_LIB:BOOL=ON
+OQS_DIST_BUILD:BOOL=OFF
+OQS_OPT_TARGET:STRING=auto
+OQS_USE_OPENSSL:BOOL=ON
+
+=== liboqs: compile flags (first FLAGS line in build.ninja) ===
+  FLAGS = -O3 -DNDEBUG -std=gnu11 -fPIC -fvisibility=hidden -march=native -Werror -Wall -Wextra -Wpedantic -Wstrict-prototypes -Wshadow -Wformat=2 -Wfloat-equal -Wwrite-strings -O3 -fomit-frame-pointer -fdata-sections -ffunction-sections -Wl,--gc-sections
+
+=== liboqs: GCC 13 compiler launcher (actual build) ===
+#!/bin/sh
+# Compatibility wrapper for liboqs 0.7.2 built with GCC 13.
+# liboqs compiles with -Werror; GCC 13 added -Wenum-int-mismatch and flags
+# FrodoKEM's int-returning wrappers vs OQS_STATUS declarations. Appending
+# -Wno-enum-int-mismatch after all compiler flags keeps -Werror active for
+# every other diagnostic without patching liboqs sources.
+exec "$@" -Wno-enum-int-mismatch
+
+=== oqs-provider: CMakeCache options (actual build /home/sygyr11/pqbench/build/oqs-provider-0.4.0) ===
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_BUILD_WITH_INSTALL_RPATH:UNINITIALIZED=ON
+CMAKE_INSTALL_RPATH:UNINITIALIZED=/opt/pqbench/liboqs-0.7.2/lib;/opt/pqbench/openssl-3.2.0-alpha2/lib64
+CMAKE_PREFIX_PATH:UNINITIALIZED=/opt/pqbench/openssl-3.2.0-alpha2;/opt/pqbench/liboqs-0.7.2
+OPENSSL_BLDTOP:UNINITIALIZED=/home/sygyr11/pqbench/src/openssl
+OPENSSL_ROOT_DIR:UNINITIALIZED=/opt/pqbench/openssl-3.2.0-alpha2
+liboqs_DIR:UNINITIALIZED=/opt/pqbench/liboqs-0.7.2/lib/cmake/liboqs
+
+=== oqs-provider: scripted CMake arguments ===
+cmake -S <src>/oqs-provider-0.4.0 -B <build>/oqs-provider-0.4.0 -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENSSL_ROOT_DIR=<prefix>/openssl-3.2.0-alpha2 -DCMAKE_PREFIX_PATH=<prefix>/openssl-3.2.0-alpha2;<prefix>/liboqs-0.7.2 -Dliboqs_DIR=<prefix>/liboqs-0.7.2/lib/cmake/liboqs -DCMAKE_INSTALL_RPATH=<prefix>/liboqs-0.7.2/lib;<prefix>/openssl-3.2.0-alpha2/lib64 -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DOPENSSL_BLDTOP=/nonexistent-pqbench-openssl-test-tree
+Build target: oqsprovider; then manual install copy to provider/lib and openssl/lib64/ossl-modules.
+
+=== Tarball SHA256 (verified) ===
+8432209a3dc7d96af03460fc161676c89e14fca5aaa588a272eb43992b53de76  liboqs-0.7.2.tar.gz
+acc5b9bf577a989543301a584df9d1c235004157bc90b5e69b4d74b4dbee0411  openssl-3.2.0-alpha2.tar.gz
+ffe0510fd5b41395cbaa80765b6fb06fb87e11fa7339cd65543c39b96292e883  oqs-provider-0.4.0.tar.gz
+
+=== Source commits/tags ===
+openssl: commit=1e6b4baf546f46211e4f5c389c961d9878bbd198 tag=openssl-3.2.0-alpha2
+liboqs-0.7.2: commit=ea44f391fd8f43dad6d42026e5c631f82e561a5a tag=0.7.2
+oqs-provider-0.4.0: commit=3f3d8a8cf331c73a26fe93a598273997cb54eb4f tag=0.4.0

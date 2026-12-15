@@ -1,0 +1,1 @@
+kem_bench: algorithm=NTRU-HPS-2048-677 pk=930 sk=1234 ct=930 ss=32 mode=memory_probe

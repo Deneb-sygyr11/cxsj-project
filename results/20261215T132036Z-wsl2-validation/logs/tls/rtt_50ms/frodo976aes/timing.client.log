@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:50Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 39397 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/frodo976aes/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/frodo976aes/timing.client.process.json --group frodo976aes --algorithm FrodoKEM-976-AES --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=frodo976aes host=10.200.0.1 port=39397 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.110ms dur=158.955ms cpu=1.924ms wire_in=16588 wire_out=15827 ch=15758/msg=32283 key_shares=1/1 group=frodo976aes segs=17/20 rtt_us=50160
+tls_bench client: conn=1 ok tcp=52.084ms dur=158.517ms cpu=1.629ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50176
+tls_bench client: conn=2 ok tcp=52.063ms dur=158.330ms cpu=1.531ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50115
+tls_bench client: conn=3 ok tcp=51.983ms dur=158.571ms cpu=1.543ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50142
+tls_bench client: conn=4 ok tcp=52.027ms dur=158.209ms cpu=1.540ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50148
+tls_bench client: conn=5 ok tcp=51.919ms dur=158.269ms cpu=1.533ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50077
+tls_bench client: conn=6 ok tcp=51.970ms dur=158.824ms cpu=1.498ms wire_in=16590 wire_out=15827 ch=15758/msg=32285 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50191
+tls_bench client: conn=7 ok tcp=51.985ms dur=158.390ms cpu=1.543ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50084
+tls_bench client: conn=8 ok tcp=52.016ms dur=158.503ms cpu=1.628ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50080
+tls_bench client: conn=9 ok tcp=51.961ms dur=158.332ms cpu=1.529ms wire_in=16590 wire_out=15827 ch=15758/msg=32285 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50086
+tls_bench client: conn=10 ok tcp=52.030ms dur=158.681ms cpu=1.551ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50141
+tls_bench client: conn=11 ok tcp=52.179ms dur=158.890ms cpu=1.688ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50203
+tls_bench client: conn=12 ok tcp=52.169ms dur=158.753ms cpu=1.687ms wire_in=16588 wire_out=15827 ch=15758/msg=32283 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50147
+tls_bench client: conn=13 ok tcp=51.991ms dur=158.531ms cpu=1.528ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50104
+tls_bench client: conn=14 ok tcp=52.182ms dur=158.443ms cpu=1.595ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50178
+tls_bench client: conn=15 ok tcp=51.986ms dur=158.750ms cpu=1.631ms wire_in=16589 wire_out=15827 ch=15758/msg=32284 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50135
+tls_bench client: conn=16 ok tcp=51.998ms dur=158.551ms cpu=1.489ms wire_in=16590 wire_out=15827 ch=15758/msg=32285 key_shares=1/1 group=frodo976aes segs=19/20 rtt_us=50096
+tls_bench client: OK 17/17 connections (group=frodo976aes)

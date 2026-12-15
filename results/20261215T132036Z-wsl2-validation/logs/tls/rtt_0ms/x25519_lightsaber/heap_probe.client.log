@@ -1,0 +1,9 @@
+# started_utc=2026-12-15T13:26:53Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 46593 --handshakes 3 --warmup 1 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_lightsaber/heap_probe.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_lightsaber/heap_probe.client.process.json --group x25519_lightsaber --algorithm LightSaber-KEM --family lattice --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace --memory-probe
+tls_bench client: group=x25519_lightsaber host=127.0.0.1 port=46593 handshakes=3 warmup=1 timeout_ms=5000 memory_probe=1 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.066ms dur=1.369ms cpu=0.756ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=3/5 rtt_us=22
+tls_bench client: conn=1 ok tcp=0.069ms dur=0.904ms cpu=0.569ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=3/5 rtt_us=24
+tls_bench client: conn=2 ok tcp=0.053ms dur=0.833ms cpu=0.509ms wire_in=1611 wire_out=899 ch=830/msg=2378 key_shares=1/1 group=x25519_lightsaber segs=3/5 rtt_us=16
+tls_bench client: conn=3 ok tcp=0.027ms dur=0.726ms cpu=0.436ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=3/5 rtt_us=9
+tls_bench client: OK 4/4 connections (group=x25519_lightsaber)

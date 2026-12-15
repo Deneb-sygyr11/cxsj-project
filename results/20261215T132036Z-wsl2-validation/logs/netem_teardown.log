@@ -1,0 +1,5 @@
+# command: bash /mnt/d/肥鱼工作区/pq-kem-tls-bench/scripts/netem_env.sh teardown --server-ns pqb-srv --client-ns pqb-cli --server-veth pqb-srv0 --client-veth pqb-cli0
+# exit_code=0
+# finished_utc=2026-12-15T13:32:41Z
+OK netem teardown: namespaces pqb-srv/pqb-cli removed
+

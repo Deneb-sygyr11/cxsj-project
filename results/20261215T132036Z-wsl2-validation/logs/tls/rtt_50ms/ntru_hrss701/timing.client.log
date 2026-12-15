@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:29:43Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 44433 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/ntru_hrss701/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/ntru_hrss701/timing.client.process.json --group ntru_hrss701 --algorithm NTRU-HRSS-701 --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=ntru_hrss701 host=10.200.0.1 port=44433 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=51.871ms dur=53.366ms cpu=0.981ms wire_in=1984 wire_out=1333 ch=1264/msg=3185 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50125
+tls_bench client: conn=1 ok tcp=51.834ms dur=52.768ms cpu=0.710ms wire_in=1983 wire_out=1333 ch=1264/msg=3184 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50101
+tls_bench client: conn=2 ok tcp=51.871ms dur=53.147ms cpu=0.793ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50107
+tls_bench client: conn=3 ok tcp=51.913ms dur=52.713ms cpu=0.686ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50136
+tls_bench client: conn=4 ok tcp=51.859ms dur=52.666ms cpu=0.619ms wire_in=1983 wire_out=1333 ch=1264/msg=3184 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50072
+tls_bench client: conn=5 ok tcp=51.874ms dur=53.059ms cpu=0.656ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50086
+tls_bench client: conn=6 ok tcp=51.798ms dur=52.824ms cpu=0.664ms wire_in=1984 wire_out=1333 ch=1264/msg=3185 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50068
+tls_bench client: conn=7 ok tcp=51.816ms dur=52.787ms cpu=0.696ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50073
+tls_bench client: conn=8 ok tcp=51.843ms dur=53.332ms cpu=0.696ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50122
+tls_bench client: conn=9 ok tcp=51.897ms dur=52.841ms cpu=0.760ms wire_in=1983 wire_out=1333 ch=1264/msg=3184 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50118
+tls_bench client: conn=10 ok tcp=51.842ms dur=52.699ms cpu=0.715ms wire_in=1983 wire_out=1333 ch=1264/msg=3184 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50074
+tls_bench client: conn=11 ok tcp=51.815ms dur=52.838ms cpu=0.759ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50085
+tls_bench client: conn=12 ok tcp=51.899ms dur=52.731ms cpu=0.636ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50085
+tls_bench client: conn=13 ok tcp=51.887ms dur=52.742ms cpu=0.652ms wire_in=1984 wire_out=1333 ch=1264/msg=3185 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50122
+tls_bench client: conn=14 ok tcp=51.828ms dur=52.798ms cpu=0.700ms wire_in=1984 wire_out=1333 ch=1264/msg=3185 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50087
+tls_bench client: conn=15 ok tcp=51.813ms dur=53.110ms cpu=0.708ms wire_in=1982 wire_out=1333 ch=1264/msg=3183 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50086
+tls_bench client: conn=16 ok tcp=51.923ms dur=53.502ms cpu=0.803ms wire_in=1984 wire_out=1333 ch=1264/msg=3185 key_shares=1/1 group=ntru_hrss701 segs=4/5 rtt_us=50184
+tls_bench client: OK 17/17 connections (group=ntru_hrss701)

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:28:35Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 41471 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_kyber512/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_kyber512/timing.client.process.json --group x25519_kyber512 --algorithm Kyber512 --family lattice --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=x25519_kyber512 host=10.200.0.1 port=41471 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.049ms dur=53.705ms cpu=0.898ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50161
+tls_bench client: conn=1 ok tcp=51.972ms dur=52.911ms cpu=0.650ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50071
+tls_bench client: conn=2 ok tcp=52.039ms dur=52.952ms cpu=0.757ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50085
+tls_bench client: conn=3 ok tcp=51.942ms dur=53.149ms cpu=0.623ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50064
+tls_bench client: conn=4 ok tcp=52.005ms dur=52.901ms cpu=0.615ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50097
+tls_bench client: conn=5 ok tcp=52.104ms dur=52.891ms cpu=0.689ms wire_in=1646 wire_out=1027 ch=958/msg=2541 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50168
+tls_bench client: conn=6 ok tcp=52.098ms dur=53.012ms cpu=0.785ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50152
+tls_bench client: conn=7 ok tcp=51.967ms dur=52.988ms cpu=0.643ms wire_in=1646 wire_out=1027 ch=958/msg=2541 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50080
+tls_bench client: conn=8 ok tcp=51.971ms dur=52.920ms cpu=0.689ms wire_in=1644 wire_out=1027 ch=958/msg=2539 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50069
+tls_bench client: conn=9 ok tcp=51.964ms dur=52.886ms cpu=0.673ms wire_in=1646 wire_out=1027 ch=958/msg=2541 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50078
+tls_bench client: conn=10 ok tcp=52.261ms dur=52.901ms cpu=0.684ms wire_in=1646 wire_out=1027 ch=958/msg=2541 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50314
+tls_bench client: conn=11 ok tcp=52.049ms dur=52.949ms cpu=0.646ms wire_in=1644 wire_out=1027 ch=958/msg=2539 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50107
+tls_bench client: conn=12 ok tcp=52.603ms dur=52.935ms cpu=0.683ms wire_in=1645 wire_out=1027 ch=958/msg=2540 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50634
+tls_bench client: conn=13 ok tcp=51.961ms dur=52.846ms cpu=0.621ms wire_in=1644 wire_out=1027 ch=958/msg=2539 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50086
+tls_bench client: conn=14 ok tcp=52.020ms dur=53.260ms cpu=0.885ms wire_in=1644 wire_out=1027 ch=958/msg=2539 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50138
+tls_bench client: conn=15 ok tcp=51.971ms dur=52.854ms cpu=0.636ms wire_in=1644 wire_out=1027 ch=958/msg=2539 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50079
+tls_bench client: conn=16 ok tcp=52.002ms dur=52.917ms cpu=0.682ms wire_in=1646 wire_out=1027 ch=958/msg=2541 key_shares=1/1 group=x25519_kyber512 segs=4/5 rtt_us=50080
+tls_bench client: OK 17/17 connections (group=x25519_kyber512)

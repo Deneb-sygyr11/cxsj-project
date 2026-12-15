@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:19Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 39669 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/firesaber/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/firesaber/timing.client.process.json --group firesaber --algorithm FireSaber-KEM --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=firesaber host=10.200.0.1 port=39669 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.124ms dur=53.217ms cpu=0.867ms wire_in=2318 wire_out=1507 ch=1438/msg=3693 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50195
+tls_bench client: conn=1 ok tcp=51.989ms dur=52.744ms cpu=0.608ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50085
+tls_bench client: conn=2 ok tcp=51.962ms dur=52.889ms cpu=0.625ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50086
+tls_bench client: conn=3 ok tcp=51.937ms dur=52.989ms cpu=0.537ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50094
+tls_bench client: conn=4 ok tcp=51.954ms dur=52.885ms cpu=0.608ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50083
+tls_bench client: conn=5 ok tcp=51.996ms dur=52.958ms cpu=0.653ms wire_in=2318 wire_out=1507 ch=1438/msg=3693 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50129
+tls_bench client: conn=6 ok tcp=51.965ms dur=52.802ms cpu=0.610ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50088
+tls_bench client: conn=7 ok tcp=51.971ms dur=52.828ms cpu=0.739ms wire_in=2316 wire_out=1507 ch=1438/msg=3691 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50081
+tls_bench client: conn=8 ok tcp=52.016ms dur=52.770ms cpu=0.639ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50146
+tls_bench client: conn=9 ok tcp=51.943ms dur=52.961ms cpu=0.724ms wire_in=2318 wire_out=1507 ch=1438/msg=3693 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50092
+tls_bench client: conn=10 ok tcp=51.997ms dur=52.749ms cpu=0.584ms wire_in=2316 wire_out=1507 ch=1438/msg=3691 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50098
+tls_bench client: conn=11 ok tcp=52.083ms dur=52.740ms cpu=0.627ms wire_in=2318 wire_out=1507 ch=1438/msg=3693 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50189
+tls_bench client: conn=12 ok tcp=52.015ms dur=52.829ms cpu=0.562ms wire_in=2318 wire_out=1507 ch=1438/msg=3693 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50123
+tls_bench client: conn=13 ok tcp=51.953ms dur=53.191ms cpu=1.040ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50103
+tls_bench client: conn=14 ok tcp=51.982ms dur=52.875ms cpu=0.622ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50123
+tls_bench client: conn=15 ok tcp=51.937ms dur=52.811ms cpu=0.579ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50087
+tls_bench client: conn=16 ok tcp=51.979ms dur=52.807ms cpu=0.588ms wire_in=2317 wire_out=1507 ch=1438/msg=3692 key_shares=1/1 group=firesaber segs=4/5 rtt_us=50109
+tls_bench client: OK 17/17 connections (group=firesaber)

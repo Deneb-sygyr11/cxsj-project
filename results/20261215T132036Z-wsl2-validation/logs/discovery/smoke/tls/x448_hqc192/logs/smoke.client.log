@@ -1,0 +1,6 @@
+# started_utc=2026-12-15T13:21:18Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/cert.pem --host 127.0.0.1 --port 33753 --handshakes 1 --warmup 0 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/x448_hqc192/raw/smoke.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/x448_hqc192/raw/smoke.client.process.json --group x448_hqc192 --algorithm HQC-192 --family code --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation-smoke --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib
+tls_bench client: group=x448_hqc192 host=127.0.0.1 port=33753 handshakes=1 warmup=0 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.064ms dur=2.170ms cpu=1.292ms wire_in=9928 wire_out=4773 ch=4704/msg=14569 key_shares=1/1 group=x448_hqc192 segs=4/6 rtt_us=20
+tls_bench client: OK 1/1 connections (group=x448_hqc192)

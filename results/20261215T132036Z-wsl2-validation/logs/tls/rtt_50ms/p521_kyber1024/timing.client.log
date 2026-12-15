@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:28:50Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 36315 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_kyber1024/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_kyber1024/timing.client.process.json --group p521_kyber1024 --algorithm Kyber1024 --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p521_kyber1024 host=10.200.0.1 port=36315 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.773ms dur=63.064ms cpu=4.891ms wire_in=2547 wire_out=1896 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50133
+tls_bench client: conn=1 ok tcp=52.791ms dur=60.711ms cpu=3.826ms wire_in=2547 wire_out=1896 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50170
+tls_bench client: conn=2 ok tcp=52.761ms dur=60.857ms cpu=3.820ms wire_in=2547 wire_out=1896 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50132
+tls_bench client: conn=3 ok tcp=52.638ms dur=60.883ms cpu=3.944ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50056
+tls_bench client: conn=4 ok tcp=52.655ms dur=61.053ms cpu=4.215ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50091
+tls_bench client: conn=5 ok tcp=52.795ms dur=61.070ms cpu=4.092ms wire_in=2547 wire_out=1896 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50186
+tls_bench client: conn=6 ok tcp=52.814ms dur=60.596ms cpu=3.737ms wire_in=2545 wire_out=1896 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50169
+tls_bench client: conn=7 ok tcp=52.683ms dur=64.028ms cpu=3.977ms wire_in=2545 wire_out=1896 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50076
+tls_bench client: conn=8 ok tcp=52.673ms dur=60.592ms cpu=3.690ms wire_in=2545 wire_out=1896 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50097
+tls_bench client: conn=9 ok tcp=52.665ms dur=60.420ms cpu=3.614ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50075
+tls_bench client: conn=10 ok tcp=52.707ms dur=60.937ms cpu=4.076ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50104
+tls_bench client: conn=11 ok tcp=52.664ms dur=60.922ms cpu=3.866ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50080
+tls_bench client: conn=12 ok tcp=52.695ms dur=61.118ms cpu=3.927ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50061
+tls_bench client: conn=13 ok tcp=52.815ms dur=61.353ms cpu=4.218ms wire_in=2546 wire_out=1896 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50193
+tls_bench client: conn=14 ok tcp=52.659ms dur=60.596ms cpu=3.731ms wire_in=2547 wire_out=1896 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50073
+tls_bench client: conn=15 ok tcp=52.635ms dur=60.838ms cpu=3.762ms wire_in=2545 wire_out=1896 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50068
+tls_bench client: conn=16 ok tcp=52.655ms dur=60.925ms cpu=3.865ms wire_in=2545 wire_out=1896 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024 segs=4/6 rtt_us=50052
+tls_bench client: OK 17/17 connections (group=p521_kyber1024)

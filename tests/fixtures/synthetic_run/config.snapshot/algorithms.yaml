@@ -1,0 +1,203 @@
+schema_version: '1.0'
+generated_at_utc: '2026-01-01T00:00:00Z'
+generated_by: tests/fixtures/generate.py (SYNTHETIC fixture inventory)
+profile: oqs-3.2.0-alpha2__oqsprov-0.4.0
+environment_class: wsl2
+baselines:
+- group: x25519
+  algorithm: X25519
+  family: classical
+  category: baseline
+  classical_component: X25519
+  primary: true
+  configured: true
+- group: P-256
+  algorithm: P-256
+  family: classical
+  category: baseline
+  classical_component: P-256
+  primary: false
+  configured: true
+primary_baseline: x25519
+kems:
+  Kyber768:
+    name: Kyber768
+    algorithm: Kyber768
+    family: lattice
+    category: pure_pq
+    parameter_set: Kyber768
+    security_bits: 192
+    nist_level: 3
+    provider: oqsprovider
+    tls_name: kyber768
+    tls_groups:
+    - kyber768
+    - p384_kyber768
+    tls_status: exposed
+    sizes:
+      public_key_bytes: 1184
+      secret_key_bytes: 2400
+      ciphertext_bytes: 1088
+      shared_secret_bytes: 32
+    discovered: true
+    status: ok
+    benchmark: true
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+  HQC-128:
+    name: HQC-128
+    algorithm: HQC-128
+    family: code
+    category: pure_pq
+    parameter_set: HQC-128
+    security_bits: 128
+    nist_level: 1
+    provider: oqsprovider
+    tls_name: hqc128
+    tls_groups:
+    - hqc128
+    tls_status: exposed
+    sizes:
+      public_key_bytes: 2249
+      secret_key_bytes: 2289
+      ciphertext_bytes: 4481
+      shared_secret_bytes: 64
+    discovered: true
+    status: ok
+    benchmark: true
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+groups:
+  x25519:
+    group: x25519
+    name: x25519
+    algorithm: X25519
+    kem: null
+    family: classical
+    category: baseline
+    classical_component: X25519
+    security_bits: 128
+    nist_level: null
+    provider: default
+    baseline: true
+    benchmark: true
+    primary_baseline: true
+    source: baseline_list
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+  P-256:
+    group: P-256
+    name: P-256
+    algorithm: P-256
+    kem: null
+    family: classical
+    category: baseline
+    classical_component: P-256
+    security_bits: 128
+    nist_level: null
+    provider: default
+    baseline: true
+    benchmark: true
+    primary_baseline: false
+    source: baseline_list
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+  kyber768:
+    group: kyber768
+    name: kyber768
+    algorithm: Kyber768
+    kem: Kyber768
+    family: lattice
+    category: pure_pq
+    classical_component: null
+    security_bits: 192
+    nist_level: 3
+    provider: oqsprovider
+    baseline: false
+    benchmark: true
+    primary_baseline: false
+    source: provider_capability
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+  hqc128:
+    group: hqc128
+    name: hqc128
+    algorithm: HQC-128
+    kem: HQC-128
+    family: code
+    category: pure_pq
+    classical_component: null
+    security_bits: 128
+    nist_level: 1
+    provider: oqsprovider
+    baseline: false
+    benchmark: true
+    primary_baseline: false
+    source: provider_capability
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+  p384_kyber768:
+    group: p384_kyber768
+    name: p384_kyber768
+    algorithm: Kyber768
+    kem: Kyber768
+    family: lattice
+    category: hybrid
+    classical_component: P-384
+    security_bits: 192
+    nist_level: 3
+    provider: oqsprovider
+    baseline: false
+    benchmark: true
+    primary_baseline: false
+    source: provider_capability
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: null
+  kyber512:
+    group: kyber512
+    name: kyber512
+    algorithm: Kyber512
+    kem: Kyber512
+    family: lattice
+    category: pure_pq
+    classical_component: null
+    security_bits: 128
+    nist_level: 1
+    provider: oqsprovider
+    baseline: false
+    benchmark: true
+    primary_baseline: false
+    source: provider_capability
+    smoke:
+      status: not_tested
+      ran: false
+      reason: 'synthetic fixture: smoke status is not measured'
+    failure_reason: 'crafted fixture failure: group unavailable'
+excluded: []
+counts:
+  kems: 2
+  groups: 6
+  exposed_kems: 2
+warnings:
+- synthetic fixture inventory; not a discovery result

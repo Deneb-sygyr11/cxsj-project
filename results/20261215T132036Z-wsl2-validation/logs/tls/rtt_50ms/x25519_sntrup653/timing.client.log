@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:30:35Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 41023 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_sntrup653/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_sntrup653/timing.client.process.json --group x25519_sntrup653 --algorithm sntrup653 --family lattice --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=x25519_sntrup653 host=10.200.0.1 port=41023 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.863ms dur=54.522ms cpu=1.159ms wire_in=1773 wire_out=1221 ch=1152/msg=2862 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50198
+tls_bench client: conn=1 ok tcp=52.699ms dur=54.123ms cpu=0.819ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50099
+tls_bench client: conn=2 ok tcp=52.705ms dur=54.067ms cpu=0.870ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50085
+tls_bench client: conn=3 ok tcp=52.875ms dur=54.185ms cpu=1.034ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50216
+tls_bench client: conn=4 ok tcp=52.873ms dur=54.006ms cpu=0.830ms wire_in=1774 wire_out=1221 ch=1152/msg=2863 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50213
+tls_bench client: conn=5 ok tcp=52.702ms dur=53.939ms cpu=0.851ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50075
+tls_bench client: conn=6 ok tcp=52.744ms dur=54.049ms cpu=0.894ms wire_in=1774 wire_out=1221 ch=1152/msg=2863 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50071
+tls_bench client: conn=7 ok tcp=52.770ms dur=54.479ms cpu=1.296ms wire_in=1773 wire_out=1221 ch=1152/msg=2862 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50128
+tls_bench client: conn=8 ok tcp=52.771ms dur=54.649ms cpu=0.724ms wire_in=1773 wire_out=1221 ch=1152/msg=2862 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50139
+tls_bench client: conn=9 ok tcp=52.728ms dur=54.085ms cpu=0.788ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50095
+tls_bench client: conn=10 ok tcp=52.745ms dur=53.829ms cpu=0.787ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50077
+tls_bench client: conn=11 ok tcp=52.892ms dur=53.905ms cpu=0.815ms wire_in=1774 wire_out=1221 ch=1152/msg=2863 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50222
+tls_bench client: conn=12 ok tcp=52.706ms dur=54.158ms cpu=0.983ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50083
+tls_bench client: conn=13 ok tcp=52.809ms dur=53.829ms cpu=0.758ms wire_in=1775 wire_out=1221 ch=1152/msg=2864 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50161
+tls_bench client: conn=14 ok tcp=53.730ms dur=56.183ms cpu=0.814ms wire_in=1773 wire_out=1221 ch=1152/msg=2862 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50068
+tls_bench client: conn=15 ok tcp=55.051ms dur=56.160ms cpu=0.811ms wire_in=1774 wire_out=1221 ch=1152/msg=2863 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50101
+tls_bench client: conn=16 ok tcp=54.997ms dur=56.095ms cpu=0.827ms wire_in=1773 wire_out=1221 ch=1152/msg=2862 key_shares=1/1 group=x25519_sntrup653 segs=4/5 rtt_us=50105
+tls_bench client: OK 17/17 connections (group=x25519_sntrup653)

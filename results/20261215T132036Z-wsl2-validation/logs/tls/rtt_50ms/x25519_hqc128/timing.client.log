@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:28:07Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 40219 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_hqc128/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_hqc128/timing.client.process.json --group x25519_hqc128 --algorithm HQC-128 --family code --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=x25519_hqc128 host=10.200.0.1 port=40219 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.003ms dur=105.375ms cpu=1.359ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50093
+tls_bench client: conn=1 ok tcp=51.967ms dur=104.793ms cpu=0.949ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50080
+tls_bench client: conn=2 ok tcp=51.961ms dur=105.714ms cpu=0.961ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50073
+tls_bench client: conn=3 ok tcp=51.949ms dur=104.906ms cpu=0.933ms wire_in=5357 wire_out=2476 ch=2407/msg=7701 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50070
+tls_bench client: conn=4 ok tcp=52.081ms dur=104.728ms cpu=0.987ms wire_in=5357 wire_out=2476 ch=2407/msg=7701 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50065
+tls_bench client: conn=5 ok tcp=51.991ms dur=104.840ms cpu=0.995ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50091
+tls_bench client: conn=6 ok tcp=51.935ms dur=104.748ms cpu=0.897ms wire_in=5357 wire_out=2476 ch=2407/msg=7701 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50053
+tls_bench client: conn=7 ok tcp=52.001ms dur=104.972ms cpu=1.069ms wire_in=5359 wire_out=2476 ch=2407/msg=7703 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50085
+tls_bench client: conn=8 ok tcp=51.994ms dur=104.732ms cpu=0.987ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50114
+tls_bench client: conn=9 ok tcp=51.931ms dur=104.678ms cpu=0.906ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50068
+tls_bench client: conn=10 ok tcp=52.103ms dur=104.806ms cpu=0.912ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50099
+tls_bench client: conn=11 ok tcp=51.911ms dur=104.653ms cpu=0.872ms wire_in=5359 wire_out=2476 ch=2407/msg=7703 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50048
+tls_bench client: conn=12 ok tcp=51.930ms dur=104.777ms cpu=1.026ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50055
+tls_bench client: conn=13 ok tcp=51.948ms dur=104.921ms cpu=0.863ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50085
+tls_bench client: conn=14 ok tcp=52.045ms dur=104.740ms cpu=0.973ms wire_in=5357 wire_out=2476 ch=2407/msg=7701 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50116
+tls_bench client: conn=15 ok tcp=52.051ms dur=104.742ms cpu=0.966ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50156
+tls_bench client: conn=16 ok tcp=51.911ms dur=105.019ms cpu=0.890ms wire_in=5358 wire_out=2476 ch=2407/msg=7702 key_shares=1/1 group=x25519_hqc128 segs=7/8 rtt_us=50055
+tls_bench client: OK 17/17 connections (group=x25519_hqc128)

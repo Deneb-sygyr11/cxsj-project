@@ -1,0 +1,215 @@
+# Benchmark policy and default scenario configuration.
+# Algorithm-specific timing facts live here or in config/algorithms*.yaml, never
+# in the timing loop of the C harnesses.
+
+schema_version: "1.0"
+
+profile: oqs-3.2.0-alpha2__oqsprov-0.4.0
+toolchains_config: config/toolchains.yaml
+
+paths:
+  build_dir: build/bench
+  results_dir: results
+  certs_dir: build/certs
+  memory_hook: build/bench/bin/libmemcount.so
+
+environment:
+  # The orchestrator classifies the host at runtime. Formal data is accepted
+  # only on bare-metal Linux x86_64 or a standalone Linux VM. WSL2, containers
+  # and native Windows are development-validation environments.
+  formal_eligible_classes: [linux-baremetal, linux-vm]
+  development_only_classes: [wsl2, container, windows-dev, unknown]
+  refuse_formal_by_default: true
+  require_linux_for_benchmark: true
+
+kem:
+  enabled: true
+  operations: [keygen, encaps, decaps]
+  # Measurement policy, passed explicitly to kem_bench. Warmup is per operation.
+  warmup: 2
+  iterations: 20
+  time_budget_s: 8.0
+  # The C harness always takes at least one sample if the budget is exceeded.
+  min_samples: 1
+  verify_shared_secret: true
+  # Adaptive sampling is bounded by iterations AND time_budget_s per operation.
+  single_algorithm_for_rss: true
+  memory_probe:
+    enabled: true
+    warmup: 1
+    iterations: 1
+    # One separate single-algorithm process per KEM, with libmemcount preloaded.
+    use_ld_preload: true
+  # Per-algorithm overrides (slow code-based / large-KEM cases are bounded).
+  # These are timing policy only; correctness and operation coverage are unchanged.
+  per_algorithm:
+    "Classic-McEliece-348864": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-348864f": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-460896": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-460896f": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-6688128": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-6688128f": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-6960119": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-6960119f": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-8192128": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "Classic-McEliece-8192128f": {warmup: 1, iterations: 10, time_budget_s: 6.0}
+    "BIKE-L1": {warmup: 1, iterations: 12, time_budget_s: 8.0}
+    "BIKE-L3": {warmup: 1, iterations: 12, time_budget_s: 8.0}
+    "HQC-128": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "HQC-192": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "HQC-256": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "FrodoKEM-640-AES": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "FrodoKEM-640-SHAKE": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "FrodoKEM-976-AES": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "FrodoKEM-976-SHAKE": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "FrodoKEM-1344-AES": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+    "FrodoKEM-1344-SHAKE": {warmup: 2, iterations: 15, time_budget_s: 8.0}
+  # Size limits are recorded/classified, never used to silently drop a KEM from
+  # the primitive benchmark. Classic McEliece (pk up to ~1.3 MB) must still be
+  # benchmarked as a KEM primitive; it is simply not TLS-exposed by the provider.
+  # `large_*` marks are informational; TLS group eligibility is governed by the
+  # provider's advertised groups and tls.limits below.
+  limits:
+    record_large_above:
+      public_key_bytes: 65535
+      ciphertext_bytes: 65535
+      secret_key_bytes: null
+    skip_public_key_bytes: null
+    skip_ciphertext_bytes: null
+
+tls:
+  enabled: true
+  # Baseline groups are configured explicitly and always smoke-tested. PQ and
+  # hybrid groups are discovered from the provider, never hardcoded.
+  baseline_groups: [x25519, P-256]
+  primary_baseline: x25519
+  # Empty list/allow-all: benchmark every discovered PQ/hybrid group plus the
+  # configured baselines. Use allowlist/denylist for focused runs.
+  group_allowlist: []
+  group_denylist: []
+  # Only TLS 1.3; cipher, certificate and signature are fixed across groups.
+  min_tls_version: TLSv1.3
+  max_tls_version: TLSv1.3
+  cipher_suite: TLS_AES_128_GCM_SHA256
+  certificate:
+    type: ecdsa
+    curve: P-256
+    signature_algorithm: ecdsa_secp256r1_sha256
+    self_signed: true
+    client_auth: false
+    verify_peer: true
+    days_valid: 30
+  warmup: 2
+  iterations: 15
+  time_budget_s: 20.0
+  connect_timeout_ms: 5000
+  handshake_timeout_ms: 5000
+  server_ready_timeout_s: 20
+  server_idle_timeout_ms: 15000
+  # Longer baseline sampling for a stable denominator; still bounded by budget.
+  per_group:
+    x25519: {warmup: 3, iterations: 30, time_budget_s: 20.0}
+    P-256: {warmup: 3, iterations: 30, time_budget_s: 20.0}
+  memory:
+    rss_trace_in_timing_runs: true
+    # Per-handshake heap allocations are measured in separate LD_PRELOAD runs
+    # at 0 ms RTT. "all" means every discovered group; the probe is short.
+    heap_probe_groups: ["all"]
+    heap_probe_warmup: 1
+    heap_probe_iterations: 3
+    heap_probe_scenario: rtt_0ms
+    # Long-running RSS growth check: empty list means "representative" selection
+    # (primary baseline + one group per family/category/security-level combo,
+    # capped by max_long_run_groups). Explicit names may be provided.
+    long_run_groups: []
+    long_run_selection: representative
+    max_long_run_groups: 12
+    long_run_scenario: rtt_0ms
+    long_run_warmup: 5
+    long_run_iterations: 100
+    long_run_time_budget_s: 60.0
+  cpu_affinity:
+    enabled: true
+    client_cpu: 2
+    server_cpu: 6
+    # If CPUs are not available or sibling/offline, orchestrator records a
+    # warning and falls back to no pinning (unless --strict-affinity).
+    strict: false
+  rtt_scenarios:
+    - id: rtt_0ms
+      configured_rtt_ms: 0
+      mode: loopback
+      required: true
+      bind_host: 127.0.0.1
+      client_host: 127.0.0.1
+      ping_count: 10
+      ping_interval_s: 0.2
+      tolerance_ms: 5.0
+    - id: rtt_50ms
+      configured_rtt_ms: 50
+      mode: netem_netns
+      required: false
+      # 25 ms one-way delay on each end => ~50 ms RTT.
+      one_way_delay_ms: 25
+      bind_host: 10.200.0.1
+      client_host: 10.200.0.1
+      server_ns: pqb-srv
+      client_ns: pqb-cli
+      server_veth: pqb-srv0
+      client_veth: pqb-cli0
+      server_cidr: 10.200.0.1/24
+      client_cidr: 10.200.0.2/24
+      ping_count: 10
+      ping_interval_s: 0.2
+      tolerance_ms: 10.0
+      setup_log: logs/netem_setup.log
+  # Byte accounting: exact TLS record bytes via counting BIO; if that fails a
+  # run records bytes_scope=handshake_messages and never mixes scopes.
+  bytes_scope_preference: wire
+  # TLS key-share message limit (RFC 8446: opaque key_exchange<1..2^16-1>).
+  # A group whose key share/post-handshake messages exceed this cannot be
+  # negotiated without violating TLS framing; record as large_message/failed.
+  limits:
+    max_key_share_bytes: 65535
+    max_handshake_bytes: 1048576
+  security:
+    loopback_or_isolated_netns_only: true
+
+analysis:
+  quantile_method: linear_r7
+  baseline_group: x25519
+  # Default slowdown formulas. Raw T/CPU/bytes are always retained so other
+  # definitions can be added/recomputed without rerunning.
+  slowdown_formulas:
+    S_time: "median(T_group) / median(T_baseline)"
+    S_time_delta: "(median(T_group) - median(T_baseline)) / median(T_baseline)"
+    S_cpu_client: "median(CPU_client_group) / median(CPU_client_baseline)"
+    S_cpu_server: "median(CPU_server_group) / median(CPU_server_baseline)"
+    S_bytes: "median(handshake_wire_bytes_group) / median(handshake_wire_bytes_baseline)"
+    S_mem_peak_rss_server: "server_peak_rss_group / server_peak_rss_baseline"
+    S_mem_peak_rss_client: "client_peak_rss_group / client_peak_rss_baseline"
+    S_mem_heap: "median(handshake_heap_peak_delta_group) / median(handshake_heap_peak_delta_baseline)"
+  figures:
+    enabled: true
+    dpi: 150
+    formats: [png]
+  report:
+    include_validation_warning: true
+
+perf:
+  enabled: true
+  events: [cycles, instructions]
+  timeout_s: 15
+  # Run perf stat around KEM single-algorithm invocations when available.
+  # If perf/PMU is unavailable, record reason and continue (graceful degradation).
+  required: false
+
+discovery:
+  smoke_kems: true
+  smoke_groups: true
+  quick_smoke_time_budget_s: 5.0
+  quick_smoke_iterations: 1
+
+logging:
+  level: INFO
+  keep_raw_logs: true

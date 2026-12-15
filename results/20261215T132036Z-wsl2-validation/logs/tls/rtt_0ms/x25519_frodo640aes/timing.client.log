@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:25:38Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 42991 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_frodo640aes/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_frodo640aes/timing.client.process.json --group x25519_frodo640aes --algorithm FrodoKEM-640-AES --family lattice --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=x25519_frodo640aes host=127.0.0.1 port=42991 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.078ms dur=2.251ms cpu=1.273ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=26
+tls_bench client: conn=1 ok tcp=0.063ms dur=1.809ms cpu=0.995ms wire_in=10598 wire_out=9843 ch=9774/msg=20309 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=22
+tls_bench client: conn=2 ok tcp=0.070ms dur=1.952ms cpu=1.150ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=22
+tls_bench client: conn=3 ok tcp=0.056ms dur=1.786ms cpu=1.024ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=16
+tls_bench client: conn=4 ok tcp=0.082ms dur=1.822ms cpu=1.064ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=20
+tls_bench client: conn=5 ok tcp=0.066ms dur=1.822ms cpu=1.049ms wire_in=10598 wire_out=9843 ch=9774/msg=20309 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=19
+tls_bench client: conn=6 ok tcp=0.061ms dur=1.804ms cpu=1.022ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=19
+tls_bench client: conn=7 ok tcp=0.065ms dur=1.835ms cpu=1.044ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=21
+tls_bench client: conn=8 ok tcp=0.044ms dur=1.730ms cpu=1.016ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=17
+tls_bench client: conn=9 ok tcp=0.063ms dur=1.815ms cpu=1.032ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=21
+tls_bench client: conn=10 ok tcp=0.074ms dur=1.993ms cpu=1.150ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=22
+tls_bench client: conn=11 ok tcp=0.066ms dur=1.752ms cpu=1.001ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=21
+tls_bench client: conn=12 ok tcp=0.065ms dur=1.866ms cpu=1.066ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=20
+tls_bench client: conn=13 ok tcp=0.112ms dur=2.053ms cpu=1.160ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=25
+tls_bench client: conn=14 ok tcp=0.087ms dur=1.674ms cpu=0.989ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=22
+tls_bench client: conn=15 ok tcp=0.061ms dur=1.961ms cpu=1.227ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=20
+tls_bench client: conn=16 ok tcp=0.096ms dur=1.826ms cpu=0.997ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640aes segs=4/6 rtt_us=30
+tls_bench client: OK 17/17 connections (group=x25519_frodo640aes)

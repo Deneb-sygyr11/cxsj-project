@@ -1,0 +1,6 @@
+# started_utc=2026-12-15T13:21:09Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/cert.pem --host 127.0.0.1 --port 37505 --handshakes 1 --warmup 0 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/bikel3/raw/smoke.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/bikel3/raw/smoke.client.process.json --group bikel3 --algorithm BIKE-L3 --family code --category pure_pq --run-id 20261215T132036Z-wsl2-validation-smoke --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib
+tls_bench client: group=bikel3 host=127.0.0.1 port=37505 handshakes=1 warmup=0 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.068ms dur=3.106ms cpu=2.286ms wire_in=3960 wire_out=3278 ch=3209/msg=7106 key_shares=1/1 group=bikel3 segs=3/5 rtt_us=19
+tls_bench client: OK 1/1 connections (group=bikel3)

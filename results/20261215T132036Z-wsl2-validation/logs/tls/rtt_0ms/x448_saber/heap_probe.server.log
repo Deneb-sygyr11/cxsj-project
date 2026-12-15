@@ -1,0 +1,9 @@
+# started_utc=2026-12-15T13:26:55Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 127.0.0.1 --handshakes 3 --warmup 1 --timeout-ms 5000 --idle-timeout-ms 8000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_0ms/x448_saber/heap_probe.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_saber/heap_probe.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_saber/heap_probe.server.process.json --group x448_saber --algorithm Saber-KEM --family lattice --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace --memory-probe
+tls_bench server: group=x448_saber bind=127.0.0.1 port=43499 handshakes=3 warmup=1 timeout_ms=5000 memory_probe=1 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=2.177ms cpu=0.978ms wire_in=1243 wire_out=1989 ch=1174/msg=3100 key_shares=1/1 group=x448_saber
+tls_bench server: conn=1 ok dur=1.495ms cpu=0.717ms wire_in=1243 wire_out=1989 ch=1174/msg=3100 key_shares=1/1 group=x448_saber
+tls_bench server: conn=2 ok dur=1.883ms cpu=0.773ms wire_in=1243 wire_out=1990 ch=1174/msg=3101 key_shares=1/1 group=x448_saber
+tls_bench server: conn=3 ok dur=1.601ms cpu=0.746ms wire_in=1243 wire_out=1990 ch=1174/msg=3101 key_shares=1/1 group=x448_saber
+tls_bench server: OK 4/4 connections (group=x448_saber)

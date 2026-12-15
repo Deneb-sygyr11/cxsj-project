@@ -1,0 +1,1 @@
+kem_bench: algorithm=FrodoKEM-976-SHAKE pk=15632 sk=31296 ct=15744 ss=24 mode=memory_probe

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:24:32Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 34237 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_hqc256/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_hqc256/timing.client.process.json --group p521_hqc256 --algorithm HQC-256 --family code --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=p521_hqc256 host=127.0.0.1 port=34237 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.074ms dur=10.090ms cpu=4.927ms wire_in=15448 wire_out=7573 ch=7504/msg=22889 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=23
+tls_bench client: conn=1 ok tcp=0.059ms dur=8.675ms cpu=4.106ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=20
+tls_bench client: conn=2 ok tcp=0.059ms dur=8.411ms cpu=4.060ms wire_in=15446 wire_out=7573 ch=7504/msg=22887 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=22
+tls_bench client: conn=3 ok tcp=0.096ms dur=8.362ms cpu=3.965ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=34
+tls_bench client: conn=4 ok tcp=0.051ms dur=8.818ms cpu=4.175ms wire_in=15448 wire_out=7573 ch=7504/msg=22889 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=17
+tls_bench client: conn=5 ok tcp=0.066ms dur=9.056ms cpu=4.256ms wire_in=15448 wire_out=7573 ch=7504/msg=22889 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=20
+tls_bench client: conn=6 ok tcp=0.047ms dur=9.147ms cpu=4.311ms wire_in=15448 wire_out=7573 ch=7504/msg=22889 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=14
+tls_bench client: conn=7 ok tcp=0.046ms dur=8.494ms cpu=3.970ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=14
+tls_bench client: conn=8 ok tcp=0.049ms dur=8.711ms cpu=4.070ms wire_in=15445 wire_out=7573 ch=7504/msg=22886 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=19
+tls_bench client: conn=9 ok tcp=0.061ms dur=9.059ms cpu=4.337ms wire_in=15448 wire_out=7573 ch=7504/msg=22889 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=18
+tls_bench client: conn=10 ok tcp=0.039ms dur=8.665ms cpu=4.229ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=14
+tls_bench client: conn=11 ok tcp=0.063ms dur=8.678ms cpu=4.163ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=20
+tls_bench client: conn=12 ok tcp=0.061ms dur=8.284ms cpu=3.850ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=19
+tls_bench client: conn=13 ok tcp=0.064ms dur=8.141ms cpu=3.875ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=22
+tls_bench client: conn=14 ok tcp=0.071ms dur=8.441ms cpu=4.035ms wire_in=15446 wire_out=7573 ch=7504/msg=22887 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=22
+tls_bench client: conn=15 ok tcp=0.065ms dur=8.731ms cpu=4.002ms wire_in=15447 wire_out=7573 ch=7504/msg=22888 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=20
+tls_bench client: conn=16 ok tcp=0.070ms dur=8.677ms cpu=4.115ms wire_in=15448 wire_out=7573 ch=7504/msg=22889 key_shares=1/1 group=p521_hqc256 segs=4/6 rtt_us=23
+tls_bench client: OK 17/17 connections (group=p521_hqc256)

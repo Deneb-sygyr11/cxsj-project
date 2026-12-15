@@ -1,0 +1,6 @@
+# started_utc=2026-12-15T13:22:23Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/cert.pem --host 127.0.0.1 --port 40699 --handshakes 1 --warmup 0 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/sntrup857/raw/smoke.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/sntrup857/raw/smoke.client.process.json --group sntrup857 --algorithm sntrup857 --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation-smoke --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib
+tls_bench client: group=sntrup857 host=127.0.0.1 port=40699 handshakes=1 warmup=0 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.086ms dur=2.063ms cpu=1.228ms wire_in=2030 wire_out=1517 ch=1448/msg=3415 key_shares=1/1 group=sntrup857 segs=3/5 rtt_us=23
+tls_bench client: OK 1/1 connections (group=sntrup857)

@@ -1,0 +1,9 @@
+# started_utc=2026-12-15T13:27:05Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 46521 --handshakes 3 --warmup 1 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p384_frodo976aes/heap_probe.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p384_frodo976aes/heap_probe.client.process.json --group p384_frodo976aes --algorithm FrodoKEM-976-AES --family lattice --category hybrid --classical-component P-384 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace --memory-probe
+tls_bench client: group=p384_frodo976aes host=127.0.0.1 port=46521 handshakes=3 warmup=1 timeout_ms=5000 memory_probe=1 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.068ms dur=8.172ms cpu=4.152ms wire_in=16687 wire_out=15924 ch=15855/msg=32479 key_shares=1/1 group=p384_frodo976aes segs=4/6 rtt_us=22
+tls_bench client: conn=1 ok tcp=0.044ms dur=5.860ms cpu=2.915ms wire_in=16685 wire_out=15924 ch=15855/msg=32477 key_shares=1/1 group=p384_frodo976aes segs=4/6 rtt_us=18
+tls_bench client: conn=2 ok tcp=0.064ms dur=5.942ms cpu=2.972ms wire_in=16686 wire_out=15924 ch=15855/msg=32478 key_shares=1/1 group=p384_frodo976aes segs=4/6 rtt_us=20
+tls_bench client: conn=3 ok tcp=0.034ms dur=5.679ms cpu=2.912ms wire_in=16686 wire_out=15924 ch=15855/msg=32478 key_shares=1/1 group=p384_frodo976aes segs=4/6 rtt_us=18
+tls_bench client: OK 4/4 connections (group=p384_frodo976aes)

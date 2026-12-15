@@ -1,0 +1,6 @@
+# command: bash /mnt/d/肥鱼工作区/pq-kem-tls-bench/scripts/netem_env.sh setup --server-ns pqb-srv --client-ns pqb-cli --server-veth pqb-srv0 --client-veth pqb-cli0 --server-cidr 10.200.0.1/24 --client-cidr 10.200.0.2/24 --delay-ms 25 --log /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/netem_setup.log
+# exit_code=0
+# started_utc=2026-12-15T13:27:35Z finished_utc=2026-12-15T13:27:35Z
+OK netem setup: server_ns=pqb-srv client_ns=pqb-cli server=10.200.0.1/24 client=10.200.0.2/24 delay_ms=25 one_way_each_way rtt_target_ms=50 target=10.200.0.1
+
+2026-12-15T13:27:35Z netem_env: ping from pqb-cli to 10.200.0.1 count=10 interval=0.2

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:24:39Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 34571 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_kyber768/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_kyber768/timing.client.process.json --group x448_kyber768 --algorithm Kyber768 --family lattice --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=x448_kyber768 host=127.0.0.1 port=34571 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.060ms dur=1.800ms cpu=1.029ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=20
+tls_bench client: conn=1 ok tcp=0.033ms dur=1.264ms cpu=0.696ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=9
+tls_bench client: conn=2 ok tcp=0.061ms dur=1.423ms cpu=0.779ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=27
+tls_bench client: conn=3 ok tcp=0.049ms dur=1.425ms cpu=0.782ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=17
+tls_bench client: conn=4 ok tcp=0.033ms dur=1.231ms cpu=0.671ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=9
+tls_bench client: conn=5 ok tcp=0.023ms dur=1.280ms cpu=0.732ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=10
+tls_bench client: conn=6 ok tcp=0.078ms dur=1.562ms cpu=0.869ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=15
+tls_bench client: conn=7 ok tcp=0.053ms dur=1.312ms cpu=0.739ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=15
+tls_bench client: conn=8 ok tcp=0.024ms dur=1.322ms cpu=0.756ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=10
+tls_bench client: conn=9 ok tcp=0.033ms dur=1.290ms cpu=0.755ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=8
+tls_bench client: conn=10 ok tcp=0.063ms dur=1.483ms cpu=0.877ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=20
+tls_bench client: conn=11 ok tcp=0.026ms dur=1.298ms cpu=0.726ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=9
+tls_bench client: conn=12 ok tcp=0.037ms dur=1.373ms cpu=0.795ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=10
+tls_bench client: conn=13 ok tcp=0.054ms dur=1.794ms cpu=0.847ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=20
+tls_bench client: conn=14 ok tcp=0.115ms dur=2.730ms cpu=0.932ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=38
+tls_bench client: conn=15 ok tcp=0.060ms dur=1.340ms cpu=0.725ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=19
+tls_bench client: conn=16 ok tcp=0.081ms dur=1.430ms cpu=0.817ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber768 segs=3/5 rtt_us=28
+tls_bench client: OK 17/17 connections (group=x448_kyber768)

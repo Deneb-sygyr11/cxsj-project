@@ -1,0 +1,2 @@
+Call to SSL_CONF_cmd(-groups, x25519_kyber768) failed
+80BB9254997D0000:error:0A080106:SSL routines:gid_cb:passed invalid argument:ssl/t1_lib.c:1071:group 'x25519_kyber768' cannot be set

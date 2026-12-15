@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:29:03Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 41853 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p384_kyber90s768/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p384_kyber90s768/timing.client.process.json --group p384_kyber90s768 --algorithm Kyber768-90s --family lattice --category hybrid --classical-component P-384 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p384_kyber90s768 host=10.200.0.1 port=41853 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.395ms dur=58.504ms cpu=3.241ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50079
+tls_bench client: conn=1 ok tcp=52.489ms dur=57.074ms cpu=2.525ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50108
+tls_bench client: conn=2 ok tcp=52.466ms dur=56.793ms cpu=2.130ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50109
+tls_bench client: conn=3 ok tcp=52.411ms dur=56.812ms cpu=2.278ms wire_in=2031 wire_out=1476 ch=1407/msg=3375 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50074
+tls_bench client: conn=4 ok tcp=52.497ms dur=57.010ms cpu=2.097ms wire_in=2031 wire_out=1476 ch=1407/msg=3375 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50154
+tls_bench client: conn=5 ok tcp=52.517ms dur=57.123ms cpu=2.135ms wire_in=2031 wire_out=1476 ch=1407/msg=3375 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50136
+tls_bench client: conn=6 ok tcp=52.451ms dur=56.771ms cpu=2.073ms wire_in=2029 wire_out=1476 ch=1407/msg=3373 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50094
+tls_bench client: conn=7 ok tcp=52.431ms dur=56.499ms cpu=2.050ms wire_in=2029 wire_out=1476 ch=1407/msg=3373 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50073
+tls_bench client: conn=8 ok tcp=52.480ms dur=56.634ms cpu=2.107ms wire_in=2029 wire_out=1476 ch=1407/msg=3373 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50092
+tls_bench client: conn=9 ok tcp=52.498ms dur=56.498ms cpu=2.210ms wire_in=2029 wire_out=1476 ch=1407/msg=3373 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50140
+tls_bench client: conn=10 ok tcp=52.030ms dur=56.355ms cpu=2.428ms wire_in=2031 wire_out=1476 ch=1407/msg=3375 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50123
+tls_bench client: conn=11 ok tcp=51.995ms dur=56.173ms cpu=2.145ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50087
+tls_bench client: conn=12 ok tcp=51.982ms dur=56.748ms cpu=2.806ms wire_in=2029 wire_out=1476 ch=1407/msg=3373 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50088
+tls_bench client: conn=13 ok tcp=51.918ms dur=56.214ms cpu=2.175ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50062
+tls_bench client: conn=14 ok tcp=52.006ms dur=56.348ms cpu=2.213ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50087
+tls_bench client: conn=15 ok tcp=52.025ms dur=56.130ms cpu=2.063ms wire_in=2029 wire_out=1476 ch=1407/msg=3373 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50128
+tls_bench client: conn=16 ok tcp=51.964ms dur=56.151ms cpu=2.162ms wire_in=2030 wire_out=1476 ch=1407/msg=3374 key_shares=1/1 group=p384_kyber90s768 segs=4/5 rtt_us=50079
+tls_bench client: OK 17/17 connections (group=p384_kyber90s768)

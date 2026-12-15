@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:24:24Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 34307 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p384_bikel3/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p384_bikel3/timing.client.process.json --group p384_bikel3 --algorithm BIKE-L3 --family code --category hybrid --classical-component P-384 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=p384_bikel3 host=127.0.0.1 port=34307 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.068ms dur=7.862ms cpu=4.814ms wire_in=4058 wire_out=3375 ch=3306/msg=7301 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=21
+tls_bench client: conn=1 ok tcp=0.059ms dur=6.488ms cpu=3.804ms wire_in=4057 wire_out=3375 ch=3306/msg=7300 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=18
+tls_bench client: conn=2 ok tcp=0.034ms dur=6.215ms cpu=3.762ms wire_in=4056 wire_out=3375 ch=3306/msg=7299 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=12
+tls_bench client: conn=3 ok tcp=0.073ms dur=6.258ms cpu=3.893ms wire_in=4058 wire_out=3375 ch=3306/msg=7301 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=25
+tls_bench client: conn=4 ok tcp=0.040ms dur=6.350ms cpu=3.738ms wire_in=4058 wire_out=3375 ch=3306/msg=7301 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=14
+tls_bench client: conn=5 ok tcp=0.050ms dur=6.653ms cpu=3.812ms wire_in=4057 wire_out=3375 ch=3306/msg=7300 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=15
+tls_bench client: conn=6 ok tcp=0.064ms dur=6.433ms cpu=3.883ms wire_in=4058 wire_out=3375 ch=3306/msg=7301 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=22
+tls_bench client: conn=7 ok tcp=0.034ms dur=5.991ms cpu=3.514ms wire_in=4057 wire_out=3375 ch=3306/msg=7300 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=12
+tls_bench client: conn=8 ok tcp=0.062ms dur=6.023ms cpu=3.574ms wire_in=4058 wire_out=3375 ch=3306/msg=7301 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=18
+tls_bench client: conn=9 ok tcp=0.029ms dur=6.677ms cpu=4.005ms wire_in=4057 wire_out=3375 ch=3306/msg=7300 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=11
+tls_bench client: conn=10 ok tcp=0.051ms dur=6.069ms cpu=3.542ms wire_in=4056 wire_out=3375 ch=3306/msg=7299 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=14
+tls_bench client: conn=11 ok tcp=0.031ms dur=6.588ms cpu=3.886ms wire_in=4056 wire_out=3375 ch=3306/msg=7299 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=12
+tls_bench client: conn=12 ok tcp=0.042ms dur=6.059ms cpu=3.713ms wire_in=4056 wire_out=3375 ch=3306/msg=7299 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=11
+tls_bench client: conn=13 ok tcp=0.067ms dur=6.047ms cpu=3.555ms wire_in=4057 wire_out=3375 ch=3306/msg=7300 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=21
+tls_bench client: conn=14 ok tcp=0.044ms dur=6.393ms cpu=3.699ms wire_in=4056 wire_out=3375 ch=3306/msg=7299 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=13
+tls_bench client: conn=15 ok tcp=0.043ms dur=6.297ms cpu=3.720ms wire_in=4057 wire_out=3375 ch=3306/msg=7300 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=12
+tls_bench client: conn=16 ok tcp=0.053ms dur=6.220ms cpu=3.651ms wire_in=4058 wire_out=3375 ch=3306/msg=7301 key_shares=1/1 group=p384_bikel3 segs=3/5 rtt_us=21
+tls_bench client: OK 17/17 connections (group=p384_bikel3)

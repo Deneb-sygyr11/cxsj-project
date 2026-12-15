@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:07Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 39351 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_lightsaber/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x25519_lightsaber/timing.client.process.json --group x25519_lightsaber --algorithm LightSaber-KEM --family lattice --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=x25519_lightsaber host=10.200.0.1 port=39351 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.870ms dur=54.423ms cpu=0.872ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50168
+tls_bench client: conn=1 ok tcp=52.804ms dur=53.703ms cpu=0.639ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50110
+tls_bench client: conn=2 ok tcp=52.824ms dur=53.880ms cpu=0.810ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50139
+tls_bench client: conn=3 ok tcp=52.801ms dur=53.752ms cpu=0.684ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50078
+tls_bench client: conn=4 ok tcp=52.770ms dur=53.786ms cpu=0.714ms wire_in=1614 wire_out=899 ch=830/msg=2381 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50079
+tls_bench client: conn=5 ok tcp=52.738ms dur=53.688ms cpu=0.668ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50069
+tls_bench client: conn=6 ok tcp=52.749ms dur=53.818ms cpu=0.687ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50063
+tls_bench client: conn=7 ok tcp=52.865ms dur=53.632ms cpu=0.633ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50168
+tls_bench client: conn=8 ok tcp=52.771ms dur=53.782ms cpu=0.727ms wire_in=1614 wire_out=899 ch=830/msg=2381 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50088
+tls_bench client: conn=9 ok tcp=52.756ms dur=54.208ms cpu=0.643ms wire_in=1614 wire_out=899 ch=830/msg=2381 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50085
+tls_bench client: conn=10 ok tcp=52.790ms dur=53.707ms cpu=0.677ms wire_in=1614 wire_out=899 ch=830/msg=2381 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50075
+tls_bench client: conn=11 ok tcp=52.834ms dur=53.832ms cpu=0.695ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50144
+tls_bench client: conn=12 ok tcp=52.863ms dur=53.741ms cpu=0.664ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50107
+tls_bench client: conn=13 ok tcp=52.884ms dur=53.971ms cpu=0.748ms wire_in=1612 wire_out=899 ch=830/msg=2379 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50096
+tls_bench client: conn=14 ok tcp=52.874ms dur=53.855ms cpu=0.777ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50132
+tls_bench client: conn=15 ok tcp=52.812ms dur=53.756ms cpu=0.689ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50093
+tls_bench client: conn=16 ok tcp=52.741ms dur=54.010ms cpu=0.942ms wire_in=1613 wire_out=899 ch=830/msg=2380 key_shares=1/1 group=x25519_lightsaber segs=4/5 rtt_us=50064
+tls_bench client: OK 17/17 connections (group=x25519_lightsaber)

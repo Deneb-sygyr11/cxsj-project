@@ -1,0 +1,10 @@
+OpenSSL 3.2.0-alpha2 28 Sep 2023 (Library: OpenSSL 3.2.0-alpha2 28 Sep 2023)
+built on: Tue Dec 15 12:39:45 2026 UTC
+platform: linux-x86_64
+options:  bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG
+OPENSSLDIR: "/opt/pqbench/openssl-3.2.0-alpha2/ssl"
+ENGINESDIR: "/opt/pqbench/openssl-3.2.0-alpha2/lib64/engines-3"
+MODULESDIR: "/opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules"
+Seeding source: os-specific
+CPUINFO: OPENSSL_ia32cap=0xfffa32235f8bffff:0x184007a4219c27ab

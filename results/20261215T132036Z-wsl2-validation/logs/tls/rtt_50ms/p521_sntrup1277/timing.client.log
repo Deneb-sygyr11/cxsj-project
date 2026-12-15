@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:30:59Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 44033 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_sntrup1277/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_sntrup1277/timing.client.process.json --group p521_sntrup1277 --algorithm sntrup1277 --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p521_sntrup1277 host=10.200.0.1 port=44033 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=50.644ms dur=62.413ms cpu=5.392ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50106
+tls_bench client: conn=1 ok tcp=50.607ms dur=59.920ms cpu=4.400ms wire_in=2826 wire_out=2395 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50086
+tls_bench client: conn=2 ok tcp=50.633ms dur=60.076ms cpu=4.435ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50117
+tls_bench client: conn=3 ok tcp=50.660ms dur=59.698ms cpu=4.461ms wire_in=2826 wire_out=2395 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50093
+tls_bench client: conn=4 ok tcp=50.642ms dur=59.696ms cpu=4.294ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50124
+tls_bench client: conn=5 ok tcp=50.621ms dur=60.257ms cpu=4.366ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50106
+tls_bench client: conn=6 ok tcp=50.593ms dur=60.123ms cpu=4.236ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50090
+tls_bench client: conn=7 ok tcp=50.689ms dur=59.570ms cpu=4.265ms wire_in=2826 wire_out=2395 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50156
+tls_bench client: conn=8 ok tcp=50.677ms dur=59.879ms cpu=4.296ms wire_in=2826 wire_out=2395 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50124
+tls_bench client: conn=9 ok tcp=50.606ms dur=60.082ms cpu=4.315ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50095
+tls_bench client: conn=10 ok tcp=50.897ms dur=60.135ms cpu=4.836ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50324
+tls_bench client: conn=11 ok tcp=51.390ms dur=61.246ms cpu=4.450ms wire_in=2824 wire_out=2395 ch=2326/msg=5087 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50111
+tls_bench client: conn=12 ok tcp=51.995ms dur=61.101ms cpu=4.407ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50128
+tls_bench client: conn=13 ok tcp=51.959ms dur=61.493ms cpu=4.397ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50090
+tls_bench client: conn=14 ok tcp=51.943ms dur=60.691ms cpu=4.163ms wire_in=2826 wire_out=2395 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50098
+tls_bench client: conn=15 ok tcp=51.964ms dur=61.114ms cpu=4.463ms wire_in=2826 wire_out=2395 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50096
+tls_bench client: conn=16 ok tcp=51.985ms dur=60.910ms cpu=4.320ms wire_in=2825 wire_out=2395 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277 segs=4/6 rtt_us=50120
+tls_bench client: OK 17/17 connections (group=p521_sntrup1277)

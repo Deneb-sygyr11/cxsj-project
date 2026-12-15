@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:22Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 40199 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_firesaber/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_firesaber/timing.client.process.json --group p521_firesaber --algorithm FireSaber-KEM --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p521_firesaber host=10.200.0.1 port=40199 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=51.957ms dur=61.773ms cpu=4.762ms wire_in=2451 wire_out=1640 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50101
+tls_bench client: conn=1 ok tcp=51.980ms dur=60.362ms cpu=3.710ms wire_in=2451 wire_out=1640 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50111
+tls_bench client: conn=2 ok tcp=51.961ms dur=59.941ms cpu=3.696ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50098
+tls_bench client: conn=3 ok tcp=51.956ms dur=60.339ms cpu=3.670ms wire_in=2451 wire_out=1640 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50117
+tls_bench client: conn=4 ok tcp=52.841ms dur=59.961ms cpu=3.741ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50761
+tls_bench client: conn=5 ok tcp=52.117ms dur=60.452ms cpu=3.808ms wire_in=2449 wire_out=1640 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50164
+tls_bench client: conn=6 ok tcp=51.961ms dur=60.409ms cpu=3.754ms wire_in=2449 wire_out=1640 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50104
+tls_bench client: conn=7 ok tcp=52.102ms dur=61.259ms cpu=4.448ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50219
+tls_bench client: conn=8 ok tcp=52.014ms dur=60.016ms cpu=3.841ms wire_in=2451 wire_out=1640 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50167
+tls_bench client: conn=9 ok tcp=51.962ms dur=61.020ms cpu=4.450ms wire_in=2449 wire_out=1640 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50076
+tls_bench client: conn=10 ok tcp=52.145ms dur=60.851ms cpu=4.435ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50206
+tls_bench client: conn=11 ok tcp=52.040ms dur=60.342ms cpu=3.829ms wire_in=2449 wire_out=1640 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50139
+tls_bench client: conn=12 ok tcp=51.974ms dur=59.957ms cpu=3.626ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50079
+tls_bench client: conn=13 ok tcp=51.933ms dur=59.878ms cpu=3.648ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50088
+tls_bench client: conn=14 ok tcp=51.980ms dur=59.761ms cpu=3.633ms wire_in=2451 wire_out=1640 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50120
+tls_bench client: conn=15 ok tcp=52.019ms dur=59.648ms cpu=3.579ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50111
+tls_bench client: conn=16 ok tcp=52.101ms dur=60.022ms cpu=3.826ms wire_in=2450 wire_out=1640 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber segs=4/6 rtt_us=50271
+tls_bench client: OK 17/17 connections (group=p521_firesaber)

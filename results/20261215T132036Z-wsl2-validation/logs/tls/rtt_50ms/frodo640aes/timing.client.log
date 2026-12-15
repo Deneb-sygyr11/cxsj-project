@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:25Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 39193 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/frodo640aes/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/frodo640aes/timing.client.process.json --group frodo640aes --algorithm FrodoKEM-640-AES --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=frodo640aes host=10.200.0.1 port=39193 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=51.972ms dur=105.955ms cpu=1.671ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50100
+tls_bench client: conn=1 ok tcp=51.943ms dur=105.331ms cpu=1.231ms wire_in=10564 wire_out=9811 ch=9742/msg=20243 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50076
+tls_bench client: conn=2 ok tcp=51.981ms dur=105.120ms cpu=1.233ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50084
+tls_bench client: conn=3 ok tcp=51.938ms dur=105.327ms cpu=1.254ms wire_in=10566 wire_out=9811 ch=9742/msg=20245 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50107
+tls_bench client: conn=4 ok tcp=51.989ms dur=105.290ms cpu=1.287ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50090
+tls_bench client: conn=5 ok tcp=51.942ms dur=105.090ms cpu=1.295ms wire_in=10566 wire_out=9811 ch=9742/msg=20245 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50073
+tls_bench client: conn=6 ok tcp=50.910ms dur=103.302ms cpu=1.139ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50155
+tls_bench client: conn=7 ok tcp=50.894ms dur=103.129ms cpu=1.210ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50114
+tls_bench client: conn=8 ok tcp=50.826ms dur=103.198ms cpu=1.334ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50073
+tls_bench client: conn=9 ok tcp=50.827ms dur=103.035ms cpu=1.216ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50070
+tls_bench client: conn=10 ok tcp=51.063ms dur=104.265ms cpu=1.251ms wire_in=10564 wire_out=9811 ch=9742/msg=20243 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50391
+tls_bench client: conn=11 ok tcp=50.939ms dur=103.345ms cpu=1.184ms wire_in=10566 wire_out=9811 ch=9742/msg=20245 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50138
+tls_bench client: conn=12 ok tcp=50.868ms dur=103.083ms cpu=1.142ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50087
+tls_bench client: conn=13 ok tcp=50.917ms dur=103.173ms cpu=1.166ms wire_in=10566 wire_out=9811 ch=9742/msg=20245 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50125
+tls_bench client: conn=14 ok tcp=50.954ms dur=102.919ms cpu=1.290ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50167
+tls_bench client: conn=15 ok tcp=50.874ms dur=102.960ms cpu=1.133ms wire_in=10564 wire_out=9811 ch=9742/msg=20243 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50124
+tls_bench client: conn=16 ok tcp=50.959ms dur=103.831ms cpu=1.219ms wire_in=10565 wire_out=9811 ch=9742/msg=20244 key_shares=1/1 group=frodo640aes segs=13/15 rtt_us=50161
+tls_bench client: OK 17/17 connections (group=frodo640aes)

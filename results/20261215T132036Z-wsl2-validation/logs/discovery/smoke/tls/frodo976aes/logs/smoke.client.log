@@ -1,0 +1,6 @@
+# started_utc=2026-12-15T13:22:46Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/cert.pem --host 127.0.0.1 --port 39519 --handshakes 1 --warmup 0 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/frodo976aes/raw/smoke.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/frodo976aes/raw/smoke.client.process.json --group frodo976aes --algorithm FrodoKEM-976-AES --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation-smoke --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib
+tls_bench client: group=frodo976aes host=127.0.0.1 port=39519 handshakes=1 warmup=0 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.152ms dur=2.836ms cpu=1.627ms wire_in=16590 wire_out=15827 ch=15758/msg=32285 key_shares=1/1 group=frodo976aes segs=4/6 rtt_us=25
+tls_bench client: OK 1/1 connections (group=frodo976aes)

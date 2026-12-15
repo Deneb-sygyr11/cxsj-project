@@ -1,0 +1,415 @@
+# VERSIONS.lock - pinned toolchain lock for the PQ KEM TLS benchmark platform.
+#
+# This file records the exact sources, build options, runtime environment and
+# verified inventory of the single toolchain profile pinned by this repository:
+#   OpenSSL 3.2.0-alpha2 + liboqs 0.7.2 + oqs-provider 0.4.0
+# It is maintained by the toolchain owner and must stay consistent with
+# config/toolchains.yaml and scripts/build_toolchain.sh (the three are checked
+# against each other by docs/BUILD.md and docs/M1_BUILD_REPORT.md).
+#
+# Do not change any version, tag, commit or archive checksum here without
+# rebuilding and re-validating the profile. Additional profiles must be added
+# to config/toolchains.yaml with their own pins and validated independently;
+# timings or baselines must never be mixed across profiles.
+#
+# Machine-readable YAML; verified 2026-12-15 on WSL2 Ubuntu 24.04.
+
+schema_version: "1.0"
+status: verified
+profile: oqs-3.2.0-alpha2__oqsprov-0.4.0
+generated: "2026-12-15"
+verified_at: "2026-12-15T21:11:48+08:00"
+profile_config: config/toolchains.yaml
+build_script: scripts/build_toolchain.sh
+harness_build_script: scripts/build_bench.sh
+harness_cmake: CMakeLists.txt
+m1_report: docs/M1_BUILD_REPORT.md
+evidence_dir: results/m1-toolchain
+
+toolchain_prefix: /opt/pqbench
+profile_sources:
+  openssl: https://github.com/openssl/openssl.git
+  liboqs: https://github.com/open-quantum-safe/liboqs.git
+  oqs_provider: https://github.com/open-quantum-safe/oqs-provider.git
+patches:
+  # No source patches are applied to any component. The only build-time
+  # workaround is a GCC 13 compiler launcher for liboqs (see liboqs notes).
+  source_patches: []
+  patch_dir: patches/
+
+environment:
+  hostname: LAPTOP-DJIG462T
+  os: "Ubuntu 24.04.4 LTS (Noble Numbat)"
+  kernel: "6.18.33.2-microsoft-standard-WSL2"
+  arch: x86_64
+  environment_class: wsl2
+  data_class: development-validation
+  wsl2: true
+  cpu_model: "13th Gen Intel(R) Core(TM) i7-13650HX"
+  cpu_cores: 10
+  cpu_threads: 20
+  cpu_isa_flags:
+    [sse4_1, sse4_2, avx, avx2, avx_vnni, fma, f16c, aes, pclmulqdq, sha_ni,
+     vaes, vpclmulqdq, gfni, bmi1, bmi2, adx, movbe, popcnt, rdseed, rdrand]
+  memory_gib: 11
+  compiler: "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  gxx: "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  cmake: "3.28.3"
+  ninja: "1.11.1"
+  perl: "5.38.2"
+  python: "3.12.3"
+  python_packages:
+    PyYAML: "6.0.1"
+    numpy: "1.26.4"
+    matplotlib: "3.6.3"
+  installed_via: "apt (no pip/venv required)"
+  perf:
+    available: false
+    reason: "WSL2 kernel 6.18.33.2-microsoft has no matching linux-tools package; /usr/bin/perf from linux-tools-6.8.0-155 reports 'perf not found for kernel 6.18.33.2-microsoft'. Recorded as unavailable, never faked."
+  key_packages:
+    - build-essential 12.10ubuntu1
+    - cmake 3.28.3-1build7
+    - ninja-build 1.11.1-2
+    - pkg-config 1.8.1-2build1
+    - git 1:2.43.0-1ubuntu7.5
+    - wget 1.21.4-1ubuntu4.5
+    - curl 8.5.0-2ubuntu10.16
+    - perl 5.38.2
+    - python3 3.12.3-0ubuntu2.1
+    - python3-yaml 6.0.1-2build2
+    - python3-numpy 1:1.26.4+ds-6ubuntu1
+    - python3-matplotlib 3.6.3-1ubuntu5
+    - iproute2 6.1.0-1ubuntu6.4
+    - iputils-ping 3:20240117-1ubuntu0.1
+    - util-linux 2.39.3-9ubuntu6.6
+    - procps 2:4.0.4-4ubuntu3.2
+  notes:
+    - "libssl-dev is deliberately NOT installed: the benchmark must link only the pinned OpenSSL under /opt/pqbench."
+    - "WSL2 is a development-validation environment. Formal data requires bare-metal Linux x86_64 or a standalone Linux VM (docs/DESIGN_SPEC.md)."
+
+runtime_environment:
+  # Required for every process that loads the pinned OpenSSL/liboqs stack.
+  LD_LIBRARY_PATH: /opt/pqbench/openssl-3.2.0-alpha2/lib64:/opt/pqbench/liboqs-0.7.2/lib
+  OPENSSL_MODULES: /opt/pqbench/oqs-provider-0.4.0/lib
+  OPENSSL_MODULES_alternative: /opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules
+  OPENSSL_CONF: null
+  openssl_conf_optional: /opt/pqbench/oqs-provider-0.4.0/oqs.cnf
+  providers: [default, oqsprovider]
+  provider_flags: "-provider default -provider oqsprovider"
+  notes:
+    - "oqsprovider must be loaded explicitly together with the default provider; the installed openssl.cnf does not auto-load it."
+    - "An optional auto-load config is installed at /opt/pqbench/oqs-provider-0.4.0/oqs.cnf; set OPENSSL_CONF to it to auto-load both providers."
+    - "OpenSSL libraries are installed in lib64/ (not lib/). The originally installed openssl binary has an ineffective RUNPATH .../lib, so LD_LIBRARY_PATH=.../lib64 is always required for it. scripts/build_toolchain.sh builds with -Wl,-rpath,.../lib64."
+    - "Harness binaries (kem_bench, tls_bench, libmemcount.so) carry an absolute RPATH to the pinned OpenSSL lib64 and liboqs lib directories, so they do not resolve the system libssl.so.3/libcrypto.so.3."
+    - "oqs-provider 0.4.0 has no runtime version query API; its version is reported by 'openssl list -providers -verbose' (version: 0.4.0, build info: OQS Provider v.0.4.0 based on liboqs v.0.7.2)."
+
+components:
+  openssl:
+    name: OpenSSL
+    version: "3.2.0-alpha2"
+    release_date: "2023-09-28"
+    tag: openssl-3.2.0-alpha2
+    commit: 1e6b4baf546f46211e4f5c389c961d9878bbd198
+    source_url: https://github.com/openssl/openssl.git
+    archive_url: https://github.com/openssl/openssl/archive/refs/tags/openssl-3.2.0-alpha2.tar.gz
+    archive_sha256: acc5b9bf577a989543301a584df9d1c235004157bc90b5e69b4d74b4dbee0411
+    install_prefix: /opt/pqbench/openssl-3.2.0-alpha2
+    bin: /opt/pqbench/openssl-3.2.0-alpha2/bin/openssl
+    include_dir: /opt/pqbench/openssl-3.2.0-alpha2/include
+    lib_dir: /opt/pqbench/openssl-3.2.0-alpha2/lib64
+    modules_dir: /opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules
+    openssldir: /opt/pqbench/openssl-3.2.0-alpha2/ssl
+    sonames:
+      libcrypto: libcrypto.so.3
+      libssl: libssl.so.3
+    configure_as_built:
+      # Exact arguments recovered from configdata.pm "perlargv" of the
+      # installed build (built by the lead before the script existed).
+      args:
+        - linux-x86_64
+        - --prefix=/opt/pqbench/openssl-3.2.0-alpha2
+        - --openssldir=/opt/pqbench/openssl-3.2.0-alpha2/ssl
+        - shared
+        - no-docs
+        - no-tests
+        - -Wl,-rpath,/opt/pqbench/openssl-3.2.0-alpha2/lib
+      install_commands: ["make -j20", "make install_sw", "make install_ssldirs (run afterwards because OPENSSLDIR /ssl was missing)"]
+      installed_rpath: /opt/pqbench/openssl-3.2.0-alpha2/lib
+      rpath_note: "Ineffective because shared libraries are installed into lib64/; runtime tools always set LD_LIBRARY_PATH=.../lib64."
+    configure_reproducible:
+      # What scripts/build_toolchain.sh does for a clean rebuild (also proven
+      # against a temporary prefix; see evidence/toolchain_rebuild_verify.txt).
+      command: "perl <src>/Configure linux-x86_64 --prefix=<prefix>/openssl-3.2.0-alpha2 --openssldir=<prefix>/openssl-3.2.0-alpha2/ssl --libdir=lib64 shared no-docs no-tests -Wl,-rpath,<prefix>/openssl-3.2.0-alpha2/lib64"
+      build_command: "make -jN"
+      install_command: "make install_sw install_ssldirs"
+      out_of_tree: true
+    version_output: "OpenSSL 3.2.0-alpha2 28 Sep 2023 (Library: OpenSSL 3.2.0-alpha2 28 Sep 2023)"
+    compiler_flags_recorded: "gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG"
+
+  liboqs:
+    name: liboqs
+    version: "0.7.2"
+    tag: "0.7.2"
+    commit: ea44f391fd8f43dad6d42026e5c631f82e561a5a
+    source_url: https://github.com/open-quantum-safe/liboqs.git
+    archive_url: https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.7.2.tar.gz
+    archive_sha256: 8432209a3dc7d96af03460fc161676c89e14fca5aaa588a272eb43992b53de76
+    install_prefix: /opt/pqbench/liboqs-0.7.2
+    include_dir: /opt/pqbench/liboqs-0.7.2/include
+    lib_dir: /opt/pqbench/liboqs-0.7.2/lib
+    library: /opt/pqbench/liboqs-0.7.2/lib/liboqs.so
+    soname: liboqs.so.2
+    cmake_package: /opt/pqbench/liboqs-0.7.2/lib/cmake/liboqs
+    build:
+      generator: Ninja
+      build_type: Release
+      build_shared_libs: ON
+      oqs_build_only_lib: ON
+      oqs_dist_build: OFF
+      oqs_use_openssl: ON
+      oqs_opt_target: auto
+      openssl_root_dir: /opt/pqbench/openssl-3.2.0-alpha2
+      install_libdir: lib
+      install_rpath: /opt/pqbench/openssl-3.2.0-alpha2/lib64
+      build_with_install_rpath: ON
+      compile_flags_sample: "-O3 -DNDEBUG -std=gnu11 -fPIC -fvisibility=hidden -march=native -Werror -Wall -Wextra -Wpedantic -Wstrict-prototypes -Wshadow -Wformat=2 -Wfloat-equal -Wwrite-strings -O3 -fomit-frame-pointer -fdata-sections -ffunction-sections -Wl,--gc-sections"
+    portability_note: "OQS_OPT_TARGET=auto compiles with -march=native (AVX2/AVX-VNNI code paths for this i7-13650HX). liboqs is not portable across CPU models; rebuild on a different CPU."
+    gcc13_workaround:
+      problem: "liboqs 0.7.2 compiles with -Werror. GCC 13 added -Wenum-int-mismatch, which fires on FrodoKEM's int-returning wrappers versus OQS_STATUS declarations (e.g. OQS_KEM_frodokem_640_shake_keypair)."
+      solution: "CMAKE_C_COMPILER_LAUNCHER=<build>/gcc-compat-wrapper.sh, where the wrapper runs: exec \"$@\" -Wno-enum-int-mismatch. The flag is appended after all compiler flags, so -Werror stays active for every other diagnostic."
+      source_patches: none
+    inventory:
+      enabled_kems: 44
+      classic_mceliece_kems: 10
+      families:
+        BIKE: 2
+        Classic-McEliece: 10
+        HQC: 3
+        Kyber: 3
+        Kyber-90s: 3
+        NTRU: 6
+        NTRU-Prime: 8
+        Saber: 3
+        FrodoKEM: 6
+      kem_names: [BIKE-L1, BIKE-L3, Classic-McEliece-348864, Classic-McEliece-348864f,
+        Classic-McEliece-460896, Classic-McEliece-460896f, Classic-McEliece-6688128,
+        Classic-McEliece-6688128f, Classic-McEliece-6960119, Classic-McEliece-6960119f,
+        Classic-McEliece-8192128, Classic-McEliece-8192128f, HQC-128, HQC-192, HQC-256,
+        Kyber512, Kyber768, Kyber1024, Kyber512-90s, Kyber768-90s, Kyber1024-90s,
+        NTRU-HPS-2048-509, NTRU-HPS-2048-677, NTRU-HPS-4096-821, NTRU-HPS-4096-1229,
+        NTRU-HRSS-701, NTRU-HRSS-1373, ntrulpr653, ntrulpr761, ntrulpr857, ntrulpr1277,
+        sntrup653, sntrup761, sntrup857, sntrup1277, LightSaber-KEM, Saber-KEM,
+        FireSaber-KEM, FrodoKEM-640-AES, FrodoKEM-640-SHAKE, FrodoKEM-976-AES,
+        FrodoKEM-976-SHAKE, FrodoKEM-1344-AES, FrodoKEM-1344-SHAKE]
+
+  oqs_provider:
+    name: oqs-provider
+    version: "0.4.0"
+    release_date: "2022-08-22"
+    tag: "0.4.0"
+    commit: 3f3d8a8cf331c73a26fe93a598273997cb54eb4f
+    source_url: https://github.com/open-quantum-safe/oqs-provider.git
+    archive_url: https://github.com/open-quantum-safe/oqs-provider/archive/refs/tags/0.4.0.tar.gz
+    archive_sha256: ffe0510fd5b41395cbaa80765b6fb06fb87e11fa7339cd65543c39b96292e883
+    install_prefix: /opt/pqbench/oqs-provider-0.4.0
+    lib_dir: /opt/pqbench/oqs-provider-0.4.0/lib
+    module: /opt/pqbench/oqs-provider-0.4.0/lib/oqsprovider.so
+    module_in_openssl: /opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules/oqsprovider.so
+    auto_load_config: /opt/pqbench/oqs-provider-0.4.0/oqs.cnf
+    build:
+      generator: Ninja
+      build_type: Release
+      openssl_root_dir: /opt/pqbench/openssl-3.2.0-alpha2
+      cmake_prefix_path: "/opt/pqbench/openssl-3.2.0-alpha2;/opt/pqbench/liboqs-0.7.2"
+      liboqs_dir: /opt/pqbench/liboqs-0.7.2/lib/cmake/liboqs
+      install_rpath: "/opt/pqbench/liboqs-0.7.2/lib;/opt/pqbench/openssl-3.2.0-alpha2/lib64"
+      build_with_install_rpath: ON
+      target: oqsprovider
+      openssl_bldtop: "/nonexistent-pqbench-openssl-test-tree (upstream test targets that need OpenSSL libtestutil.a are skipped; validation is done by scripts/build_toolchain.sh)"
+      install_note: "oqs-provider 0.4.0 has no CMake install target; the script copies oqsprov/oqsprovider.so to both module paths and writes oqs.cnf."
+    shared_library_dependencies:
+      needed: [liboqs.so.2, libcrypto.so.3, libc.so.6]
+      runpath: "/opt/pqbench/liboqs-0.7.2/lib:/opt/pqbench/openssl-3.2.0-alpha2/lib64"
+    provider_load:
+      version: "0.4.0"
+      name: "OpenSSL OQS Provider"
+      build_info: "OQS Provider v.0.4.0 based on liboqs v.0.7.2"
+      status: active
+    inventory:
+      evp_kem_algorithms_oqsprovider: 91
+      evp_kem_algorithms_default: 4
+      evp_kem_algorithms_total: 95
+      evp_kems_pure: 34
+      evp_kems_hybrid: 57
+      tls_group_capability_total: 90
+      tls_groups_pure: 34
+      tls_groups_hybrid: 56
+      tls_groups_ecp_hybrid: 34
+      tls_groups_ecx_hybrid: 22
+      tls_group_baselines_from_default_provider: [x25519, P-256]
+      kem_only_not_tls_groups: [x448_bikel3]
+      not_exposed_by_provider:
+        - Classic-McEliece-348864
+        - Classic-McEliece-348864f
+        - Classic-McEliece-460896
+        - Classic-McEliece-460896f
+        - Classic-McEliece-6688128
+        - Classic-McEliece-6688128f
+        - Classic-McEliece-6960119
+        - Classic-McEliece-6960119f
+        - Classic-McEliece-8192128
+        - Classic-McEliece-8192128f
+      inventory_note: >-
+        The 57th hybrid EVP KEM is x448_bikel3: it is registered as a KEM but
+        is not advertised in the TLS-GROUP capability. All other KEM names
+        match the 90 TLS groups exactly. Classic McEliece is not registered
+        by oqs-provider 0.4.0 at all (minimum public key 261120 bytes exceeds
+        the TLS 1.3 KeyShare 16-bit length bound of 65535 bytes; oqs-provider's
+        generated tables also omit it). See results/m1-toolchain/group_naming_quirks.txt.
+
+groups:
+  baseline: [x25519, P-256]
+  primary_baseline: x25519
+  counts:
+    baseline: 2
+    pure: 34
+    hybrid: 56
+    hybrid_ecp: 34
+    hybrid_ecx: 22
+    oqsprovider_total: 90
+  naming_rules:
+    pure: "<oqs name> (e.g. kyber768, hqc128, bikel1)"
+    ecp_hybrid: "p256_<name> for 128-bit KEMs, p384_<name> for 192-bit, p521_<name> for 256-bit"
+    ecx_hybrid: "x25519_<name> for 128-bit KEMs, x448_<name> for 192-bit; none for 256-bit KEMs or bikel3"
+    kyber768: "192-bit KEM: hybrids are p384_kyber768 and x448_kyber768; p256_kyber768 and x25519_kyber768 do NOT exist and are rejected by SSL_set1_groups_list"
+    P-256: "configured baseline name is P-256; OpenSSL reports the canonical curve name secp256r1 in 'Shared groups:'"
+  pure:
+    [frodo640aes, frodo640shake, frodo976aes, frodo976shake, frodo1344aes, frodo1344shake,
+     kyber512, kyber768, kyber1024, ntru_hps2048509, ntru_hps2048677, ntru_hps4096821,
+     ntru_hps40961229, ntru_hrss701, ntru_hrss1373, lightsaber, saber, firesaber,
+     bikel1, bikel3, kyber90s512, kyber90s768, kyber90s1024, hqc128, hqc192, hqc256,
+     ntrulpr653, ntrulpr761, ntrulpr857, ntrulpr1277, sntrup653, sntrup761, sntrup857,
+     sntrup1277]
+  hybrid_ecp:
+    [p256_frodo640aes, p256_frodo640shake, p384_frodo976aes, p384_frodo976shake,
+     p521_frodo1344aes, p521_frodo1344shake, p256_kyber512, p384_kyber768,
+     p521_kyber1024, p256_ntru_hps2048509, p384_ntru_hps2048677, p521_ntru_hps4096821,
+     p521_ntru_hps40961229, p384_ntru_hrss701, p521_ntru_hrss1373, p256_lightsaber,
+     p384_saber, p521_firesaber, p256_bikel1, p384_bikel3, p256_kyber90s512,
+     p384_kyber90s768, p521_kyber90s1024, p256_hqc128, p384_hqc192, p521_hqc256,
+     p256_ntrulpr653, p256_ntrulpr761, p384_ntrulpr857, p521_ntrulpr1277,
+     p256_sntrup653, p256_sntrup761, p384_sntrup857, p521_sntrup1277]
+  hybrid_ecx:
+    [x25519_frodo640aes, x25519_frodo640shake, x448_frodo976aes, x448_frodo976shake,
+     x25519_kyber512, x448_kyber768, x25519_ntru_hps2048509, x448_ntru_hps2048677,
+     x448_ntru_hrss701, x25519_lightsaber, x448_saber, x25519_bikel1,
+     x25519_kyber90s512, x448_kyber90s768, x25519_hqc128, x448_hqc192,
+     x25519_ntrulpr653, x25519_ntrulpr761, x448_ntrulpr857, x25519_sntrup653,
+     x25519_sntrup761, x448_sntrup857]
+
+verification:
+  script: "scripts/build_toolchain.sh --check"
+  script_requires:
+    - "OpenSSL 3.2.0-alpha2 binary/libs; effective LD_LIBRARY_PATH=.../lib64"
+    - "liboqs 0.7.2 library + pinned libcrypto resolution; 44 enabled KEMs (10 Classic-McEliece)"
+    - "oqsprovider 0.4.0 loads with default provider; build info reports liboqs v.0.7.2"
+    - "91 oqsprovider EVP KEMs (+4 default-provider entries); 90 TLS-GROUP capabilities (34 pure + 34 ECP + 22 ECX)"
+    - "four real TLS 1.3 handshakes: x25519, kyber768, hqc128, p384_kyber768 (unless --no-smoke)"
+  check_result: "PASS (exit 0); see evidence/build_toolchain_check_actual.txt and build_toolchain_check_rebuilt.txt"
+  tls_smoke:
+    required:
+      x25519: PASS
+      P-256: PASS
+      kyber768: PASS
+      kyber512: PASS
+      hqc128: PASS
+      bikel1: PASS
+      p384_kyber768: PASS
+      x448_kyber768: PASS
+      p256_kyber512: PASS
+      x25519_kyber512: PASS
+    all_provider_groups:
+      attempted: 90
+      passed: 90
+      failed: 0
+      method: "s_server -tls1_3 -groups G -www + s_client -tls1_3 -groups G; both sides restricted to G; verified TLSv1.3, cipher and 'Shared groups: G'"
+      transcript: results/m1-toolchain/smoke_all.tsv
+  expected_failures:
+    - group: p256_kyber768
+      reason: "does not exist; kyber768 is L3 -> p384_kyber768/x448_kyber768"
+      observed: "SSL routines:gid_cb:passed invalid argument:ssl/t1_lib.c:1071:group 'p256_kyber768' cannot be set (client_rc=1, server_rc=1)"
+    - group: x25519_kyber768
+      reason: "does not exist"
+      observed: "group 'x25519_kyber768' cannot be set (client_rc=1, server_rc=1)"
+    - group: mceliece348864
+      reason: "Classic McEliece is not registered by oqs-provider 0.4.0"
+      observed: "group 'mceliece348864' cannot be set (client_rc=1, server_rc=1)"
+  classic_mceliece:
+    liboqs_kems: 10
+    provider_kems: 0
+    provider_tls_groups: 0
+    functional_probe: "OQS_KEM_new/Keypair/Encaps/Decaps OK for Classic-McEliece-348864: pk=261120 sk=6452 ct=128 ss=32 match=YES; Kyber768: pk=1184 sk=2400 ct=1088 ss=32 match=YES"
+    reason: "oqs-provider 0.4.0's generated KEM/TLS-GROUP tables omit Classic McEliece; minimum public key 261120 bytes exceeds the TLS 1.3 KeyShareEntry 16-bit length limit (65535 bytes). Benchmarked as a liboqs KEM primitive only (not a TLS group)."
+
+harness_build:
+  cmake_project: CMakeLists.txt
+  build_dir: build/bench
+  config_dump: build/bench/build_config.txt
+  artifacts:
+    - build/bench/bin/kem_bench
+    - build/bench/bin/tls_bench
+    - build/bench/bin/libmemcount.so
+  cmake_flags:
+    - -DCMAKE_BUILD_TYPE=Release
+    - -DOPENSSL_ROOT_DIR=/opt/pqbench/openssl-3.2.0-alpha2
+    - -DLIBOQS_ROOT=/opt/pqbench/liboqs-0.7.2
+    - -DCMAKE_PREFIX_PATH=/opt/pqbench/openssl-3.2.0-alpha2;/opt/pqbench/liboqs-0.7.2;/opt/pqbench/liboqs-0.7.2/lib/cmake/liboqs
+    - -Dliboqs_DIR=/opt/pqbench/liboqs-0.7.2/lib/cmake/liboqs
+  c_flags: "-O2 -DNDEBUG"
+  embedded_rpath:
+    - /opt/pqbench/openssl-3.2.0-alpha2/lib64
+    - /opt/pqbench/openssl-3.2.0-alpha2/lib
+    - /opt/pqbench/liboqs-0.7.2/lib
+    - /opt/pqbench/liboqs-0.7.2/lib64
+  verified:
+    status: "built and verified with scripts/build_bench.sh; all three artifacts exist and resolve pinned libssl/libcrypto/liboqs with no LD_LIBRARY_PATH (RPATH only)"
+    tls_bench_list_groups: "oqsprovider_groups=90, baseline_only=2, total=92"
+    kem_bench_version: "kem_bench 1.0.0 (liboqs_version 0.7.2, schema 1.0)"
+    tls_bench_version: "tls_bench 1.0.0 (schema 1.0; OpenSSL 3.2.0-alpha2 28 Sep 2023)"
+    evidence: results/m1-toolchain/harness_build.txt
+
+evidence:
+  dir: results/m1-toolchain
+  files:
+    - tls_groups.tsv
+    - smoke_all.tsv
+    - tls_smoke_required.tsv
+    - group_names_pure.txt
+    - group_names_hybrid.txt
+    - group_names_all.txt
+    - group_naming_quirks.txt
+    - provider_kem_names.txt
+    - liboqs_kem_names.txt
+    - kem_list.txt
+    - liboqs_kem_probe.txt
+    - providers_verbose.txt
+    - openssl_version_a.txt
+    - build_options.txt
+    - environment.txt
+    - ldd_provider.txt
+    - readelf_provider.txt
+    - ldd_liboqs.txt
+    - readelf_liboqs.txt
+    - ldd_openssl_app.txt
+    - readelf_openssl_app.txt
+    - build_toolchain_check_actual.txt
+    - build_toolchain_check_rebuilt.txt
+    - toolchain_rebuild_verify.txt
+    - harness_build.txt
+    - caps_probe.c
+    - liboqs_probe.c
+    - tls_smoke/ (representative server/client logs + negative quirk logs)
+  logs:
+    - /opt/pqbench/logs/  (M1-era build logs: liboqs, oqs-provider)
+    - /home/sygyr11/pqbench/logs/openssl-build.log (original OpenSSL build)
+    - /home/sygyr11/pqbench/verify/prefix/logs/ (scripted reproducible rebuild logs)

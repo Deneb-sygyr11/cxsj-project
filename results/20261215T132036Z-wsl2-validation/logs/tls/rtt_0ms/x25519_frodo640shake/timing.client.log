@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:25:41Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 37299 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_frodo640shake/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_frodo640shake/timing.client.process.json --group x25519_frodo640shake --algorithm FrodoKEM-640-SHAKE --family lattice --category hybrid --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=x25519_frodo640shake host=127.0.0.1 port=37299 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.067ms dur=4.177ms cpu=2.270ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=21
+tls_bench client: conn=1 ok tcp=0.055ms dur=3.323ms cpu=1.763ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=11
+tls_bench client: conn=2 ok tcp=0.030ms dur=3.473ms cpu=1.887ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=10
+tls_bench client: conn=3 ok tcp=0.061ms dur=3.529ms cpu=1.883ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=17
+tls_bench client: conn=4 ok tcp=0.040ms dur=3.367ms cpu=1.873ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=10
+tls_bench client: conn=5 ok tcp=0.058ms dur=3.633ms cpu=1.913ms wire_in=10598 wire_out=9843 ch=9774/msg=20309 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=17
+tls_bench client: conn=6 ok tcp=0.034ms dur=3.390ms cpu=1.927ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=10
+tls_bench client: conn=7 ok tcp=0.039ms dur=3.599ms cpu=1.947ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=10
+tls_bench client: conn=8 ok tcp=0.064ms dur=3.504ms cpu=1.885ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=20
+tls_bench client: conn=9 ok tcp=0.040ms dur=4.650ms cpu=1.829ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=11
+tls_bench client: conn=10 ok tcp=0.053ms dur=3.523ms cpu=1.882ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=20
+tls_bench client: conn=11 ok tcp=0.037ms dur=3.391ms cpu=1.819ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=9
+tls_bench client: conn=12 ok tcp=0.059ms dur=3.378ms cpu=1.876ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=19
+tls_bench client: conn=13 ok tcp=0.042ms dur=3.323ms cpu=1.790ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=14
+tls_bench client: conn=14 ok tcp=0.027ms dur=3.670ms cpu=1.913ms wire_in=10597 wire_out=9843 ch=9774/msg=20308 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=10
+tls_bench client: conn=15 ok tcp=0.048ms dur=3.451ms cpu=1.823ms wire_in=10596 wire_out=9843 ch=9774/msg=20307 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=14
+tls_bench client: conn=16 ok tcp=0.026ms dur=3.395ms cpu=1.808ms wire_in=10598 wire_out=9843 ch=9774/msg=20309 key_shares=1/1 group=x25519_frodo640shake segs=4/6 rtt_us=9
+tls_bench client: OK 17/17 connections (group=x25519_frodo640shake)

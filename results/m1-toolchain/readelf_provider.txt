@@ -1,0 +1,30 @@
+
+Dynamic section at offset 0x97cb0 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [liboqs.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/opt/pqbench/liboqs-0.7.2/lib:/opt/pqbench/openssl-3.2.0-alpha2/lib64]
+ 0x000000000000000c (INIT)               0x41000
+ 0x000000000000000d (FINI)               0x6021c
+ 0x0000000000000019 (INIT_ARRAY)         0x744f0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x744f8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2f0
+ 0x0000000000000005 (STRTAB)             0x4c80
+ 0x0000000000000006 (SYMTAB)             0x1080
+ 0x000000000000000a (STRSZ)              28832 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x97fe8
+ 0x0000000000000002 (PLTRELSZ)           4704 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x3f0e0
+ 0x0000000000000007 (RELA)               0xc290
+ 0x0000000000000008 (RELASZ)             208464 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0xc220
+ 0x000000006fffffff (VERNEEDNUM)         2
+ 0x000000006ffffff0 (VERSYM)             0xbd20
+ 0x000000006ffffff9 (RELACOUNT)          7782
+ 0x0000000000000000 (NULL)               0x0

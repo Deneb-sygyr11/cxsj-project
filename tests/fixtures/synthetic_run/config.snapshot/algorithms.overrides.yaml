@@ -1,0 +1,392 @@
+# Human-maintained algorithm inventory overrides.
+#
+# `scripts/discover_algorithms.py` discovers every enabled liboqs KEM and every
+# TLS group advertised by oqs-provider, then merges the metadata below to build
+# config/algorithms.yaml and docs/ALGORITHMS.md. Discovery is dynamic: a new
+# liboqs KEM or provider TLS group appears automatically; add an entry here (or
+# in a local override file via --overrides) to supply/repair classification,
+# security-level and naming metadata. No C code or timing loop needs to change.
+#
+# Family rule (hard requirement): lattice = Kyber/Kyber90s, NTRU, NTRU Prime,
+# FrodoKEM, Saber. code = BIKE, HQC, Classic McEliece.
+# Do NOT re-label Kyber round 3 as ML-KEM / FIPS 203. This toolchain predates
+# FIPS 203 and liboqs 0.7.2 exposes round-3 Kyber names only.
+
+schema_version: "1.0"
+
+# Baseline groups come from OpenSSL's default provider. They are configured,
+# smoke-tested by discovery, and never mixed with PQ/hybrid groups.
+baselines:
+  - group: x25519
+    algorithm: X25519
+    family: classical
+    category: baseline
+    classical_component: X25519
+    security_bits: 128
+    nist_level: null
+    provider: default
+    implementation: "OpenSSL 3.2.0-alpha2 native"
+    notes: "Primary baseline. Slowdown denominators are computed against this group in the same profile/scenario run."
+  - group: P-256
+    algorithm: P-256
+    family: classical
+    category: baseline
+    classical_component: P-256
+    security_bits: 128
+    nist_level: null
+    provider: default
+    implementation: "OpenSSL 3.2.0-alpha2 native"
+    notes: "Optional secondary baseline; not the default denominator."
+
+# KEM metadata. `tls_name` is the base name used by oqs-provider 0.4.0 for the
+# pure group and as the suffix of hybrid group names (e.g. p384_<tls_name>).
+# null means the KEM is not exposed as a TLS group by this provider version
+# (Classic McEliece: key exchange messages exceed the TLS key-share bound).
+kems:
+  "Kyber512":
+    family: lattice
+    parameter_set: "Kyber-512"
+    security_bits: 128
+    nist_level: 1
+    tls_name: kyber512
+    standardization_status: "NIST PQC Round 3 winner (selected 2022); round-3 Kyber, not FIPS-203 ML-KEM"
+  "Kyber768":
+    family: lattice
+    parameter_set: "Kyber-768"
+    security_bits: 192
+    nist_level: 3
+    tls_name: kyber768
+    standardization_status: "NIST PQC Round 3 winner (selected 2022); round-3 Kyber, not FIPS-203 ML-KEM"
+  "Kyber1024":
+    family: lattice
+    parameter_set: "Kyber-1024"
+    security_bits: 256
+    nist_level: 5
+    tls_name: kyber1024
+    standardization_status: "NIST PQC Round 3 winner (selected 2022); round-3 Kyber, not FIPS-203 ML-KEM"
+  "Kyber512-90s":
+    family: lattice
+    parameter_set: "Kyber-512-90s"
+    security_bits: 128
+    nist_level: 1
+    tls_name: kyber90s512
+    standardization_status: "Kyber 90s variant (AES-256-CTR/SHA-256); round-3 Kyber family, not FIPS-203 ML-KEM"
+  "Kyber768-90s":
+    family: lattice
+    parameter_set: "Kyber-768-90s"
+    security_bits: 192
+    nist_level: 3
+    tls_name: kyber90s768
+    standardization_status: "Kyber 90s variant (AES-256-CTR/SHA-256); round-3 Kyber family, not FIPS-203 ML-KEM"
+  "Kyber1024-90s":
+    family: lattice
+    parameter_set: "Kyber-1024-90s"
+    security_bits: 256
+    nist_level: 5
+    tls_name: kyber90s1024
+    standardization_status: "Kyber 90s variant (AES-256-CTR/SHA-256); round-3 Kyber family, not FIPS-203 ML-KEM"
+  "NTRU-HPS-2048-509":
+    family: lattice
+    parameter_set: "NTRU-HPS-2048-509"
+    security_bits: 128
+    nist_level: 1
+    tls_name: ntru_hps2048509
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "NTRU-HPS-2048-677":
+    family: lattice
+    parameter_set: "NTRU-HPS-2048-677"
+    security_bits: 192
+    nist_level: 3
+    tls_name: ntru_hps2048677
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "NTRU-HPS-4096-821":
+    family: lattice
+    parameter_set: "NTRU-HPS-4096-821"
+    security_bits: 256
+    nist_level: 5
+    tls_name: ntru_hps4096821
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "NTRU-HPS-4096-1229":
+    family: lattice
+    parameter_set: "NTRU-HPS-4096-1229"
+    security_bits: 256
+    nist_level: 5
+    tls_name: ntru_hps40961229
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "NTRU-HRSS-701":
+    family: lattice
+    parameter_set: "NTRU-HRSS-701"
+    security_bits: 192
+    nist_level: 3
+    tls_name: ntru_hrss701
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "NTRU-HRSS-1373":
+    family: lattice
+    parameter_set: "NTRU-HRSS-1373"
+    security_bits: 256
+    nist_level: 5
+    tls_name: ntru_hrss1373
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "ntrulpr653":
+    family: lattice
+    parameter_set: "NTRU Prime ntrulpr653"
+    security_bits: 128
+    nist_level: 1
+    tls_name: ntrulpr653
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "ntrulpr761":
+    family: lattice
+    parameter_set: "NTRU Prime ntrulpr761"
+    security_bits: 128
+    nist_level: 1
+    tls_name: ntrulpr761
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "ntrulpr857":
+    family: lattice
+    parameter_set: "NTRU Prime ntrulpr857"
+    security_bits: 192
+    nist_level: 3
+    tls_name: ntrulpr857
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "ntrulpr1277":
+    family: lattice
+    parameter_set: "NTRU Prime ntrulpr1277"
+    security_bits: 256
+    nist_level: 5
+    tls_name: ntrulpr1277
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "sntrup653":
+    family: lattice
+    parameter_set: "NTRU Prime sntrup653"
+    security_bits: 128
+    nist_level: 1
+    tls_name: sntrup653
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "sntrup761":
+    family: lattice
+    parameter_set: "NTRU Prime sntrup761"
+    security_bits: 128
+    nist_level: 1
+    tls_name: sntrup761
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "sntrup857":
+    family: lattice
+    parameter_set: "NTRU Prime sntrup857"
+    security_bits: 192
+    nist_level: 3
+    tls_name: sntrup857
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "sntrup1277":
+    family: lattice
+    parameter_set: "NTRU Prime sntrup1277"
+    security_bits: 256
+    nist_level: 5
+    tls_name: sntrup1277
+    standardization_status: "NIST PQC Round 3 alternate (not advanced)"
+  "LightSaber-KEM":
+    family: lattice
+    parameter_set: "LightSaber"
+    security_bits: 128
+    nist_level: 1
+    tls_name: lightsaber
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "Saber-KEM":
+    family: lattice
+    parameter_set: "Saber"
+    security_bits: 192
+    nist_level: 3
+    tls_name: saber
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "FireSaber-KEM":
+    family: lattice
+    parameter_set: "FireSaber"
+    security_bits: 256
+    nist_level: 5
+    tls_name: firesaber
+    standardization_status: "NIST PQC Round 3 finalist (not selected for standardization)"
+  "FrodoKEM-640-AES":
+    family: lattice
+    parameter_set: "FrodoKEM-640-AES"
+    security_bits: 128
+    nist_level: 1
+    tls_name: frodo640aes
+    standardization_status: "NIST PQC Round 3 alternate (not selected); AES variant"
+  "FrodoKEM-640-SHAKE":
+    family: lattice
+    parameter_set: "FrodoKEM-640-SHAKE"
+    security_bits: 128
+    nist_level: 1
+    tls_name: frodo640shake
+    standardization_status: "NIST PQC Round 3 alternate (not selected); SHAKE variant"
+  "FrodoKEM-976-AES":
+    family: lattice
+    parameter_set: "FrodoKEM-976-AES"
+    security_bits: 192
+    nist_level: 3
+    tls_name: frodo976aes
+    standardization_status: "NIST PQC Round 3 alternate (not selected); AES variant"
+  "FrodoKEM-976-SHAKE":
+    family: lattice
+    parameter_set: "FrodoKEM-976-SHAKE"
+    security_bits: 192
+    nist_level: 3
+    tls_name: frodo976shake
+    standardization_status: "NIST PQC Round 3 alternate (not selected); SHAKE variant"
+  "FrodoKEM-1344-AES":
+    family: lattice
+    parameter_set: "FrodoKEM-1344-AES"
+    security_bits: 256
+    nist_level: 5
+    tls_name: frodo1344aes
+    standardization_status: "NIST PQC Round 3 alternate (not selected); AES variant"
+  "FrodoKEM-1344-SHAKE":
+    family: lattice
+    parameter_set: "FrodoKEM-1344-SHAKE"
+    security_bits: 256
+    nist_level: 5
+    tls_name: frodo1344shake
+    standardization_status: "NIST PQC Round 3 alternate (not selected); SHAKE variant"
+  "BIKE-L1":
+    family: code
+    parameter_set: "BIKE-L1"
+    security_bits: 128
+    nist_level: 1
+    tls_name: bikel1
+    standardization_status: "NIST PQC Round 3 alternate; advanced to Round 4 (version 0.7.2 era)"
+  "BIKE-L3":
+    family: code
+    parameter_set: "BIKE-L3"
+    security_bits: 192
+    nist_level: 3
+    tls_name: bikel3
+    standardization_status: "NIST PQC Round 3 alternate; advanced to Round 4 (version 0.7.2 era)"
+  "HQC-128":
+    family: code
+    parameter_set: "HQC-128"
+    security_bits: 128
+    nist_level: 1
+    tls_name: hqc128
+    standardization_status: "NIST PQC Round 3 alternate; advanced to Round 4 (version 0.7.2 era)"
+  "HQC-192":
+    family: code
+    parameter_set: "HQC-192"
+    security_bits: 192
+    nist_level: 3
+    tls_name: hqc192
+    standardization_status: "NIST PQC Round 3 alternate; advanced to Round 4 (version 0.7.2 era)"
+  "HQC-256":
+    family: code
+    parameter_set: "HQC-256"
+    security_bits: 256
+    nist_level: 5
+    tls_name: hqc256
+    standardization_status: "NIST PQC Round 3 alternate; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-348864":
+    family: code
+    parameter_set: "Classic-McEliece-348864"
+    security_bits: 128
+    nist_level: 1
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; oqs-provider 0.4.0 exposes no McEliece TLS group. Benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-348864f":
+    family: code
+    parameter_set: "Classic-McEliece-348864f"
+    security_bits: 128
+    nist_level: 1
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-460896":
+    family: code
+    parameter_set: "Classic-McEliece-460896"
+    security_bits: 192
+    nist_level: 3
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-460896f":
+    family: code
+    parameter_set: "Classic-McEliece-460896f"
+    security_bits: 192
+    nist_level: 3
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-6688128":
+    family: code
+    parameter_set: "Classic-McEliece-6688128"
+    security_bits: 256
+    nist_level: 5
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-6688128f":
+    family: code
+    parameter_set: "Classic-McEliece-6688128f"
+    security_bits: 256
+    nist_level: 5
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-6960119":
+    family: code
+    parameter_set: "Classic-McEliece-6960119"
+    security_bits: 256
+    nist_level: 5
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-6960119f":
+    family: code
+    parameter_set: "Classic-McEliece-6960119f"
+    security_bits: 256
+    nist_level: 5
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-8192128":
+    family: code
+    parameter_set: "Classic-McEliece-8192128"
+    security_bits: 256
+    nist_level: 5
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+  "Classic-McEliece-8192128f":
+    family: code
+    parameter_set: "Classic-McEliece-8192128f"
+    security_bits: 256
+    nist_level: 5
+    tls_name: null
+    tls_status: "not_exposed_by_provider"
+    notes: "Classic McEliece public keys exceed the TLS 1.3 KeyShare 16-bit length bound; benchmarked as a KEM primitive only."
+    standardization_status: "NIST PQC Round 3 finalist; advanced to Round 4 (version 0.7.2 era)"
+
+# Groups that are explicitly out of scope or excluded, recorded rather than
+# silently dropped. Signature algorithms are out of scope for this KEM/TLS
+# key-exchange platform. SIKE/SIDH and Rainbow are broken and were removed in
+# oqs-provider 0.4.0 / liboqs 0.7.2; they are listed to make the exclusion
+# visible and auditable.
+excluded:
+  - name: "SIKE / SIDH (all parameter sets)"
+    kind: kem
+    reason: "Cryptographically broken (2022); removed by oqs-provider 0.4.0. Not present in liboqs 0.7.2 KEM list; excluded by scope."
+  - name: "Rainbow (all parameter sets)"
+    kind: signature
+    reason: "Cryptographically broken (2022); removed by oqs-provider 0.4.0; signatures are out of scope."
+  - name: "Signature algorithms (Dilithium, Falcon, SPHINCS+, etc.)"
+    kind: signature
+    reason: "The platform benchmarks KEM key establishment only; signatures are not tested."
+  - name: "Java TLS stacks / non-OpenSSL TLS implementations"
+    kind: implementation
+    reason: "Out of scope for this toolchain profile."

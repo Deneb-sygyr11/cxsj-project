@@ -1,0 +1,1 @@
+kem_bench: algorithm=sntrup857 pk=1322 sk=1999 ct=1184 ss=32 mode=timing

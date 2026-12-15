@@ -1,0 +1,38 @@
+# started_utc=2026-12-15T13:24:17Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 33287 --handshakes 30 --warmup 3 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519/timing.client.process.json --group x25519 --algorithm X25519 --family classical --category baseline --classical-component X25519 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=x25519 host=127.0.0.1 port=33287 handshakes=30 warmup=3 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.067ms dur=0.938ms cpu=0.532ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=21
+tls_bench client: conn=1 ok tcp=0.064ms dur=1.203ms cpu=0.540ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=20
+tls_bench client: conn=2 ok tcp=0.061ms dur=0.637ms cpu=0.405ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=18
+tls_bench client: conn=3 ok tcp=0.087ms dur=0.892ms cpu=0.584ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=31
+tls_bench client: conn=4 ok tcp=0.049ms dur=0.663ms cpu=0.409ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=13
+tls_bench client: conn=5 ok tcp=0.057ms dur=0.687ms cpu=0.448ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=18
+tls_bench client: conn=6 ok tcp=0.074ms dur=0.665ms cpu=0.419ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=25
+tls_bench client: conn=7 ok tcp=0.042ms dur=0.657ms cpu=0.436ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=12
+tls_bench client: conn=8 ok tcp=0.044ms dur=0.630ms cpu=0.394ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=13
+tls_bench client: conn=9 ok tcp=0.060ms dur=0.675ms cpu=0.423ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=19
+tls_bench client: conn=10 ok tcp=0.065ms dur=0.763ms cpu=0.454ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=21
+tls_bench client: conn=11 ok tcp=0.068ms dur=0.740ms cpu=0.464ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=21
+tls_bench client: conn=12 ok tcp=0.073ms dur=0.749ms cpu=0.459ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=23
+tls_bench client: conn=13 ok tcp=0.058ms dur=0.715ms cpu=0.466ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=17
+tls_bench client: conn=14 ok tcp=0.062ms dur=0.670ms cpu=0.411ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=20
+tls_bench client: conn=15 ok tcp=0.074ms dur=0.749ms cpu=0.471ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=21
+tls_bench client: conn=16 ok tcp=0.073ms dur=1.028ms cpu=0.520ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=23
+tls_bench client: conn=17 ok tcp=0.111ms dur=1.017ms cpu=0.494ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=31
+tls_bench client: conn=18 ok tcp=0.068ms dur=0.658ms cpu=0.408ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=20
+tls_bench client: conn=19 ok tcp=0.050ms dur=0.596ms cpu=0.385ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=16
+tls_bench client: conn=20 ok tcp=0.065ms dur=0.773ms cpu=0.486ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=18
+tls_bench client: conn=21 ok tcp=0.070ms dur=0.692ms cpu=0.439ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=22
+tls_bench client: conn=22 ok tcp=0.037ms dur=0.559ms cpu=0.352ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=9
+tls_bench client: conn=23 ok tcp=0.042ms dur=1.117ms cpu=0.669ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=12
+tls_bench client: conn=24 ok tcp=0.073ms dur=0.699ms cpu=0.427ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=24
+tls_bench client: conn=25 ok tcp=0.034ms dur=0.534ms cpu=0.339ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=8
+tls_bench client: conn=26 ok tcp=0.151ms dur=1.078ms cpu=0.540ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=48
+tls_bench client: conn=27 ok tcp=0.063ms dur=0.682ms cpu=0.416ms wire_in=878 wire_out=235 ch=166/msg=981 key_shares=1/1 group=x25519 segs=3/5 rtt_us=20
+tls_bench client: conn=28 ok tcp=0.079ms dur=0.583ms cpu=0.362ms wire_in=876 wire_out=235 ch=166/msg=979 key_shares=1/1 group=x25519 segs=3/5 rtt_us=11
+tls_bench client: conn=29 ok tcp=0.057ms dur=0.696ms cpu=0.448ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=16
+tls_bench client: conn=30 ok tcp=0.067ms dur=0.665ms cpu=0.406ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=21
+tls_bench client: conn=31 ok tcp=0.073ms dur=0.696ms cpu=0.442ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=13
+tls_bench client: conn=32 ok tcp=0.070ms dur=0.744ms cpu=0.457ms wire_in=877 wire_out=235 ch=166/msg=980 key_shares=1/1 group=x25519 segs=3/5 rtt_us=20
+tls_bench client: OK 33/33 connections (group=x25519)

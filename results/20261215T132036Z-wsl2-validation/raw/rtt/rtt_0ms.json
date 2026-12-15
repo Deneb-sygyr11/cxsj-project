@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "record_type": "rtt_measurement",
+  "scenario": "rtt_0ms",
+  "mode": "loopback",
+  "measured_at_utc": "2026-12-15T13:24:17Z",
+  "target": "127.0.0.1",
+  "rtt_actual": {
+    "measured": true,
+    "configured_rtt_ms": 0,
+    "tolerance_ms": 5.0,
+    "within_tolerance": true,
+    "mean_ms": 0.027,
+    "min_ms": 0.023,
+    "max_ms": 0.034,
+    "mdev_ms": 0.003,
+    "count": 10,
+    "count_requested": 10,
+    "packets_transmitted": 10,
+    "packets_received": 10,
+    "loss_pct": 0.0,
+    "interval_s": 0.2,
+    "raw_log": "logs/ping_rtt_0ms.log",
+    "command": [
+      "/usr/bin/ping",
+      "-c",
+      "10",
+      "-i",
+      "0.2",
+      "-W",
+      "2",
+      "127.0.0.1"
+    ],
+    "error": null
+  },
+  "raw_log": "logs/ping_rtt_0ms.log"
+}

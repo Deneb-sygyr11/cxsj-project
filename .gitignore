@@ -1,0 +1,56 @@
+# PQ KEM TLS benchmark platform - repository ignore rules.
+#
+# Policy: build outputs, caches, virtualenvs and temporary logs are ignored.
+# Benchmark run artifacts under results/ ARE deliverables and stay tracked
+# (raw JSONL, process JSON, summary/report/figures, certs, run logs), so they
+# are intentionally NOT ignored here. tests/fixtures/ is tracked as well.
+
+# ---- Build outputs and locally built toolchain artifacts -------------------
+/build/
+/third_party/
+/dist/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+/build_openssl_tmp.sh
+/build_openssl_tmp/
+
+# ---- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Temporary logs and scratch files --------------------------------------
+# NOTE: logs/ inside a results/<run-id>/ directory is part of the run evidence
+# and must be kept; only the top-level scratch log directory is ignored.
+/logs/
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Toolchain investigation scratch scripts at the repo root --------------
+# These ad-hoc probes (upstream_probe*.sh, *_api_probe.sh, ...) were used while
+# bringing up the pinned toolchain; the reproducible entry points are
+# scripts/build_toolchain.sh and scripts/build_bench.sh.
+/*_probe*.sh
+/build_openssl_tmp.sh
+/check_openssl.sh
+/clone_sources.sh
+/download_sources.sh
+/env_probe.sh
+/prep_prefix.sh
+/setup_deps.sh
+/caps_probe.sh

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:28:15Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 41081 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p384_hqc192/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p384_hqc192/timing.client.process.json --group p384_hqc192 --algorithm HQC-192 --family code --category hybrid --classical-component P-384 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p384_hqc192 host=10.200.0.1 port=41081 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.065ms dur=108.802ms cpu=3.624ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50142
+tls_bench client: conn=1 ok tcp=52.505ms dur=108.627ms cpu=2.795ms wire_in=9969 wire_out=4814 ch=4745/msg=14651 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50117
+tls_bench client: conn=2 ok tcp=52.524ms dur=108.636ms cpu=2.488ms wire_in=9969 wire_out=4814 ch=4745/msg=14651 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50084
+tls_bench client: conn=3 ok tcp=52.486ms dur=109.147ms cpu=2.989ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50068
+tls_bench client: conn=4 ok tcp=52.581ms dur=108.582ms cpu=2.455ms wire_in=9969 wire_out=4814 ch=4745/msg=14651 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50118
+tls_bench client: conn=5 ok tcp=52.568ms dur=108.983ms cpu=2.988ms wire_in=9968 wire_out=4814 ch=4745/msg=14650 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50126
+tls_bench client: conn=6 ok tcp=52.501ms dur=108.560ms cpu=2.614ms wire_in=9968 wire_out=4814 ch=4745/msg=14650 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50103
+tls_bench client: conn=7 ok tcp=52.547ms dur=108.646ms cpu=2.802ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50123
+tls_bench client: conn=8 ok tcp=52.485ms dur=108.552ms cpu=2.556ms wire_in=9968 wire_out=4814 ch=4745/msg=14650 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50090
+tls_bench client: conn=9 ok tcp=52.545ms dur=108.610ms cpu=2.671ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50078
+tls_bench client: conn=10 ok tcp=52.525ms dur=108.462ms cpu=2.630ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50097
+tls_bench client: conn=11 ok tcp=52.565ms dur=108.527ms cpu=2.614ms wire_in=9968 wire_out=4814 ch=4745/msg=14650 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50119
+tls_bench client: conn=12 ok tcp=52.573ms dur=108.582ms cpu=2.547ms wire_in=9968 wire_out=4814 ch=4745/msg=14650 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50108
+tls_bench client: conn=13 ok tcp=52.608ms dur=108.399ms cpu=2.645ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50137
+tls_bench client: conn=14 ok tcp=52.555ms dur=108.403ms cpu=2.437ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50129
+tls_bench client: conn=15 ok tcp=52.500ms dur=108.462ms cpu=2.528ms wire_in=9967 wire_out=4814 ch=4745/msg=14649 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50079
+tls_bench client: conn=16 ok tcp=52.518ms dur=108.806ms cpu=2.583ms wire_in=9968 wire_out=4814 ch=4745/msg=14650 key_shares=1/1 group=p384_hqc192 segs=11/12 rtt_us=50117
+tls_bench client: OK 17/17 connections (group=p384_hqc192)

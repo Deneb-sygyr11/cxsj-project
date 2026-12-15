@@ -1,0 +1,1 @@
+kem_bench: algorithm=sntrup653 pk=994 sk=1518 ct=897 ss=32 mode=memory_probe

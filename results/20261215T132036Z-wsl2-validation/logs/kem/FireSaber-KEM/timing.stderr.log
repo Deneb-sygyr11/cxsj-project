@@ -1,0 +1,1 @@
+kem_bench: algorithm=FireSaber-KEM pk=1312 sk=3040 ct=1472 ss=32 mode=timing

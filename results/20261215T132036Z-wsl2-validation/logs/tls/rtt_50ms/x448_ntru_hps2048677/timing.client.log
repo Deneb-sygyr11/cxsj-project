@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:29:29Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 45273 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x448_ntru_hps2048677/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x448_ntru_hps2048677/timing.client.process.json --group x448_ntru_hps2048677 --algorithm NTRU-HPS-2048-677 --family lattice --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=x448_ntru_hps2048677 host=10.200.0.1 port=45273 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.023ms dur=55.136ms cpu=2.239ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50130
+tls_bench client: conn=1 ok tcp=52.129ms dur=53.469ms cpu=0.964ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50241
+tls_bench client: conn=2 ok tcp=51.951ms dur=53.617ms cpu=1.099ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50081
+tls_bench client: conn=3 ok tcp=51.943ms dur=53.644ms cpu=1.029ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50068
+tls_bench client: conn=4 ok tcp=52.055ms dur=54.161ms cpu=0.973ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50099
+tls_bench client: conn=5 ok tcp=52.015ms dur=53.623ms cpu=1.119ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50087
+tls_bench client: conn=6 ok tcp=51.946ms dur=53.805ms cpu=1.219ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50058
+tls_bench client: conn=7 ok tcp=52.030ms dur=53.888ms cpu=1.190ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50139
+tls_bench client: conn=8 ok tcp=51.985ms dur=53.682ms cpu=1.014ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50090
+tls_bench client: conn=9 ok tcp=51.949ms dur=53.872ms cpu=1.074ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50062
+tls_bench client: conn=10 ok tcp=52.142ms dur=53.779ms cpu=1.137ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50178
+tls_bench client: conn=11 ok tcp=52.018ms dur=54.193ms cpu=1.422ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50111
+tls_bench client: conn=12 ok tcp=51.998ms dur=53.760ms cpu=1.037ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50066
+tls_bench client: conn=13 ok tcp=51.980ms dur=53.685ms cpu=0.996ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50076
+tls_bench client: conn=14 ok tcp=52.013ms dur=53.665ms cpu=0.925ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50117
+tls_bench client: conn=15 ok tcp=52.059ms dur=53.620ms cpu=1.037ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50104
+tls_bench client: conn=16 ok tcp=52.049ms dur=53.720ms cpu=1.146ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=4/5 rtt_us=50128
+tls_bench client: OK 17/17 connections (group=x448_ntru_hps2048677)

@@ -1,0 +1,9 @@
+# started_utc=2026-12-15T13:26:14Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 41731 --handshakes 3 --warmup 1 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/kyber90s768/heap_probe.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/kyber90s768/heap_probe.client.process.json --group kyber90s768 --algorithm Kyber768-90s --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace --memory-probe
+tls_bench client: group=kyber90s768 host=127.0.0.1 port=41731 handshakes=3 warmup=1 timeout_ms=5000 memory_probe=1 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.078ms dur=1.139ms cpu=0.659ms wire_in=1932 wire_out=1379 ch=1310/msg=3179 key_shares=1/1 group=kyber90s768 segs=3/5 rtt_us=22
+tls_bench client: conn=1 ok tcp=0.057ms dur=0.580ms cpu=0.384ms wire_in=1933 wire_out=1379 ch=1310/msg=3180 key_shares=1/1 group=kyber90s768 segs=3/5 rtt_us=22
+tls_bench client: conn=2 ok tcp=0.062ms dur=0.723ms cpu=0.452ms wire_in=1933 wire_out=1379 ch=1310/msg=3180 key_shares=1/1 group=kyber90s768 segs=3/5 rtt_us=22
+tls_bench client: conn=3 ok tcp=0.103ms dur=1.656ms cpu=0.834ms wire_in=1933 wire_out=1379 ch=1310/msg=3180 key_shares=1/1 group=kyber90s768 segs=3/5 rtt_us=31
+tls_bench client: OK 4/4 connections (group=kyber90s768)

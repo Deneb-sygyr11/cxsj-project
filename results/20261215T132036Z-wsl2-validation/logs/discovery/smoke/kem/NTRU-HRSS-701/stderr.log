@@ -1,0 +1,1 @@
+kem_bench: algorithm=NTRU-HRSS-701 pk=1138 sk=1450 ct=1138 ss=32 mode=self_test

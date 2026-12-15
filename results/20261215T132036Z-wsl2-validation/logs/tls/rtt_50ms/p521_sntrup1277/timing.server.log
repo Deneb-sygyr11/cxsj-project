@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:30:59Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-srv taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 10.200.0.1 --handshakes 15 --warmup 2 --timeout-ms 5000 --idle-timeout-ms 15000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_50ms/p521_sntrup1277/timing.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_sntrup1277/timing.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_sntrup1277/timing.server.process.json --group p521_sntrup1277 --algorithm sntrup1277 --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench server: group=p521_sntrup1277 bind=10.200.0.1 port=44033 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=62.451ms cpu=6.693ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=1 ok dur=60.099ms cpu=5.126ms wire_in=2395 wire_out=2826 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=2 ok dur=60.225ms cpu=5.239ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=3 ok dur=59.827ms cpu=4.872ms wire_in=2395 wire_out=2826 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=4 ok dur=60.201ms cpu=4.981ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=5 ok dur=60.499ms cpu=5.462ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=6 ok dur=60.228ms cpu=5.399ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=7 ok dur=59.819ms cpu=4.901ms wire_in=2395 wire_out=2826 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=8 ok dur=59.976ms cpu=5.102ms wire_in=2395 wire_out=2826 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=9 ok dur=60.047ms cpu=5.276ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=10 ok dur=60.250ms cpu=4.908ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=11 ok dur=61.316ms cpu=5.047ms wire_in=2395 wire_out=2824 ch=2326/msg=5087 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=12 ok dur=61.236ms cpu=4.915ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=13 ok dur=61.740ms cpu=5.455ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=14 ok dur=60.864ms cpu=4.794ms wire_in=2395 wire_out=2826 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=15 ok dur=61.305ms cpu=4.950ms wire_in=2395 wire_out=2826 ch=2326/msg=5089 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: conn=16 ok dur=61.024ms cpu=4.843ms wire_in=2395 wire_out=2825 ch=2326/msg=5088 key_shares=1/1 group=p521_sntrup1277
+tls_bench server: OK 17/17 connections (group=p521_sntrup1277)

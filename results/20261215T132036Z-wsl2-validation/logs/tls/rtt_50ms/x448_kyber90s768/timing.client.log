@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:29:06Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 38771 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x448_kyber90s768/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/x448_kyber90s768/timing.client.process.json --group x448_kyber90s768 --algorithm Kyber768-90s --family lattice --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=x448_kyber90s768 host=10.200.0.1 port=38771 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=51.985ms dur=54.103ms cpu=1.383ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50096
+tls_bench client: conn=1 ok tcp=51.993ms dur=53.569ms cpu=0.963ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50103
+tls_bench client: conn=2 ok tcp=51.938ms dur=53.625ms cpu=0.939ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50058
+tls_bench client: conn=3 ok tcp=51.943ms dur=54.296ms cpu=1.019ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50065
+tls_bench client: conn=4 ok tcp=51.981ms dur=53.312ms cpu=0.888ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50064
+tls_bench client: conn=5 ok tcp=52.030ms dur=53.461ms cpu=0.883ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50125
+tls_bench client: conn=6 ok tcp=52.042ms dur=53.866ms cpu=0.871ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50114
+tls_bench client: conn=7 ok tcp=52.081ms dur=53.397ms cpu=0.963ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50175
+tls_bench client: conn=8 ok tcp=51.968ms dur=53.608ms cpu=1.084ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50088
+tls_bench client: conn=9 ok tcp=51.947ms dur=54.306ms cpu=1.007ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50072
+tls_bench client: conn=10 ok tcp=51.957ms dur=53.505ms cpu=1.038ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50088
+tls_bench client: conn=11 ok tcp=51.930ms dur=53.521ms cpu=0.993ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50072
+tls_bench client: conn=12 ok tcp=51.938ms dur=53.472ms cpu=0.908ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50084
+tls_bench client: conn=13 ok tcp=52.007ms dur=53.604ms cpu=0.956ms wire_in=1988 wire_out=1435 ch=1366/msg=3291 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50096
+tls_bench client: conn=14 ok tcp=51.987ms dur=53.492ms cpu=0.966ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50079
+tls_bench client: conn=15 ok tcp=52.019ms dur=53.411ms cpu=0.955ms wire_in=1989 wire_out=1435 ch=1366/msg=3292 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50119
+tls_bench client: conn=16 ok tcp=52.026ms dur=53.484ms cpu=1.007ms wire_in=1990 wire_out=1435 ch=1366/msg=3293 key_shares=1/1 group=x448_kyber90s768 segs=4/5 rtt_us=50093
+tls_bench client: OK 17/17 connections (group=x448_kyber90s768)

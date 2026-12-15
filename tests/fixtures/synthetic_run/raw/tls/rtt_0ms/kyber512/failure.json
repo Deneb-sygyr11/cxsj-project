@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "record_type": "failure",
+  "benchmark": "tls",
+  "run_id": "20260101T000000Z-synthetic-fixture",
+  "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+  "scenario": "rtt_0ms",
+  "group": "kyber512",
+  "status": "failed",
+  "kind": "handshake_failed",
+  "error": "group unavailable (crafted fixture failure)",
+  "attempts": 2,
+  "exit_code": 5
+}

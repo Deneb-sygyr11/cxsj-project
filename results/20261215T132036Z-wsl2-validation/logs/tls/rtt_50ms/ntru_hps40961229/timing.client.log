@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:29:37Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 40093 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/ntru_hps40961229/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/ntru_hps40961229/timing.client.process.json --group ntru_hps40961229 --algorithm NTRU-HPS-4096-1229 --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=ntru_hps40961229 host=10.200.0.1 port=40093 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.146ms dur=56.442ms cpu=2.395ms wire_in=2688 wire_out=2037 ch=1968/msg=4593 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50208
+tls_bench client: conn=1 ok tcp=52.005ms dur=55.947ms cpu=2.230ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50084
+tls_bench client: conn=2 ok tcp=51.950ms dur=56.207ms cpu=2.405ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50065
+tls_bench client: conn=3 ok tcp=51.992ms dur=56.062ms cpu=2.303ms wire_in=2686 wire_out=2037 ch=1968/msg=4591 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50084
+tls_bench client: conn=4 ok tcp=51.777ms dur=55.952ms cpu=2.118ms wire_in=2686 wire_out=2037 ch=1968/msg=4591 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50090
+tls_bench client: conn=5 ok tcp=51.883ms dur=55.929ms cpu=2.099ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50131
+tls_bench client: conn=6 ok tcp=51.818ms dur=55.827ms cpu=2.273ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50099
+tls_bench client: conn=7 ok tcp=51.972ms dur=55.817ms cpu=2.205ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50179
+tls_bench client: conn=8 ok tcp=51.872ms dur=55.880ms cpu=2.156ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50087
+tls_bench client: conn=9 ok tcp=51.853ms dur=55.853ms cpu=2.342ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50125
+tls_bench client: conn=10 ok tcp=51.805ms dur=56.086ms cpu=2.269ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50072
+tls_bench client: conn=11 ok tcp=51.791ms dur=56.345ms cpu=2.408ms wire_in=2686 wire_out=2037 ch=1968/msg=4591 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50062
+tls_bench client: conn=12 ok tcp=51.829ms dur=55.871ms cpu=2.292ms wire_in=2688 wire_out=2037 ch=1968/msg=4593 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50062
+tls_bench client: conn=13 ok tcp=51.834ms dur=55.650ms cpu=2.180ms wire_in=2688 wire_out=2037 ch=1968/msg=4593 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50091
+tls_bench client: conn=14 ok tcp=51.838ms dur=56.005ms cpu=2.371ms wire_in=2688 wire_out=2037 ch=1968/msg=4593 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50108
+tls_bench client: conn=15 ok tcp=51.870ms dur=57.457ms cpu=2.276ms wire_in=2686 wire_out=2037 ch=1968/msg=4591 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50089
+tls_bench client: conn=16 ok tcp=51.825ms dur=56.326ms cpu=2.566ms wire_in=2687 wire_out=2037 ch=1968/msg=4592 key_shares=1/1 group=ntru_hps40961229 segs=4/6 rtt_us=50077
+tls_bench client: OK 17/17 connections (group=ntru_hps40961229)

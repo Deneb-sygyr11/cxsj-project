@@ -1,0 +1,21 @@
+{
+  "label": "tls_groups",
+  "command": [
+    "/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench",
+    "--list-groups",
+    "--provider-path",
+    "/opt/pqbench/oqs-provider-0.4.0/lib",
+    "--baseline",
+    "x25519,P-256"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "started_utc": "2026-12-15T13:20:37Z",
+  "finished_utc": "2026-12-15T13:20:37Z",
+  "duration_ms": 18.288,
+  "stdout_log": "results/20261215T132036Z-wsl2-validation/logs/discovery/tls_groups.stdout.json",
+  "stderr_log": "results/20261215T132036Z-wsl2-validation/logs/discovery/tls_groups.stderr.log",
+  "error": null,
+  "stdout_bytes": 25725,
+  "stderr_bytes": 0
+}

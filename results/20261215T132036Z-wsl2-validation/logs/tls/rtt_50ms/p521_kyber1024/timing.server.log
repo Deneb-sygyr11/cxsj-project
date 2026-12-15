@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:28:50Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-srv taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 10.200.0.1 --handshakes 15 --warmup 2 --timeout-ms 5000 --idle-timeout-ms 15000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_50ms/p521_kyber1024/timing.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_kyber1024/timing.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_kyber1024/timing.server.process.json --group p521_kyber1024 --algorithm Kyber1024 --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench server: group=p521_kyber1024 bind=10.200.0.1 port=36315 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=63.265ms cpu=5.794ms wire_in=1896 wire_out=2547 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=1 ok dur=60.806ms cpu=4.410ms wire_in=1896 wire_out=2547 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=2 ok dur=61.006ms cpu=4.585ms wire_in=1896 wire_out=2547 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=3 ok dur=61.251ms cpu=4.440ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=4 ok dur=61.188ms cpu=4.359ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=5 ok dur=61.213ms cpu=4.527ms wire_in=1896 wire_out=2547 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=6 ok dur=60.791ms cpu=4.433ms wire_in=1896 wire_out=2545 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=7 ok dur=64.047ms cpu=7.573ms wire_in=1896 wire_out=2545 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=8 ok dur=60.720ms cpu=4.433ms wire_in=1896 wire_out=2545 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=9 ok dur=60.583ms cpu=4.381ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=10 ok dur=61.117ms cpu=4.375ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=11 ok dur=61.083ms cpu=4.596ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=12 ok dur=61.287ms cpu=4.733ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=13 ok dur=61.428ms cpu=4.644ms wire_in=1896 wire_out=2546 ch=1827/msg=4310 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=14 ok dur=60.717ms cpu=4.344ms wire_in=1896 wire_out=2547 ch=1827/msg=4311 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=15 ok dur=60.925ms cpu=4.647ms wire_in=1896 wire_out=2545 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024
+tls_bench server: conn=16 ok dur=61.041ms cpu=4.572ms wire_in=1896 wire_out=2545 ch=1827/msg=4309 key_shares=1/1 group=p521_kyber1024
+tls_bench server: OK 17/17 connections (group=p521_kyber1024)

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:10Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-srv taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 10.200.0.1 --handshakes 15 --warmup 2 --timeout-ms 5000 --idle-timeout-ms 15000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_50ms/saber/timing.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/saber/timing.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/saber/timing.server.process.json --group saber --algorithm Saber-KEM --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench server: group=saber bind=10.200.0.1 port=37669 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=56.771ms cpu=0.797ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=1 ok dur=56.090ms cpu=0.480ms wire_in=1187 wire_out=1932 ch=1118/msg=2987 key_shares=1/1 group=saber
+tls_bench server: conn=2 ok dur=56.240ms cpu=0.422ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=3 ok dur=56.240ms cpu=0.420ms wire_in=1187 wire_out=1934 ch=1118/msg=2989 key_shares=1/1 group=saber
+tls_bench server: conn=4 ok dur=56.134ms cpu=0.442ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=5 ok dur=56.039ms cpu=0.405ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=6 ok dur=56.285ms cpu=0.435ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=7 ok dur=55.993ms cpu=0.422ms wire_in=1187 wire_out=1932 ch=1118/msg=2987 key_shares=1/1 group=saber
+tls_bench server: conn=8 ok dur=56.061ms cpu=0.415ms wire_in=1187 wire_out=1934 ch=1118/msg=2989 key_shares=1/1 group=saber
+tls_bench server: conn=9 ok dur=55.974ms cpu=0.410ms wire_in=1187 wire_out=1934 ch=1118/msg=2989 key_shares=1/1 group=saber
+tls_bench server: conn=10 ok dur=56.188ms cpu=0.415ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=11 ok dur=56.038ms cpu=0.439ms wire_in=1187 wire_out=1932 ch=1118/msg=2987 key_shares=1/1 group=saber
+tls_bench server: conn=12 ok dur=56.200ms cpu=0.658ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: conn=13 ok dur=56.075ms cpu=0.403ms wire_in=1187 wire_out=1932 ch=1118/msg=2987 key_shares=1/1 group=saber
+tls_bench server: conn=14 ok dur=56.140ms cpu=0.425ms wire_in=1187 wire_out=1932 ch=1118/msg=2987 key_shares=1/1 group=saber
+tls_bench server: conn=15 ok dur=56.024ms cpu=0.431ms wire_in=1187 wire_out=1932 ch=1118/msg=2987 key_shares=1/1 group=saber
+tls_bench server: conn=16 ok dur=56.120ms cpu=0.381ms wire_in=1187 wire_out=1933 ch=1118/msg=2988 key_shares=1/1 group=saber
+tls_bench server: OK 17/17 connections (group=saber)

@@ -1,0 +1,9 @@
+# started_utc=2026-12-15T13:26:22Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 42917 --handshakes 3 --warmup 1 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p384_ntru_hps2048677/heap_probe.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p384_ntru_hps2048677/heap_probe.client.process.json --group p384_ntru_hps2048677 --algorithm NTRU-HPS-2048-677 --family lattice --category hybrid --classical-component P-384 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace --memory-probe
+tls_bench client: group=p384_ntru_hps2048677 host=127.0.0.1 port=42917 handshakes=3 warmup=1 timeout_ms=5000 memory_probe=1 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.073ms dur=7.310ms cpu=3.146ms wire_in=1871 wire_out=1222 ch=1153/msg=2961 key_shares=1/1 group=p384_ntru_hps2048677 segs=3/5 rtt_us=25
+tls_bench client: conn=1 ok tcp=0.044ms dur=4.601ms cpu=2.204ms wire_in=1873 wire_out=1222 ch=1153/msg=2963 key_shares=1/1 group=p384_ntru_hps2048677 segs=3/5 rtt_us=14
+tls_bench client: conn=2 ok tcp=0.061ms dur=5.428ms cpu=2.019ms wire_in=1871 wire_out=1222 ch=1153/msg=2961 key_shares=1/1 group=p384_ntru_hps2048677 segs=3/5 rtt_us=18
+tls_bench client: conn=3 ok tcp=0.065ms dur=4.567ms cpu=2.294ms wire_in=1871 wire_out=1222 ch=1153/msg=2961 key_shares=1/1 group=p384_ntru_hps2048677 segs=3/5 rtt_us=22
+tls_bench client: OK 4/4 connections (group=p384_ntru_hps2048677)

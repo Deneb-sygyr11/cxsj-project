@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:24:59Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 36895 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_ntru_hps4096821/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_ntru_hps4096821/timing.client.process.json --group p521_ntru_hps4096821 --algorithm NTRU-HPS-4096-821 --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=p521_ntru_hps4096821 host=127.0.0.1 port=36895 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.065ms dur=10.624ms cpu=5.049ms wire_in=2207 wire_out=1558 ch=1489/msg=3633 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=22
+tls_bench client: conn=1 ok tcp=0.063ms dur=9.500ms cpu=4.133ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=19
+tls_bench client: conn=2 ok tcp=0.062ms dur=8.941ms cpu=3.785ms wire_in=2209 wire_out=1558 ch=1489/msg=3635 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=22
+tls_bench client: conn=3 ok tcp=0.047ms dur=8.578ms cpu=3.930ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=16
+tls_bench client: conn=4 ok tcp=0.057ms dur=8.425ms cpu=3.942ms wire_in=2207 wire_out=1558 ch=1489/msg=3633 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=26
+tls_bench client: conn=5 ok tcp=0.073ms dur=8.465ms cpu=4.015ms wire_in=2207 wire_out=1558 ch=1489/msg=3633 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=22
+tls_bench client: conn=6 ok tcp=0.100ms dur=8.567ms cpu=3.861ms wire_in=2206 wire_out=1558 ch=1489/msg=3632 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=25
+tls_bench client: conn=7 ok tcp=0.088ms dur=9.155ms cpu=3.821ms wire_in=2207 wire_out=1558 ch=1489/msg=3633 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=29
+tls_bench client: conn=8 ok tcp=0.067ms dur=8.545ms cpu=3.889ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=27
+tls_bench client: conn=9 ok tcp=0.045ms dur=8.875ms cpu=4.153ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=18
+tls_bench client: conn=10 ok tcp=0.065ms dur=8.949ms cpu=4.073ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=22
+tls_bench client: conn=11 ok tcp=0.066ms dur=8.776ms cpu=4.090ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=21
+tls_bench client: conn=12 ok tcp=0.049ms dur=8.591ms cpu=4.033ms wire_in=2207 wire_out=1558 ch=1489/msg=3633 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=19
+tls_bench client: conn=13 ok tcp=0.077ms dur=8.678ms cpu=3.920ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=27
+tls_bench client: conn=14 ok tcp=0.058ms dur=8.868ms cpu=4.200ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=23
+tls_bench client: conn=15 ok tcp=0.048ms dur=8.703ms cpu=3.808ms wire_in=2209 wire_out=1558 ch=1489/msg=3635 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=20
+tls_bench client: conn=16 ok tcp=0.050ms dur=8.235ms cpu=3.738ms wire_in=2208 wire_out=1558 ch=1489/msg=3634 key_shares=1/1 group=p521_ntru_hps4096821 segs=3/5 rtt_us=13
+tls_bench client: OK 17/17 connections (group=p521_ntru_hps4096821)

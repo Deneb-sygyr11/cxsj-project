@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:30:38Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 38911 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/sntrup761/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/sntrup761/timing.client.process.json --group sntrup761 --algorithm sntrup761 --family lattice --category pure_pq --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=sntrup761 host=10.200.0.1 port=38911 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=55.028ms dur=56.488ms cpu=1.061ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50096
+tls_bench client: conn=1 ok tcp=54.928ms dur=56.108ms cpu=0.864ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50080
+tls_bench client: conn=2 ok tcp=54.922ms dur=56.003ms cpu=0.704ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50065
+tls_bench client: conn=3 ok tcp=54.940ms dur=55.921ms cpu=0.715ms wire_in=1883 wire_out=1353 ch=1284/msg=3104 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50082
+tls_bench client: conn=4 ok tcp=54.952ms dur=56.038ms cpu=0.771ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50075
+tls_bench client: conn=5 ok tcp=54.916ms dur=56.084ms cpu=0.737ms wire_in=1883 wire_out=1353 ch=1284/msg=3104 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50067
+tls_bench client: conn=6 ok tcp=54.932ms dur=56.031ms cpu=0.785ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50073
+tls_bench client: conn=7 ok tcp=54.931ms dur=56.057ms cpu=0.751ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50066
+tls_bench client: conn=8 ok tcp=54.941ms dur=56.029ms cpu=0.732ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50090
+tls_bench client: conn=9 ok tcp=54.943ms dur=55.982ms cpu=0.778ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50058
+tls_bench client: conn=10 ok tcp=54.925ms dur=56.092ms cpu=0.750ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50068
+tls_bench client: conn=11 ok tcp=54.912ms dur=56.320ms cpu=0.840ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50071
+tls_bench client: conn=12 ok tcp=54.904ms dur=56.193ms cpu=0.828ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50060
+tls_bench client: conn=13 ok tcp=55.093ms dur=56.179ms cpu=0.834ms wire_in=1884 wire_out=1353 ch=1284/msg=3105 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50204
+tls_bench client: conn=14 ok tcp=55.357ms dur=56.301ms cpu=0.724ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50111
+tls_bench client: conn=15 ok tcp=54.922ms dur=56.146ms cpu=0.764ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50069
+tls_bench client: conn=16 ok tcp=54.908ms dur=56.171ms cpu=0.709ms wire_in=1885 wire_out=1353 ch=1284/msg=3106 key_shares=1/1 group=sntrup761 segs=4/5 rtt_us=50051
+tls_bench client: OK 17/17 connections (group=sntrup761)

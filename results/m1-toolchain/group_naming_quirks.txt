@@ -1,0 +1,43 @@
+Pinned toolchain group/algorithm naming and inventory quirks
+=============================================================
+Environment: OpenSSL 3.2.0-alpha2 + oqs-provider 0.4.0 + liboqs 0.7.2 (WSL2, 2026-12-15).
+
+1. TLS-GROUP capability = 90 groups (34 pure + 56 hybrid).
+   - 34 pure PQ groups (names in group_names_pure.txt).
+   - 34 ECP-hybrid groups: p256_*/p384_*/p521_* according to security_bits 128/192/256.
+   - 22 ECX-hybrid groups: x25519_* (128-bit KEMs) / x448_* (192-bit KEMs).
+   - 256-bit KEMs (frodo1344*, kyber1024, ntru_hps4096821, ntru_hps40961229,
+     ntru_hrss1373, firesaber, kyber90s1024, hqc256, ntrulpr1277, sntrup1277)
+     and bikel3 expose NO ECX hybrid: only p521_<kem> (and pure).
+2. Provider EVP KEM list = 91 oqsprovider entries + 4 default entries
+   (RSA, EC, X25519, X448) = 95 lines in `openssl list -kem-algorithms`.
+   - 34 pure + 57 hybrid-prefixed KEM algorithms.
+   - The 57th hybrid KEM is x448_bikel3: it is registered as an EVP KEM but
+     is NOT advertised as a TLS group (no x448_bikel3 in group_names_all.txt).
+     All other KEM names match the 90 TLS groups exactly.
+3. Actual Kyber-768 hybrid names are p384_kyber768 and x448_kyber768.
+   - kyber768 claims 192-bit security (NIST L3), so oqs-provider 0.4.0 pairs
+     it with P-384 (p384_) and X448 (x448_), not P-256/X25519.
+   - p256_kyber768 and x25519_kyber768 do NOT exist and are rejected by
+     SSL_set1_groups_list: "group 'p256_kyber768' cannot be set" (tls/t1_lib.c:1071),
+     client_rc=1, server_rc=1 (see tls_smoke/quirk_*.cli).
+   - 128-bit examples: p256_kyber512, x25519_kyber512, p256_hqc128, x25519_hqc128,
+     p256_bikel1, x25519_bikel1.
+   - 192-bit examples: p384_kyber768, x448_kyber768, p384_hqc192, x448_hqc192.
+4. P-256 baseline: configured group name "P-256"; s_server -www reports
+   "Shared groups: secp256r1" (OpenSSL canonical curve name), while x25519
+   reports "Shared groups: x25519".
+5. Classic McEliece: 10 KEMs in liboqs 0.7.2 (Classic-McEliece-348864 ... 8192128f),
+   none registered by oqs-provider 0.4.0 (no EVP KEM, no TLS group).
+   `openssl list -kem-algorithms | grep -i mceliece` is empty; `-groups mceliece348864`
+   is rejected ("group 'mceliece348864' cannot be set"). Minimum McEliece public
+   key is 261120 bytes; the TLS 1.3 KeyShareEntry key_exchange field is limited
+   to 2^16-1 = 65535 bytes, and oqs-provider's generated tables omit McEliece.
+6. No `openssl list -tls-groups` in OpenSSL 3.2.0-alpha2. TLS groups are
+   enumerated through the provider "TLS-GROUP" capability
+   (OSSL_PROVIDER_get_capabilities); tls_bench --list-groups reports
+   oqsprovider_groups=90, baseline_only=2, total=92.
+7. Provider module must be loaded explicitly together with default provider:
+   `-provider default -provider oqsprovider` and
+   OPENSSL_MODULES=/opt/pqbench/oqs-provider-0.4.0/lib (copy also installed in
+   /opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules/).

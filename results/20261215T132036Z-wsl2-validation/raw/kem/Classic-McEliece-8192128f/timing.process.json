@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "record_type": "process",
+  "benchmark": "kem",
+  "role": "single",
+  "run_id": "20261215T132036Z-wsl2-validation",
+  "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+  "environment_class": "wsl2",
+  "tool_version": "1.0.0",
+  "program": "kem_bench",
+  "pid": 20953,
+  "argv": ["/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/kem_bench", "--single-algorithm", "--algorithm", "Classic-McEliece-8192128f", "--run-id", "20261215T132036Z-wsl2-validation", "--profile", "oqs-3.2.0-alpha2__oqsprov-0.4.0", "--environment-class", "wsl2", "--tool-version", "1.0.0", "--family", "code", "--category", "pure_pq", "--group", "", "--output-dir", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/kem/Classic-McEliece-8192128f", "--operations", "keygen,encaps,decaps", "--warmup", "1", "--iterations", "10", "--time-budget", "6.0", "--jsonl", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/kem/Classic-McEliece-8192128f/timing.jsonl", "--process-json", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/kem/Classic-McEliece-8192128f/timing.process.json"],
+  "started_utc": "2026-12-15T13:23:42Z",
+  "finished_utc": "2026-12-15T13:23:45Z",
+  "rss": {
+    "baseline_kib": 3660,
+    "peak_kib": 12752,
+    "end_kib": 12752,
+    "delta_peak_kib": 9092,
+    "delta_end_kib": 9092,
+    "source": "procfs_vmrss+procfs_vmhwm",
+    "valid": true
+  },
+  "cpu": {
+    "user_ns": 3306277000,
+    "sys_ns": 4151000,
+    "total_ns": 3310428961
+  },
+  "affinity": {"cpus": "0-19", "count": 20},
+  "memory_hook": {"loaded": false, "semantics": "LD_PRELOAD libmemcount; glibc usable heap bytes; single-threaded; see docs/METHODOLOGY.md"},
+  "status": "ok",
+  "exit_code": 0,
+  "error": null,
+  "details": {"harness_version":"1.0.0","liboqs_version":"0.7.2","mode":"timing","algorithm":"Classic-McEliece-8192128f","algorithms":["Classic-McEliece-8192128f"],"single_algorithm":true,"group":null,"family":"code","category":"pure_pq","classical_component":null,"scenario":"primitive","rss_valid":true,"executed_algorithms":1,"budget_exhausted":false,"sizes":{"public_key_bytes":1357824,"secret_key_bytes":14080,"ciphertext_bytes":240,"shared_secret_bytes":32},"operations_requested":["keygen","encaps","decaps"],"operations":[{"operation":"keygen","warmup_requested":1,"warmup_completed":1,"warmup_total_ns":235580806,"warmup_wall_ns":238237417,"n":10,"iterations_cap":10,"time_budget_s":6,"budget_exhausted":false,"elapsed_measure_ns":2373848034,"verification":"per_sample","verified_samples":11,"error":null},{"operation":"encaps","warmup_requested":1,"warmup_completed":1,"warmup_total_ns":116034,"warmup_wall_ns":1826096,"n":10,"iterations_cap":10,"time_budget_s":6,"budget_exhausted":false,"elapsed_measure_ns":16840823,"verification":"per_sample","verified_samples":11,"error":null},{"operation":"decaps","warmup_requested":1,"warmup_completed":1,"warmup_total_ns":118964,"warmup_wall_ns":1881340,"n":10,"iterations_cap":10,"time_budget_s":6,"budget_exhausted":false,"elapsed_measure_ns":14746764,"verification":"per_sample","verified_samples":11,"error":null}],"per_algorithm":[{"algorithm":"Classic-McEliece-8192128f","executed":true,"alg_version":"SUPERCOP-20191221","claimed_nist_level":5,"ind_cca":true,"sizes":{"public_key_bytes":1357824,"secret_key_bytes":14080,"ciphertext_bytes":240,"shared_secret_bytes":32},"validation":{"ok":true,"duration_ns":236756154,"cpu_ns":236658446,"checks":{"keypair_ok":true,"encaps_ok":true,"decaps_ok":true,"ss_equal":true,"sizes_match":true},"error":null},"operations":[{"operation":"keygen","warmup_requested":1,"warmup_completed":1,"warmup_total_ns":235580806,"warmup_wall_ns":238237417,"n":10,"iterations_cap":10,"time_budget_s":6,"budget_exhausted":false,"elapsed_measure_ns":2373848034,"verification":"per_sample","verified_samples":11,"error":null},{"operation":"encaps","warmup_requested":1,"warmup_completed":1,"warmup_total_ns":116034,"warmup_wall_ns":1826096,"n":10,"iterations_cap":10,"time_budget_s":6,"budget_exhausted":false,"elapsed_measure_ns":16840823,"verification":"per_sample","verified_samples":11,"error":null},{"operation":"decaps","warmup_requested":1,"warmup_completed":1,"warmup_total_ns":118964,"warmup_wall_ns":1881340,"n":10,"iterations_cap":10,"time_budget_s":6,"budget_exhausted":false,"elapsed_measure_ns":14746764,"verification":"per_sample","verified_samples":11,"error":null}]}],"verification":"per_sample","validation_always_verified":true,"seed_file":null,"seed_file_ignored":false,"memory_hook":{"required":false,"available":false,"semantics":"LD_PRELOAD libmemcount; glibc malloc_usable_size usable heap bytes; single-threaded; markers wrap only the OQS_KEM_* call; buffers allocated before marker begin; see src/memcount/memcount.h and docs/METHODOLOGY.md"},"timing":{"wall_clock":"CLOCK_MONOTONIC_RAW","cpu_clock":"CLOCK_PROCESS_CPUTIME_ID","boundary":"only the OQS_KEM_* call; caller buffers allocated before the clock starts; verification outside timing","budget_scope":"wall clock of the measured phase per operation including verification and JSONL emission; warmup excluded; at least one measured sample"},"randomness":{"source":"liboqs default OQS_randombytes; no reseeding or replacement","in_timing":"keygen and encaps randomness is included in the timed call"},"decaps_precompute":{"memory_cap_bytes":67108864,"max_samples":65536,"note":"(ct, expected_ss) pairs precomputed before the measurement loop up to the cap; remaining pairs generated lazily just before each timed call, outside timing"}}
+}

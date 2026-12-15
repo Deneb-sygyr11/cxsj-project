@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "record_type": "process",
+  "benchmark": "tls",
+  "role": "server",
+  "run_id": "20261215T132036Z-wsl2-validation-smoke",
+  "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+  "environment_class": "wsl2",
+  "tool_version": "1.0.0",
+  "program": "tls_bench",
+  "pid": 20770,
+  "argv": ["/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench", "server", "--cert", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/cert.pem", "--key", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/key.pem", "--port", "0", "--bind-host", "127.0.0.1", "--handshakes", "1", "--warmup", "0", "--timeout-ms", "5000", "--idle-timeout-ms", "4000", "--ready-file", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/x25519_frodo640aes/logs/smoke.server.ready", "--jsonl", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/x25519_frodo640aes/raw/smoke.server.jsonl", "--process-json", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls/x25519_frodo640aes/raw/smoke.server.process.json", "--group", "x25519_frodo640aes", "--algorithm", "FrodoKEM-640-AES", "--family", "lattice", "--category", "hybrid", "--classical-component", "X25519", "--run-id", "20261215T132036Z-wsl2-validation-smoke", "--profile", "oqs-3.2.0-alpha2__oqsprov-0.4.0", "--environment-class", "wsl2", "--tool-version", "1.0.0", "--scenario", "rtt_0ms", "--provider-path", "/opt/pqbench/oqs-provider-0.4.0/lib"],
+  "started_utc": "2026-12-15T13:22:42Z",
+  "finished_utc": "2026-12-15T13:22:42Z",
+  "rss": {
+    "baseline_kib": 8232,
+    "peak_kib": 9264,
+    "end_kib": 9264,
+    "delta_peak_kib": 1032,
+    "delta_end_kib": 1032,
+    "source": "procfs_vmrss+procfs_vmhwm",
+    "valid": true
+  },
+  "cpu": {
+    "user_ns": 2315000,
+    "sys_ns": 0,
+    "total_ns": 2314359
+  },
+  "affinity": {"cpus": "6", "count": 1},
+  "memory_hook": {"loaded": false, "semantics": "LD_PRELOAD libmemcount; glibc usable heap bytes; single-threaded; see docs/METHODOLOGY.md"},
+  "status": "ok",
+  "exit_code": 0,
+  "error": null,
+  "details": {"role":"server","group":"x25519_frodo640aes","expected_group":"x25519_frodo640aes","scenario":"rtt_0ms","algorithm":"FrodoKEM-640-AES","family":"lattice","category":"hybrid","classical_component":"X25519","handshakes":1,"warmup":0,"total_connections":1,"completed_connections":1,"ok_connections":1,"failed_connections":0,"timeout_ms":5000,"idle_timeout_ms":4000,"status_counts":{"ok":1},"first_error":null,"first_failure_connection":null,"bind_host":"127.0.0.1","requested_port":0,"listen_port":34981,"listen_addr":"127.0.0.1:34981","provider_path":"/opt/pqbench/oqs-provider-0.4.0/lib","providers":["default","oqsprovider"],"openssl_version":"OpenSSL 3.2.0-alpha2 28 Sep 2023","cert_path":"/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/cert.pem","cert_sha256":"5befab61bef72d20e7df8dee0829e4e42e0bd52ea2ebd281e76881485e10887d","key_path":"/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery/certs/key.pem","cipher_suite":"TLS_AES_128_GCM_SHA256","sigalg":"ecdsa_secp256r1_sha256","min_tls_version":"TLSv1.3","max_tls_version":"TLSv1.3","bytes_scope":"wire","memory_probe":false,"memory_hook_loaded":false,"rss_trace":false,"timing_instrumented":false,"expected_group_known":true,"expected_group_wire_id":12160,"expected_group_nid":16789376,"exit_code":0,"rss_valid":true}
+}

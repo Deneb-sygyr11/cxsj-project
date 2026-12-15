@@ -1,0 +1,3348 @@
+{
+  "schema_version": "1.0",
+  "record_type": "run_metadata",
+  "run_id": "20261215T132036Z-wsl2-validation",
+  "generated_at_utc": "2026-12-15T13:32:42Z",
+  "command": "run",
+  "argv": [
+    "run",
+    "--mode",
+    "validation",
+    "--output-dir",
+    "results/20261215T132036Z-wsl2-validation",
+    "--force"
+  ],
+  "cwd": "/mnt/d/肥鱼工作区/pq-kem-tls-bench",
+  "pqbench_version": "1.0.0",
+  "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+  "profile_label": "OpenSSL 3.2.0-alpha2 + oqs-provider 0.4.0 + liboqs 0.7.2 (Kyber round 3)",
+  "mode": "validation",
+  "data_class": "development-validation",
+  "formal_data": false,
+  "environment_class": "wsl2",
+  "baseline_group": "x25519",
+  "formal_guard": {
+    "mode": "validation",
+    "data_class": "development-validation",
+    "formal_data": false,
+    "environment_class": "wsl2",
+    "formal_eligible": false,
+    "eligible_classes": [
+      "linux-baremetal",
+      "linux-vm"
+    ],
+    "allow_dev_environment": false,
+    "warnings": [],
+    "refusal": false,
+    "reason": "environment 'wsl2' is development-only; validation mode"
+  },
+  "environment": {
+    "classification": {
+      "environment_class": "wsl2",
+      "formal_eligible": false,
+      "reasons": [
+        "WSL2 kernel: /proc/version matches microsoft|WSL; /proc/sys/kernel/osrelease matches microsoft|WSL; WSL_INTEROP/WSL_DISTRO_NAME environment present; /run/systemd/container='wsl'"
+      ],
+      "evidence": {
+        "platform": "linux",
+        "os_name": "posix",
+        "arch": "x86_64",
+        "wsl_reasons": [
+          "/proc/version matches microsoft|WSL",
+          "/proc/sys/kernel/osrelease matches microsoft|WSL",
+          "WSL_INTEROP/WSL_DISTRO_NAME environment present",
+          "/run/systemd/container='wsl'"
+        ],
+        "distro": "Ubuntu 24.04.4 LTS"
+      },
+      "facts": {
+        "platform": "linux",
+        "arch": "x86_64",
+        "proc_version": "Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026\n",
+        "osrelease": "6.18.33.2-microsoft-standard-WSL2",
+        "dockerenv": false,
+        "containerenv": false,
+        "container_env": null,
+        "dmi_product": "",
+        "dmi_vendor": "",
+        "hypervisor_flag": true,
+        "hypervisor_type": "",
+        "wsl_env": true
+      }
+    },
+    "hostname": "LAPTOP-DJIG462T",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.18.33.2-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.4 LTS",
+      "NAME": "Ubuntu",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.4 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "kernel_version": "Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026",
+    "python": {
+      "version": "3.12.3",
+      "executable": "/usr/bin/python3",
+      "platform": "linux"
+    },
+    "memory": {
+      "MemTotal_kib": 12104352,
+      "MemAvailable_kib": 11411648,
+      "MemFree_kib": 9833888,
+      "SwapTotal_kib": 3145728,
+      "SwapFree_kib": 3145728,
+      "HugePages_Total_kib": 0,
+      "source": "/proc/meminfo",
+      "total_gib": 11.54,
+      "available_gib": 10.88
+    },
+    "cpu": {
+      "logical_cpus": 20,
+      "online_cpus": "0-19",
+      "allowed_cpus": "0-19",
+      "physical_cores": 10,
+      "model_name": "13th Gen Intel(R) Core(TM) i7-13650HX",
+      "per_cpu": {
+        "0": {
+          "siblings": "0-1",
+          "core": "pkg0:core0"
+        },
+        "1": {
+          "siblings": "0-1",
+          "core": "pkg0:core0"
+        },
+        "2": {
+          "siblings": "2-3",
+          "core": "pkg0:core1"
+        },
+        "3": {
+          "siblings": "2-3",
+          "core": "pkg0:core1"
+        },
+        "4": {
+          "siblings": "4-5",
+          "core": "pkg0:core2"
+        },
+        "5": {
+          "siblings": "4-5",
+          "core": "pkg0:core2"
+        },
+        "6": {
+          "siblings": "6-7",
+          "core": "pkg0:core3"
+        },
+        "7": {
+          "siblings": "6-7",
+          "core": "pkg0:core3"
+        },
+        "8": {
+          "siblings": "8-9",
+          "core": "pkg0:core4"
+        },
+        "9": {
+          "siblings": "8-9",
+          "core": "pkg0:core4"
+        },
+        "10": {
+          "siblings": "10-11",
+          "core": "pkg0:core5"
+        },
+        "11": {
+          "siblings": "10-11",
+          "core": "pkg0:core5"
+        },
+        "12": {
+          "siblings": "12-13",
+          "core": "pkg0:core6"
+        },
+        "13": {
+          "siblings": "12-13",
+          "core": "pkg0:core6"
+        },
+        "14": {
+          "siblings": "14-15",
+          "core": "pkg0:core7"
+        },
+        "15": {
+          "siblings": "14-15",
+          "core": "pkg0:core7"
+        },
+        "16": {
+          "siblings": "16-17",
+          "core": "pkg0:core8"
+        },
+        "17": {
+          "siblings": "16-17",
+          "core": "pkg0:core8"
+        },
+        "18": {
+          "siblings": "18-19",
+          "core": "pkg0:core9"
+        },
+        "19": {
+          "siblings": "18-19",
+          "core": "pkg0:core9"
+        }
+      }
+    },
+    "governor": {
+      "scaling_governor": "unavailable",
+      "intel_pstate_no_turbo": "unavailable",
+      "smt_active": "1",
+      "source": "sysfs"
+    },
+    "affinity": {
+      "enabled": true,
+      "pinned": true,
+      "client_cpu": 2,
+      "server_cpu": 6,
+      "client_taskset": [
+        "taskset",
+        "-c",
+        "2"
+      ],
+      "server_taskset": [
+        "taskset",
+        "-c",
+        "6"
+      ],
+      "taskset_available": true,
+      "online": {
+        "client": true,
+        "server": true
+      },
+      "allowed": {
+        "client": true,
+        "server": true
+      },
+      "siblings": {
+        "client": "2-3",
+        "server": "6-7"
+      },
+      "core_ids": {
+        "client": "pkg0:core1",
+        "server": "pkg0:core3"
+      },
+      "same_core": false,
+      "strict": false,
+      "warnings": [],
+      "errors": [],
+      "note": "pinned via taskset: client CPU 2, server CPU 6"
+    },
+    "compiler": {
+      "cc": {
+        "available": true,
+        "path": "/usr/bin/cc",
+        "version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+      },
+      "gcc": {
+        "available": true,
+        "path": "/usr/bin/gcc",
+        "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+      },
+      "cmake": {
+        "available": true,
+        "path": "/usr/bin/cmake",
+        "version": "cmake version 3.28.3"
+      }
+    },
+    "tools": {
+      "ip": "/usr/sbin/ip",
+      "tc": "/usr/sbin/tc",
+      "ping": "/usr/bin/ping",
+      "taskset": "/usr/bin/taskset",
+      "perf": "/usr/bin/perf",
+      "bash": "/usr/bin/bash",
+      "ldd": "/usr/bin/ldd"
+    },
+    "pid": 19864,
+    "uid": 0,
+    "started_utc": "2026-12-15T13:32:42Z"
+  },
+  "toolchain": {
+    "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+    "label": "OpenSSL 3.2.0-alpha2 + oqs-provider 0.4.0 + liboqs 0.7.2 (Kyber round 3)",
+    "openssl": {
+      "name": "OpenSSL",
+      "version": "3.2.0-alpha2",
+      "tag": "openssl-3.2.0-alpha2",
+      "commit": "1e6b4baf546f46211e4f5c389c961d9878bbd198",
+      "prefix": "/opt/pqbench/openssl-3.2.0-alpha2",
+      "lib_dir": "/opt/pqbench/openssl-3.2.0-alpha2/lib64",
+      "bin_dir": "/opt/pqbench/openssl-3.2.0-alpha2/bin"
+    },
+    "liboqs": {
+      "name": "liboqs",
+      "version": "0.7.2",
+      "tag": "0.7.2",
+      "commit": "ea44f391fd8f43dad6d42026e5c631f82e561a5a",
+      "prefix": "/opt/pqbench/liboqs-0.7.2",
+      "lib_dir": "/opt/pqbench/liboqs-0.7.2/lib"
+    },
+    "oqs_provider": {
+      "name": "oqs-provider",
+      "version": "0.4.0",
+      "tag": "0.4.0",
+      "commit": "3f3d8a8cf331c73a26fe93a598273997cb54eb4f",
+      "prefix": "/opt/pqbench/oqs-provider-0.4.0",
+      "lib_dir": "/opt/pqbench/oqs-provider-0.4.0/lib",
+      "module": "/opt/pqbench/oqs-provider-0.4.0/lib/oqsprovider.so",
+      "module_present": true
+    },
+    "providers": {
+      "required": [
+        "default",
+        "oqsprovider"
+      ],
+      "module_path": "/opt/pqbench/oqs-provider-0.4.0/lib"
+    },
+    "actual": {
+      "captured_at_utc": "2026-12-15T13:32:41Z",
+      "binaries": {
+        "kem_bench": {
+          "path": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/kem_bench",
+          "present": true,
+          "executable": true,
+          "sha256": "02e753f073a6673b05095b42adc989ef5748e09360634fcfef3a6de179536926",
+          "size_bytes": 64920,
+          "version": "kem_bench 1.0.0\nschema_version: 1.0\nliboqs_version: 0.7.2",
+          "version_exit_code": 0
+        },
+        "tls_bench": {
+          "path": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench",
+          "present": true,
+          "executable": true,
+          "sha256": "757d06ef959df305963546573479e8a2d410889e3869e42389d166ebac2b4b1e",
+          "size_bytes": 103224,
+          "version": "tls_bench 1.0.0 (schema 1.0; OpenSSL 3.2.0-alpha2 28 Sep 2023)",
+          "version_exit_code": 0
+        },
+        "libmemcount": {
+          "path": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/libmemcount.so",
+          "present": true,
+          "executable": true,
+          "sha256": "679aaa0d6366c38f6848f57a07fa247dd1e31070ee675edd55a4485ac7a02afc",
+          "size_bytes": 17472
+        }
+      },
+      "liboqs": {
+        "lib_dir": "/opt/pqbench/liboqs-0.7.2/lib",
+        "libraries": [
+          "liboqs.so",
+          "liboqs.so.0.7.2",
+          "liboqs.so.2"
+        ],
+        "present": true
+      },
+      "provider": {
+        "module_path": "/opt/pqbench/oqs-provider-0.4.0/lib/oqsprovider.so",
+        "present": true,
+        "sha256": "03c9cc9ed17c34607e8cf2f8173ed986d292baea0a3001c68fdc415da12cdda6",
+        "provider_dir": "/opt/pqbench/oqs-provider-0.4.0/lib",
+        "load": {
+          "exit_code": 0,
+          "output": "Providers:\n  default\n    name: OpenSSL Default Provider\n    version: 3.2.0\n    status: active\n  oqsprovider\n    name: OpenSSL OQS Provider\n    version: 0.4.0\n    status: active",
+          "default_active": true,
+          "oqsprovider_active": true
+        }
+      },
+      "openssl": {
+        "version": "OpenSSL 3.2.0-alpha2 28 Sep 2023 (Library: OpenSSL 3.2.0-alpha2 28 Sep 2023)",
+        "version_a": "OpenSSL 3.2.0-alpha2 28 Sep 2023 (Library: OpenSSL 3.2.0-alpha2 28 Sep 2023)\nbuilt on: Tue Dec 15 12:39:45 2026 UTC\nplatform: linux-x86_64\noptions:  bn(64,64)\ncompiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG\nOPENSSLDIR: \"/opt/pqbench/openssl-3.2.0-alpha2/ssl\"\nENGINESDIR: \"/opt/pqbench/openssl-3.2.0-alpha2/lib64/engines-3\"\nMODULESDIR: \"/opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfffa32235f8bffff:0x184007a4219c27ab",
+        "openssldir": "/opt/pqbench/openssl-3.2.0-alpha2/ssl",
+        "modulesdir": "/opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules",
+        "enginesdir": "/opt/pqbench/openssl-3.2.0-alpha2/lib64/engines-3",
+        "sha256": "eeaf662b39cf22854d6e312f6a7fb7448fb433820819e4bdd3fea2a51fcb858a"
+      },
+      "build_config": {
+        "path": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/build_config.txt",
+        "present": true,
+        "text": "cmake_version=3.28.3\nbuild_type=Release\nc_compiler=/usr/bin/cc 13.3.0\nopenssl_version=3.2.0\nopenssl_root=/opt/pqbench/openssl-3.2.0-alpha2\nliboqs_root=/opt/pqbench/liboqs-0.7.2\nliboqs_include=/opt/pqbench/liboqs-0.7.2/include\nliboqs_library=/opt/pqbench/liboqs-0.7.2/lib/liboqs.so\nrpath=/opt/pqbench/openssl-3.2.0-alpha2/lib64;/opt/pqbench/openssl-3.2.0-alpha2/lib;/opt/pqbench/liboqs-0.7.2/lib;/opt/pqbench/liboqs-0.7.2/lib64\nc_flags= -O2 -DNDEBUG\n"
+      }
+    },
+    "library_versions": {
+      "openssl_version_output": "OpenSSL 3.2.0-alpha2 28 Sep 2023 (Library: OpenSSL 3.2.0-alpha2 28 Sep 2023)",
+      "provider_module_sha256": "03c9cc9ed17c34607e8cf2f8173ed986d292baea0a3001c68fdc415da12cdda6",
+      "provider_load_exit_code": 0,
+      "binaries": {
+        "kem_bench": {
+          "sha256": "02e753f073a6673b05095b42adc989ef5748e09360634fcfef3a6de179536926",
+          "version": "kem_bench 1.0.0\nschema_version: 1.0\nliboqs_version: 0.7.2"
+        },
+        "tls_bench": {
+          "sha256": "757d06ef959df305963546573479e8a2d410889e3869e42389d166ebac2b4b1e",
+          "version": "tls_bench 1.0.0 (schema 1.0; OpenSSL 3.2.0-alpha2 28 Sep 2023)"
+        },
+        "libmemcount": {
+          "sha256": "679aaa0d6366c38f6848f57a07fa247dd1e31070ee675edd55a4485ac7a02afc",
+          "version": null
+        }
+      }
+    }
+  },
+  "config": {
+    "config_dir": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/config",
+    "repo_root": "/mnt/d/肥鱼工作区/pq-kem-tls-bench",
+    "env_overrides": {},
+    "snapshots": {
+      "toolchains.yaml": {
+        "source": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/config/toolchains.yaml",
+        "sha256": "680750196ca4e2bd16a47417a9c02f4a14af0485c468b8ed1d31b901e7c65c49"
+      },
+      "bench.yaml": {
+        "source": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/config/bench.yaml",
+        "sha256": "6e5758b11dc4db389367094335594bf2f7ce7133806fa42fed99b93db2e963ed",
+        "snapshot": "config.snapshot/bench.yaml",
+        "note": "analysis-updated policy snapshot installed post-run (contains analysis.extra_rtt); the run-time snapshot is preserved verbatim as config.snapshot/bench.run-time.yaml; see post_run_analysis_policy_update",
+        "run_time_snapshot": "config.snapshot/bench.run-time.yaml",
+        "run_time_sha256": "ebead4c3ed09ce5c2016de1ce68ba97cdac2ff963a6e876f0deb1f5fc21fc742"
+      },
+      "bench.run-time.yaml": {
+        "source": "run-time snapshot (config/bench.yaml as copied at run start 2026-12-15T13:22:58Z)",
+        "sha256": "ebead4c3ed09ce5c2016de1ce68ba97cdac2ff963a6e876f0deb1f5fc21fc742",
+        "snapshot": "config.snapshot/bench.run-time.yaml",
+        "note": "verbatim run-time snapshot; does not contain analysis.extra_rtt"
+      },
+      "algorithms.overrides.yaml": {
+        "source": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/config/algorithms.overrides.yaml",
+        "sha256": "ba45e993c1fa1599ecdb04ed7213420b47e67714d0649e1d04799879162f7d92"
+      },
+      "algorithms.yaml": {
+        "source": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/config/algorithms.yaml",
+        "sha256": "35c2479579e57dcbe6159159e01deb34bf8540ad5e568d1e819267720ce6221f"
+      },
+      "ANALYSIS_POLICY_NOTE.md": {
+        "snapshot": "config.snapshot/ANALYSIS_POLICY_NOTE.md",
+        "note": "analysis-policy provenance note (hashes, rationale, raw-untouched evidence)"
+      }
+    }
+  },
+  "selection": {
+    "algorithms": [
+      "BIKE-L1",
+      "BIKE-L3",
+      "Classic-McEliece-348864",
+      "Classic-McEliece-348864f",
+      "Classic-McEliece-460896",
+      "Classic-McEliece-460896f",
+      "Classic-McEliece-6688128",
+      "Classic-McEliece-6688128f",
+      "Classic-McEliece-6960119",
+      "Classic-McEliece-6960119f",
+      "Classic-McEliece-8192128",
+      "Classic-McEliece-8192128f",
+      "HQC-128",
+      "HQC-192",
+      "HQC-256",
+      "Kyber512",
+      "Kyber768",
+      "Kyber1024",
+      "Kyber512-90s",
+      "Kyber768-90s",
+      "Kyber1024-90s",
+      "NTRU-HPS-2048-509",
+      "NTRU-HPS-2048-677",
+      "NTRU-HPS-4096-821",
+      "NTRU-HPS-4096-1229",
+      "NTRU-HRSS-701",
+      "NTRU-HRSS-1373",
+      "ntrulpr653",
+      "ntrulpr761",
+      "ntrulpr857",
+      "ntrulpr1277",
+      "sntrup653",
+      "sntrup761",
+      "sntrup857",
+      "sntrup1277",
+      "LightSaber-KEM",
+      "Saber-KEM",
+      "FireSaber-KEM",
+      "FrodoKEM-640-AES",
+      "FrodoKEM-640-SHAKE",
+      "FrodoKEM-976-AES",
+      "FrodoKEM-976-SHAKE",
+      "FrodoKEM-1344-AES",
+      "FrodoKEM-1344-SHAKE"
+    ],
+    "groups": [
+      "x25519",
+      "P-256",
+      "bikel1",
+      "p256_bikel1",
+      "x25519_bikel1",
+      "bikel3",
+      "p384_bikel3",
+      "hqc128",
+      "p256_hqc128",
+      "x25519_hqc128",
+      "hqc192",
+      "p384_hqc192",
+      "x448_hqc192",
+      "hqc256",
+      "p521_hqc256",
+      "kyber512",
+      "p256_kyber512",
+      "x25519_kyber512",
+      "kyber768",
+      "p384_kyber768",
+      "x448_kyber768",
+      "kyber1024",
+      "p521_kyber1024",
+      "kyber90s512",
+      "p256_kyber90s512",
+      "x25519_kyber90s512",
+      "kyber90s768",
+      "p384_kyber90s768",
+      "x448_kyber90s768",
+      "kyber90s1024",
+      "p521_kyber90s1024",
+      "ntru_hps2048509",
+      "p256_ntru_hps2048509",
+      "x25519_ntru_hps2048509",
+      "ntru_hps2048677",
+      "p384_ntru_hps2048677",
+      "x448_ntru_hps2048677",
+      "ntru_hps4096821",
+      "p521_ntru_hps4096821",
+      "ntru_hps40961229",
+      "p521_ntru_hps40961229",
+      "ntru_hrss701",
+      "p384_ntru_hrss701",
+      "x448_ntru_hrss701",
+      "ntru_hrss1373",
+      "p521_ntru_hrss1373",
+      "ntrulpr653",
+      "p256_ntrulpr653",
+      "x25519_ntrulpr653",
+      "ntrulpr761",
+      "p256_ntrulpr761",
+      "x25519_ntrulpr761",
+      "ntrulpr857",
+      "p384_ntrulpr857",
+      "x448_ntrulpr857",
+      "ntrulpr1277",
+      "p521_ntrulpr1277",
+      "sntrup653",
+      "p256_sntrup653",
+      "x25519_sntrup653",
+      "sntrup761",
+      "p256_sntrup761",
+      "x25519_sntrup761",
+      "sntrup857",
+      "p384_sntrup857",
+      "x448_sntrup857",
+      "sntrup1277",
+      "p521_sntrup1277",
+      "lightsaber",
+      "p256_lightsaber",
+      "x25519_lightsaber",
+      "saber",
+      "p384_saber",
+      "x448_saber",
+      "firesaber",
+      "p521_firesaber",
+      "frodo640aes",
+      "p256_frodo640aes",
+      "x25519_frodo640aes",
+      "frodo640shake",
+      "p256_frodo640shake",
+      "x25519_frodo640shake",
+      "frodo976aes",
+      "p384_frodo976aes",
+      "x448_frodo976aes",
+      "frodo976shake",
+      "p384_frodo976shake",
+      "x448_frodo976shake",
+      "frodo1344aes",
+      "p521_frodo1344aes",
+      "frodo1344shake",
+      "p521_frodo1344shake"
+    ],
+    "scenarios": [
+      "rtt_0ms",
+      "rtt_50ms"
+    ],
+    "baseline_group": "x25519",
+    "benchmarked_algorithms": [
+      "BIKE-L1",
+      "BIKE-L3",
+      "Classic-McEliece-348864",
+      "Classic-McEliece-348864f",
+      "Classic-McEliece-460896",
+      "Classic-McEliece-460896f",
+      "Classic-McEliece-6688128",
+      "Classic-McEliece-6688128f",
+      "Classic-McEliece-6960119",
+      "Classic-McEliece-6960119f",
+      "Classic-McEliece-8192128",
+      "Classic-McEliece-8192128f",
+      "HQC-128",
+      "HQC-192",
+      "HQC-256",
+      "Kyber512",
+      "Kyber768",
+      "Kyber1024",
+      "Kyber512-90s",
+      "Kyber768-90s",
+      "Kyber1024-90s",
+      "NTRU-HPS-2048-509",
+      "NTRU-HPS-2048-677",
+      "NTRU-HPS-4096-821",
+      "NTRU-HPS-4096-1229",
+      "NTRU-HRSS-701",
+      "NTRU-HRSS-1373",
+      "ntrulpr653",
+      "ntrulpr761",
+      "ntrulpr857",
+      "ntrulpr1277",
+      "sntrup653",
+      "sntrup761",
+      "sntrup857",
+      "sntrup1277",
+      "LightSaber-KEM",
+      "Saber-KEM",
+      "FireSaber-KEM",
+      "FrodoKEM-640-AES",
+      "FrodoKEM-640-SHAKE",
+      "FrodoKEM-976-AES",
+      "FrodoKEM-976-SHAKE",
+      "FrodoKEM-1344-AES",
+      "FrodoKEM-1344-SHAKE"
+    ],
+    "benchmarked_groups": [
+      "x25519",
+      "P-256",
+      "bikel1",
+      "p256_bikel1",
+      "x25519_bikel1",
+      "bikel3",
+      "p384_bikel3",
+      "hqc128",
+      "p256_hqc128",
+      "x25519_hqc128",
+      "hqc192",
+      "p384_hqc192",
+      "x448_hqc192",
+      "hqc256",
+      "p521_hqc256",
+      "kyber512",
+      "p256_kyber512",
+      "x25519_kyber512",
+      "kyber768",
+      "p384_kyber768",
+      "x448_kyber768",
+      "kyber1024",
+      "p521_kyber1024",
+      "kyber90s512",
+      "p256_kyber90s512",
+      "x25519_kyber90s512",
+      "kyber90s768",
+      "p384_kyber90s768",
+      "x448_kyber90s768",
+      "kyber90s1024",
+      "p521_kyber90s1024",
+      "ntru_hps2048509",
+      "p256_ntru_hps2048509",
+      "x25519_ntru_hps2048509",
+      "ntru_hps2048677",
+      "p384_ntru_hps2048677",
+      "x448_ntru_hps2048677",
+      "ntru_hps4096821",
+      "p521_ntru_hps4096821",
+      "ntru_hps40961229",
+      "p521_ntru_hps40961229",
+      "ntru_hrss701",
+      "p384_ntru_hrss701",
+      "x448_ntru_hrss701",
+      "ntru_hrss1373",
+      "p521_ntru_hrss1373",
+      "ntrulpr653",
+      "p256_ntrulpr653",
+      "x25519_ntrulpr653",
+      "ntrulpr761",
+      "p256_ntrulpr761",
+      "x25519_ntrulpr761",
+      "ntrulpr857",
+      "p384_ntrulpr857",
+      "x448_ntrulpr857",
+      "ntrulpr1277",
+      "p521_ntrulpr1277",
+      "sntrup653",
+      "p256_sntrup653",
+      "x25519_sntrup653",
+      "sntrup761",
+      "p256_sntrup761",
+      "x25519_sntrup761",
+      "sntrup857",
+      "p384_sntrup857",
+      "x448_sntrup857",
+      "sntrup1277",
+      "p521_sntrup1277",
+      "lightsaber",
+      "p256_lightsaber",
+      "x25519_lightsaber",
+      "saber",
+      "p384_saber",
+      "x448_saber",
+      "firesaber",
+      "p521_firesaber",
+      "frodo640aes",
+      "p256_frodo640aes",
+      "x25519_frodo640aes",
+      "frodo640shake",
+      "p256_frodo640shake",
+      "x25519_frodo640shake",
+      "frodo976aes",
+      "p384_frodo976aes",
+      "x448_frodo976aes",
+      "frodo976shake",
+      "p384_frodo976shake",
+      "x448_frodo976shake",
+      "frodo1344aes",
+      "p521_frodo1344aes",
+      "frodo1344shake",
+      "p521_frodo1344shake"
+    ],
+    "skipped_algorithms": {},
+    "skipped_groups": {},
+    "mode": "validation",
+    "skip": {
+      "kem": false,
+      "tls": false,
+      "memory": false,
+      "long_run": false,
+      "perf": false,
+      "discover": false,
+      "smoke": false
+    }
+  },
+  "certs": {
+    "cert_path": "certs/cert.pem",
+    "key_path": "certs/key.pem",
+    "fingerprint_sha256": "c256ab6bd07e8b704e6efedf8451f31e6bfdb7cfefb2d9833a2bdf7b5d1c6497",
+    "fingerprint_sha256_colon": "C2:56:AB:6B:D0:7E:8B:70:4E:6E:FE:DF:84:51:F3:1E:6B:FD:B7:CF:EF:B2:D9:83:3A:2B:DF:7B:5D:1C:64:97",
+    "cert_pem_sha256": "c86d4e1994895f85b8b589d869cd2c130d202d6db716fb441db9dcde86137c60",
+    "key_pem_sha256": "5e6f9bea22bb3c063bd9ba4f239316661b837952ea046361511ddf2950e5dba6",
+    "subject": "CN=pqbench-benchmark, O=pqbench",
+    "issuer": "CN=pqbench-benchmark, O=pqbench",
+    "serial": "75D3A6D19AA81501F5C35F54C9647C161256FC11",
+    "not_before": "Dec 15 13:24:15 2026 GMT",
+    "not_after": "Jan 14 13:24:15 2027 GMT",
+    "key_algorithm": "EC P-256 (prime256v1)",
+    "key_curve": "P-256",
+    "signature_algorithm": "ecdsa-with-SHA256",
+    "signature_algorithm_id": "ecdsa_secp256r1_sha256",
+    "self_signed": true,
+    "ca_true": true,
+    "verify_ok": true,
+    "verify_output": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem: OK",
+    "days_valid": 30,
+    "subject_config": "/CN=pqbench-benchmark/O=pqbench",
+    "openssl_version": "OpenSSL 3.2.0-alpha2 28 Sep 2023 (Library: OpenSSL 3.2.0-alpha2 28 Sep 2023)",
+    "generated_at_utc": "2026-12-15T13:24:15Z",
+    "test_only": true,
+    "note": "self-signed ECDSA P-256 test certificate; private key is test-only and not a secret",
+    "command": [
+      "/opt/pqbench/openssl-3.2.0-alpha2/bin/openssl",
+      "req",
+      "-x509",
+      "-newkey",
+      "ec",
+      "-pkeyopt",
+      "ec_paramgen_curve:P-256",
+      "-pkeyopt",
+      "ec_param_enc:named_curve",
+      "-nodes",
+      "-keyout",
+      "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem",
+      "-out",
+      "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem",
+      "-days",
+      "30",
+      "-subj",
+      "/CN=pqbench-benchmark/O=pqbench",
+      "-sha256",
+      "-addext",
+      "basicConstraints=critical,CA:TRUE",
+      "-addext",
+      "keyUsage=critical,digitalSignature,keyCertSign",
+      "-addext",
+      "extendedKeyUsage=serverAuth",
+      "-addext",
+      "subjectAltName=DNS:pqbench-benchmark,DNS:localhost,IP:127.0.0.1"
+    ]
+  },
+  "affinity": {
+    "enabled": true,
+    "pinned": true,
+    "client_cpu": 2,
+    "server_cpu": 6,
+    "client_taskset": [
+      "taskset",
+      "-c",
+      "2"
+    ],
+    "server_taskset": [
+      "taskset",
+      "-c",
+      "6"
+    ],
+    "taskset_available": true,
+    "online": {
+      "client": true,
+      "server": true
+    },
+    "allowed": {
+      "client": true,
+      "server": true
+    },
+    "siblings": {
+      "client": "2-3",
+      "server": "6-7"
+    },
+    "core_ids": {
+      "client": "pkg0:core1",
+      "server": "pkg0:core3"
+    },
+    "same_core": false,
+    "strict": false,
+    "warnings": [],
+    "errors": [],
+    "note": "pinned via taskset: client CPU 2, server CPU 6"
+  },
+  "scenarios": {
+    "rtt_0ms": {
+      "id": "rtt_0ms",
+      "mode": "loopback",
+      "configured_rtt_ms": 0,
+      "required": true,
+      "required_source": "config rtt_scenarios.required",
+      "status": "ok",
+      "reason": null,
+      "bind_host": "127.0.0.1",
+      "target_host": "127.0.0.1",
+      "rtt_actual": {
+        "measured": true,
+        "configured_rtt_ms": 0,
+        "tolerance_ms": 5.0,
+        "within_tolerance": true,
+        "mean_ms": 0.027,
+        "min_ms": 0.023,
+        "max_ms": 0.034,
+        "mdev_ms": 0.003,
+        "count": 10,
+        "count_requested": 10,
+        "packets_transmitted": 10,
+        "packets_received": 10,
+        "loss_pct": 0.0,
+        "interval_s": 0.2,
+        "raw_log": "logs/ping_rtt_0ms.log",
+        "command": [
+          "/usr/bin/ping",
+          "-c",
+          "10",
+          "-i",
+          "0.2",
+          "-W",
+          "2",
+          "127.0.0.1"
+        ],
+        "error": null
+      },
+      "actual_rtt_ms": {
+        "mean": 0.027,
+        "min": 0.023,
+        "max": 0.034,
+        "mdev": 0.003,
+        "count": 10,
+        "configured_rtt_ms": 0,
+        "tolerance_ms": 5.0,
+        "within_tolerance": true
+      },
+      "raw_rtt": "raw/rtt/rtt_0ms.json",
+      "ping_log": "logs/ping_rtt_0ms.log",
+      "setup_log": null,
+      "teardown_log": null,
+      "netns": null,
+      "warnings": [],
+      "teardown": {
+        "ok": true,
+        "skipped": true,
+        "reason": "not a netem scenario"
+      },
+      "groups_ran": [
+        "x25519",
+        "P-256",
+        "bikel1",
+        "p256_bikel1",
+        "x25519_bikel1",
+        "bikel3",
+        "p384_bikel3",
+        "hqc128",
+        "p256_hqc128",
+        "x25519_hqc128",
+        "hqc192",
+        "p384_hqc192",
+        "x448_hqc192",
+        "hqc256",
+        "p521_hqc256",
+        "kyber512",
+        "p256_kyber512",
+        "x25519_kyber512",
+        "kyber768",
+        "p384_kyber768",
+        "x448_kyber768",
+        "kyber1024",
+        "p521_kyber1024",
+        "kyber90s512",
+        "p256_kyber90s512",
+        "x25519_kyber90s512",
+        "kyber90s768",
+        "p384_kyber90s768",
+        "x448_kyber90s768",
+        "kyber90s1024",
+        "p521_kyber90s1024",
+        "ntru_hps2048509",
+        "p256_ntru_hps2048509",
+        "x25519_ntru_hps2048509",
+        "ntru_hps2048677",
+        "p384_ntru_hps2048677",
+        "x448_ntru_hps2048677",
+        "ntru_hps4096821",
+        "p521_ntru_hps4096821",
+        "ntru_hps40961229",
+        "p521_ntru_hps40961229",
+        "ntru_hrss701",
+        "p384_ntru_hrss701",
+        "x448_ntru_hrss701",
+        "ntru_hrss1373",
+        "p521_ntru_hrss1373",
+        "ntrulpr653",
+        "p256_ntrulpr653",
+        "x25519_ntrulpr653",
+        "ntrulpr761",
+        "p256_ntrulpr761",
+        "x25519_ntrulpr761",
+        "ntrulpr857",
+        "p384_ntrulpr857",
+        "x448_ntrulpr857",
+        "ntrulpr1277",
+        "p521_ntrulpr1277",
+        "sntrup653",
+        "p256_sntrup653",
+        "x25519_sntrup653",
+        "sntrup761",
+        "p256_sntrup761",
+        "x25519_sntrup761",
+        "sntrup857",
+        "p384_sntrup857",
+        "x448_sntrup857",
+        "sntrup1277",
+        "p521_sntrup1277",
+        "lightsaber",
+        "p256_lightsaber",
+        "x25519_lightsaber",
+        "saber",
+        "p384_saber",
+        "x448_saber",
+        "firesaber",
+        "p521_firesaber",
+        "frodo640aes",
+        "p256_frodo640aes",
+        "x25519_frodo640aes",
+        "frodo640shake",
+        "p256_frodo640shake",
+        "x25519_frodo640shake",
+        "frodo976aes",
+        "p384_frodo976aes",
+        "x448_frodo976aes",
+        "frodo976shake",
+        "p384_frodo976shake",
+        "x448_frodo976shake",
+        "frodo1344aes",
+        "p521_frodo1344aes",
+        "frodo1344shake",
+        "p521_frodo1344shake"
+      ],
+      "scenario_duration_s": 197.966
+    },
+    "rtt_50ms": {
+      "id": "rtt_50ms",
+      "mode": "netem_netns",
+      "configured_rtt_ms": 50,
+      "required": false,
+      "required_source": "optional scenario",
+      "status": "ok",
+      "reason": null,
+      "bind_host": "10.200.0.1",
+      "target_host": "10.200.0.1",
+      "rtt_actual": {
+        "measured": true,
+        "configured_rtt_ms": 50,
+        "tolerance_ms": 10.0,
+        "within_tolerance": true,
+        "mean_ms": 50.14,
+        "min_ms": 50.099,
+        "max_ms": 50.214,
+        "mdev_ms": 0.033,
+        "count": 10,
+        "count_requested": 10,
+        "packets_transmitted": 10,
+        "packets_received": 10,
+        "loss_pct": 0.0,
+        "interval_s": 0.2,
+        "raw_log": "logs/ping_rtt_50ms.log",
+        "command": [
+          "bash",
+          "/mnt/d/肥鱼工作区/pq-kem-tls-bench/scripts/netem_env.sh",
+          "ping",
+          "--client-ns",
+          "pqb-cli",
+          "--target",
+          "10.200.0.1",
+          "--count",
+          "10",
+          "--interval",
+          "0.2",
+          "--log",
+          "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/netem_setup.log"
+        ],
+        "error": null
+      },
+      "actual_rtt_ms": {
+        "mean": 50.14,
+        "min": 50.099,
+        "max": 50.214,
+        "mdev": 0.033,
+        "count": 10,
+        "configured_rtt_ms": 50,
+        "tolerance_ms": 10.0,
+        "within_tolerance": true
+      },
+      "raw_rtt": "raw/rtt/rtt_50ms.json",
+      "ping_log": "logs/ping_rtt_50ms.log",
+      "setup_log": "logs/netem_setup.log",
+      "teardown_log": null,
+      "netns": {
+        "server_ns": "pqb-srv",
+        "client_ns": "pqb-cli",
+        "server_veth": "pqb-srv0",
+        "client_veth": "pqb-cli0",
+        "server_cidr": "10.200.0.1/24",
+        "client_cidr": "10.200.0.2/24",
+        "one_way_delay_ms": 25,
+        "configured_rtt_ms": 50
+      },
+      "warnings": [],
+      "teardown": {
+        "ok": true,
+        "exit_code": 0,
+        "log": "logs/netem_teardown.log",
+        "error": null
+      },
+      "groups_ran": [
+        "x25519",
+        "P-256",
+        "bikel1",
+        "p256_bikel1",
+        "x25519_bikel1",
+        "bikel3",
+        "p384_bikel3",
+        "hqc128",
+        "p256_hqc128",
+        "x25519_hqc128",
+        "hqc192",
+        "p384_hqc192",
+        "x448_hqc192",
+        "hqc256",
+        "p521_hqc256",
+        "kyber512",
+        "p256_kyber512",
+        "x25519_kyber512",
+        "kyber768",
+        "p384_kyber768",
+        "x448_kyber768",
+        "kyber1024",
+        "p521_kyber1024",
+        "kyber90s512",
+        "p256_kyber90s512",
+        "x25519_kyber90s512",
+        "kyber90s768",
+        "p384_kyber90s768",
+        "x448_kyber90s768",
+        "kyber90s1024",
+        "p521_kyber90s1024",
+        "ntru_hps2048509",
+        "p256_ntru_hps2048509",
+        "x25519_ntru_hps2048509",
+        "ntru_hps2048677",
+        "p384_ntru_hps2048677",
+        "x448_ntru_hps2048677",
+        "ntru_hps4096821",
+        "p521_ntru_hps4096821",
+        "ntru_hps40961229",
+        "p521_ntru_hps40961229",
+        "ntru_hrss701",
+        "p384_ntru_hrss701",
+        "x448_ntru_hrss701",
+        "ntru_hrss1373",
+        "p521_ntru_hrss1373",
+        "ntrulpr653",
+        "p256_ntrulpr653",
+        "x25519_ntrulpr653",
+        "ntrulpr761",
+        "p256_ntrulpr761",
+        "x25519_ntrulpr761",
+        "ntrulpr857",
+        "p384_ntrulpr857",
+        "x448_ntrulpr857",
+        "ntrulpr1277",
+        "p521_ntrulpr1277",
+        "sntrup653",
+        "p256_sntrup653",
+        "x25519_sntrup653",
+        "sntrup761",
+        "p256_sntrup761",
+        "x25519_sntrup761",
+        "sntrup857",
+        "p384_sntrup857",
+        "x448_sntrup857",
+        "sntrup1277",
+        "p521_sntrup1277",
+        "lightsaber",
+        "p256_lightsaber",
+        "x25519_lightsaber",
+        "saber",
+        "p384_saber",
+        "x448_saber",
+        "firesaber",
+        "p521_firesaber",
+        "frodo640aes",
+        "p256_frodo640aes",
+        "x25519_frodo640aes",
+        "frodo640shake",
+        "p256_frodo640shake",
+        "x25519_frodo640shake",
+        "frodo976aes",
+        "p384_frodo976aes",
+        "x448_frodo976aes",
+        "frodo976shake",
+        "p384_frodo976shake",
+        "x448_frodo976shake",
+        "frodo1344aes",
+        "p521_frodo1344aes",
+        "frodo1344shake",
+        "p521_frodo1344shake"
+      ],
+      "scenario_duration_s": 304.477
+    }
+  },
+  "rtt": {
+    "rtt_0ms": {
+      "status": "ok",
+      "configured_rtt_ms": 0,
+      "required": true,
+      "reason": null,
+      "rtt_actual": {
+        "measured": true,
+        "configured_rtt_ms": 0,
+        "tolerance_ms": 5.0,
+        "within_tolerance": true,
+        "mean_ms": 0.027,
+        "min_ms": 0.023,
+        "max_ms": 0.034,
+        "mdev_ms": 0.003,
+        "count": 10,
+        "count_requested": 10,
+        "packets_transmitted": 10,
+        "packets_received": 10,
+        "loss_pct": 0.0,
+        "interval_s": 0.2,
+        "raw_log": "logs/ping_rtt_0ms.log",
+        "command": [
+          "/usr/bin/ping",
+          "-c",
+          "10",
+          "-i",
+          "0.2",
+          "-W",
+          "2",
+          "127.0.0.1"
+        ],
+        "error": null
+      },
+      "actual_rtt_ms": {
+        "mean": 0.027,
+        "min": 0.023,
+        "max": 0.034,
+        "mdev": 0.003,
+        "count": 10,
+        "configured_rtt_ms": 0,
+        "tolerance_ms": 5.0,
+        "within_tolerance": true
+      },
+      "tolerance_ms": 5.0,
+      "within_tolerance": true,
+      "raw_log": "logs/ping_rtt_0ms.log",
+      "log": "logs/ping_rtt_0ms.log",
+      "raw_rtt": "raw/rtt/rtt_0ms.json",
+      "setup_log": null,
+      "target_host": "127.0.0.1",
+      "bind_host": "127.0.0.1",
+      "mode": "loopback"
+    },
+    "rtt_50ms": {
+      "status": "ok",
+      "configured_rtt_ms": 50,
+      "required": false,
+      "reason": null,
+      "rtt_actual": {
+        "measured": true,
+        "configured_rtt_ms": 50,
+        "tolerance_ms": 10.0,
+        "within_tolerance": true,
+        "mean_ms": 50.14,
+        "min_ms": 50.099,
+        "max_ms": 50.214,
+        "mdev_ms": 0.033,
+        "count": 10,
+        "count_requested": 10,
+        "packets_transmitted": 10,
+        "packets_received": 10,
+        "loss_pct": 0.0,
+        "interval_s": 0.2,
+        "raw_log": "logs/ping_rtt_50ms.log",
+        "command": [
+          "bash",
+          "/mnt/d/肥鱼工作区/pq-kem-tls-bench/scripts/netem_env.sh",
+          "ping",
+          "--client-ns",
+          "pqb-cli",
+          "--target",
+          "10.200.0.1",
+          "--count",
+          "10",
+          "--interval",
+          "0.2",
+          "--log",
+          "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/netem_setup.log"
+        ],
+        "error": null
+      },
+      "actual_rtt_ms": {
+        "mean": 50.14,
+        "min": 50.099,
+        "max": 50.214,
+        "mdev": 0.033,
+        "count": 10,
+        "configured_rtt_ms": 50,
+        "tolerance_ms": 10.0,
+        "within_tolerance": true
+      },
+      "tolerance_ms": 10.0,
+      "within_tolerance": true,
+      "raw_log": "logs/ping_rtt_50ms.log",
+      "log": "logs/ping_rtt_50ms.log",
+      "raw_rtt": "raw/rtt/rtt_50ms.json",
+      "setup_log": "logs/netem_setup.log",
+      "target_host": "10.200.0.1",
+      "bind_host": "10.200.0.1",
+      "mode": "netem_netns"
+    }
+  },
+  "rtt_scenarios": {
+    "rtt_0ms": {
+      "status": "ok",
+      "configured_rtt_ms": 0,
+      "required": true,
+      "reason": null,
+      "rtt_actual": {
+        "measured": true,
+        "configured_rtt_ms": 0,
+        "tolerance_ms": 5.0,
+        "within_tolerance": true,
+        "mean_ms": 0.027,
+        "min_ms": 0.023,
+        "max_ms": 0.034,
+        "mdev_ms": 0.003,
+        "count": 10,
+        "count_requested": 10,
+        "packets_transmitted": 10,
+        "packets_received": 10,
+        "loss_pct": 0.0,
+        "interval_s": 0.2,
+        "raw_log": "logs/ping_rtt_0ms.log",
+        "command": [
+          "/usr/bin/ping",
+          "-c",
+          "10",
+          "-i",
+          "0.2",
+          "-W",
+          "2",
+          "127.0.0.1"
+        ],
+        "error": null
+      },
+      "actual_rtt_ms": {
+        "mean": 0.027,
+        "min": 0.023,
+        "max": 0.034,
+        "mdev": 0.003,
+        "count": 10,
+        "configured_rtt_ms": 0,
+        "tolerance_ms": 5.0,
+        "within_tolerance": true
+      },
+      "tolerance_ms": 5.0,
+      "within_tolerance": true,
+      "raw_log": "logs/ping_rtt_0ms.log",
+      "log": "logs/ping_rtt_0ms.log",
+      "raw_rtt": "raw/rtt/rtt_0ms.json",
+      "setup_log": null,
+      "target_host": "127.0.0.1",
+      "bind_host": "127.0.0.1",
+      "mode": "loopback"
+    },
+    "rtt_50ms": {
+      "status": "ok",
+      "configured_rtt_ms": 50,
+      "required": false,
+      "reason": null,
+      "rtt_actual": {
+        "measured": true,
+        "configured_rtt_ms": 50,
+        "tolerance_ms": 10.0,
+        "within_tolerance": true,
+        "mean_ms": 50.14,
+        "min_ms": 50.099,
+        "max_ms": 50.214,
+        "mdev_ms": 0.033,
+        "count": 10,
+        "count_requested": 10,
+        "packets_transmitted": 10,
+        "packets_received": 10,
+        "loss_pct": 0.0,
+        "interval_s": 0.2,
+        "raw_log": "logs/ping_rtt_50ms.log",
+        "command": [
+          "bash",
+          "/mnt/d/肥鱼工作区/pq-kem-tls-bench/scripts/netem_env.sh",
+          "ping",
+          "--client-ns",
+          "pqb-cli",
+          "--target",
+          "10.200.0.1",
+          "--count",
+          "10",
+          "--interval",
+          "0.2",
+          "--log",
+          "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/netem_setup.log"
+        ],
+        "error": null
+      },
+      "actual_rtt_ms": {
+        "mean": 50.14,
+        "min": 50.099,
+        "max": 50.214,
+        "mdev": 0.033,
+        "count": 10,
+        "configured_rtt_ms": 50,
+        "tolerance_ms": 10.0,
+        "within_tolerance": true
+      },
+      "tolerance_ms": 10.0,
+      "within_tolerance": true,
+      "raw_log": "logs/ping_rtt_50ms.log",
+      "log": "logs/ping_rtt_50ms.log",
+      "raw_rtt": "raw/rtt/rtt_50ms.json",
+      "setup_log": "logs/netem_setup.log",
+      "target_host": "10.200.0.1",
+      "bind_host": "10.200.0.1",
+      "mode": "netem_netns"
+    }
+  },
+  "perf": {
+    "available": false,
+    "reason": "perf stat failed (exit 2): WARNING: perf not found for kernel 6.18.33.2-microsoft",
+    "events": [
+      "cycles",
+      "instructions"
+    ],
+    "counts": {},
+    "logs": [
+      "results/20261215T132036Z-wsl2-validation/logs/perf_probe.log"
+    ],
+    "probe_command": [
+      "/usr/bin/perf",
+      "stat",
+      "-e",
+      "cycles,instructions",
+      "--",
+      "sleep",
+      "0.01"
+    ],
+    "probe_output": "WARNING: perf not found for kernel 6.18.33.2-microsoft\n\n  You may need to install the following packages for this specific kernel:\n    linux-tools-6.18.33.2-microsoft-standard-WSL2\n    linux-cloud-tools-6.18.33.2-microsoft-standard-WSL2\n\n  You may also want to install one of the following packages to keep up to date:\n    linux-tools-standard-WSL2\n    linux-cloud-tools-standard-WSL2",
+    "probe_log": "results/20261215T132036Z-wsl2-validation/logs/perf_probe.log",
+    "per_algorithm": {}
+  },
+  "memory": {
+    "enabled": true,
+    "heap_probe": {
+      "enabled": true,
+      "scenario": "rtt_0ms",
+      "groups": [
+        "x25519",
+        "P-256",
+        "bikel1",
+        "p256_bikel1",
+        "x25519_bikel1",
+        "bikel3",
+        "p384_bikel3",
+        "hqc128",
+        "p256_hqc128",
+        "x25519_hqc128",
+        "hqc192",
+        "p384_hqc192",
+        "x448_hqc192",
+        "hqc256",
+        "p521_hqc256",
+        "kyber512",
+        "p256_kyber512",
+        "x25519_kyber512",
+        "kyber768",
+        "p384_kyber768",
+        "x448_kyber768",
+        "kyber1024",
+        "p521_kyber1024",
+        "kyber90s512",
+        "p256_kyber90s512",
+        "x25519_kyber90s512",
+        "kyber90s768",
+        "p384_kyber90s768",
+        "x448_kyber90s768",
+        "kyber90s1024",
+        "p521_kyber90s1024",
+        "ntru_hps2048509",
+        "p256_ntru_hps2048509",
+        "x25519_ntru_hps2048509",
+        "ntru_hps2048677",
+        "p384_ntru_hps2048677",
+        "x448_ntru_hps2048677",
+        "ntru_hps4096821",
+        "p521_ntru_hps4096821",
+        "ntru_hps40961229",
+        "p521_ntru_hps40961229",
+        "ntru_hrss701",
+        "p384_ntru_hrss701",
+        "x448_ntru_hrss701",
+        "ntru_hrss1373",
+        "p521_ntru_hrss1373",
+        "ntrulpr653",
+        "p256_ntrulpr653",
+        "x25519_ntrulpr653",
+        "ntrulpr761",
+        "p256_ntrulpr761",
+        "x25519_ntrulpr761",
+        "ntrulpr857",
+        "p384_ntrulpr857",
+        "x448_ntrulpr857",
+        "ntrulpr1277",
+        "p521_ntrulpr1277",
+        "sntrup653",
+        "p256_sntrup653",
+        "x25519_sntrup653",
+        "sntrup761",
+        "p256_sntrup761",
+        "x25519_sntrup761",
+        "sntrup857",
+        "p384_sntrup857",
+        "x448_sntrup857",
+        "sntrup1277",
+        "p521_sntrup1277",
+        "lightsaber",
+        "p256_lightsaber",
+        "x25519_lightsaber",
+        "saber",
+        "p384_saber",
+        "x448_saber",
+        "firesaber",
+        "p521_firesaber",
+        "frodo640aes",
+        "p256_frodo640aes",
+        "x25519_frodo640aes",
+        "frodo640shake",
+        "p256_frodo640shake",
+        "x25519_frodo640shake",
+        "frodo976aes",
+        "p384_frodo976aes",
+        "x448_frodo976aes",
+        "frodo976shake",
+        "p384_frodo976shake",
+        "x448_frodo976shake",
+        "frodo1344aes",
+        "p521_frodo1344aes",
+        "frodo1344shake",
+        "p521_frodo1344shake"
+      ],
+      "warmup": 1,
+      "iterations": 3,
+      "ran": [
+        "x25519",
+        "P-256",
+        "bikel1",
+        "p256_bikel1",
+        "x25519_bikel1",
+        "bikel3",
+        "p384_bikel3",
+        "hqc128",
+        "p256_hqc128",
+        "x25519_hqc128",
+        "hqc192",
+        "p384_hqc192",
+        "x448_hqc192",
+        "hqc256",
+        "p521_hqc256",
+        "kyber512",
+        "p256_kyber512",
+        "x25519_kyber512",
+        "kyber768",
+        "p384_kyber768",
+        "x448_kyber768",
+        "kyber1024",
+        "p521_kyber1024",
+        "kyber90s512",
+        "p256_kyber90s512",
+        "x25519_kyber90s512",
+        "kyber90s768",
+        "p384_kyber90s768",
+        "x448_kyber90s768",
+        "kyber90s1024",
+        "p521_kyber90s1024",
+        "ntru_hps2048509",
+        "p256_ntru_hps2048509",
+        "x25519_ntru_hps2048509",
+        "ntru_hps2048677",
+        "p384_ntru_hps2048677",
+        "x448_ntru_hps2048677",
+        "ntru_hps4096821",
+        "p521_ntru_hps4096821",
+        "ntru_hps40961229",
+        "p521_ntru_hps40961229",
+        "ntru_hrss701",
+        "p384_ntru_hrss701",
+        "x448_ntru_hrss701",
+        "ntru_hrss1373",
+        "p521_ntru_hrss1373",
+        "ntrulpr653",
+        "p256_ntrulpr653",
+        "x25519_ntrulpr653",
+        "ntrulpr761",
+        "p256_ntrulpr761",
+        "x25519_ntrulpr761",
+        "ntrulpr857",
+        "p384_ntrulpr857",
+        "x448_ntrulpr857",
+        "ntrulpr1277",
+        "p521_ntrulpr1277",
+        "sntrup653",
+        "p256_sntrup653",
+        "x25519_sntrup653",
+        "sntrup761",
+        "p256_sntrup761",
+        "x25519_sntrup761",
+        "sntrup857",
+        "p384_sntrup857",
+        "x448_sntrup857",
+        "sntrup1277",
+        "p521_sntrup1277",
+        "lightsaber",
+        "p256_lightsaber",
+        "x25519_lightsaber",
+        "saber",
+        "p384_saber",
+        "x448_saber",
+        "firesaber",
+        "p521_firesaber",
+        "frodo640aes",
+        "p256_frodo640aes",
+        "x25519_frodo640aes",
+        "frodo640shake",
+        "p256_frodo640shake",
+        "x25519_frodo640shake",
+        "frodo976aes",
+        "p384_frodo976aes",
+        "x448_frodo976aes",
+        "frodo976shake",
+        "p384_frodo976shake",
+        "x448_frodo976shake",
+        "frodo1344aes",
+        "p521_frodo1344aes",
+        "frodo1344shake",
+        "p521_frodo1344shake"
+      ],
+      "failed": [],
+      "skipped_reason": null
+    },
+    "long_run": {
+      "enabled": true,
+      "scenario": "rtt_0ms",
+      "selection": "representative",
+      "max_groups": 12,
+      "groups": [
+        "x25519",
+        "kyber512",
+        "kyber768",
+        "kyber1024",
+        "p256_kyber512",
+        "p384_kyber768",
+        "p521_kyber1024",
+        "bikel1",
+        "bikel3",
+        "hqc256",
+        "p256_bikel1",
+        "p384_bikel3"
+      ],
+      "warmup": 5,
+      "iterations": 100,
+      "time_budget_s": 60.0,
+      "auto_added_baseline": false,
+      "ran": [
+        "x25519",
+        "kyber512",
+        "kyber768",
+        "kyber1024",
+        "p256_kyber512",
+        "p384_kyber768",
+        "p521_kyber1024",
+        "bikel1",
+        "bikel3",
+        "hqc256",
+        "p256_bikel1",
+        "p384_bikel3"
+      ],
+      "failed": [],
+      "skipped_reason": null
+    },
+    "kem": {
+      "enabled": true,
+      "scenario": "primitive",
+      "warmup": 1,
+      "iterations": 1,
+      "ran": [
+        "BIKE-L1",
+        "BIKE-L3",
+        "Classic-McEliece-348864",
+        "Classic-McEliece-348864f",
+        "Classic-McEliece-460896",
+        "Classic-McEliece-460896f",
+        "Classic-McEliece-6688128",
+        "Classic-McEliece-6688128f",
+        "Classic-McEliece-6960119",
+        "Classic-McEliece-6960119f",
+        "Classic-McEliece-8192128",
+        "Classic-McEliece-8192128f",
+        "HQC-128",
+        "HQC-192",
+        "HQC-256",
+        "Kyber512",
+        "Kyber768",
+        "Kyber1024",
+        "Kyber512-90s",
+        "Kyber768-90s",
+        "Kyber1024-90s",
+        "NTRU-HPS-2048-509",
+        "NTRU-HPS-2048-677",
+        "NTRU-HPS-4096-821",
+        "NTRU-HPS-4096-1229",
+        "NTRU-HRSS-701",
+        "NTRU-HRSS-1373",
+        "ntrulpr653",
+        "ntrulpr761",
+        "ntrulpr857",
+        "ntrulpr1277",
+        "sntrup653",
+        "sntrup761",
+        "sntrup857",
+        "sntrup1277",
+        "LightSaber-KEM",
+        "Saber-KEM",
+        "FireSaber-KEM",
+        "FrodoKEM-640-AES",
+        "FrodoKEM-640-SHAKE",
+        "FrodoKEM-976-AES",
+        "FrodoKEM-976-SHAKE",
+        "FrodoKEM-1344-AES",
+        "FrodoKEM-1344-SHAKE"
+      ],
+      "failed": []
+    }
+  },
+  "target_failures": {
+    "kem": {},
+    "tls": {}
+  },
+  "tls": {
+    "groups": {
+      "x25519": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": true,
+        "category": "baseline",
+        "family": "classical"
+      },
+      "P-256": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": true,
+        "category": "baseline",
+        "family": "classical"
+      },
+      "bikel1": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "code"
+      },
+      "p256_bikel1": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "x25519_bikel1": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "bikel3": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "code"
+      },
+      "p384_bikel3": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "hqc128": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "code"
+      },
+      "p256_hqc128": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "x25519_hqc128": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "hqc192": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "code"
+      },
+      "p384_hqc192": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "x448_hqc192": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "hqc256": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "code"
+      },
+      "p521_hqc256": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "code"
+      },
+      "kyber512": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_kyber512": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_kyber512": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "kyber768": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_kyber768": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_kyber768": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "kyber1024": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_kyber1024": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "kyber90s512": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_kyber90s512": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_kyber90s512": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "kyber90s768": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_kyber90s768": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_kyber90s768": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "kyber90s1024": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_kyber90s1024": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntru_hps2048509": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_ntru_hps2048509": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_ntru_hps2048509": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntru_hps2048677": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_ntru_hps2048677": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_ntru_hps2048677": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntru_hps4096821": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_ntru_hps4096821": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntru_hps40961229": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_ntru_hps40961229": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntru_hrss701": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_ntru_hrss701": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_ntru_hrss701": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntru_hrss1373": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_ntru_hrss1373": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntrulpr653": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_ntrulpr653": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_ntrulpr653": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntrulpr761": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_ntrulpr761": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_ntrulpr761": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntrulpr857": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_ntrulpr857": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_ntrulpr857": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "ntrulpr1277": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_ntrulpr1277": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "sntrup653": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_sntrup653": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_sntrup653": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "sntrup761": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_sntrup761": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_sntrup761": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "sntrup857": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_sntrup857": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_sntrup857": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "sntrup1277": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_sntrup1277": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "lightsaber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_lightsaber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_lightsaber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "saber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_saber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_saber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "firesaber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_firesaber": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "frodo640aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_frodo640aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_frodo640aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "frodo640shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p256_frodo640shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x25519_frodo640shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "frodo976aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_frodo976aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_frodo976aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "frodo976shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p384_frodo976shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "x448_frodo976shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "frodo1344aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_frodo1344aes": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      },
+      "frodo1344shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "pure_pq",
+        "family": "lattice"
+      },
+      "p521_frodo1344shake": {
+        "status": "ok",
+        "smoke_status": "ok",
+        "smoke_reason": null,
+        "failure_reason": null,
+        "benchmark": true,
+        "baseline": false,
+        "category": "hybrid",
+        "family": "lattice"
+      }
+    },
+    "baseline_group": "x25519"
+  },
+  "discovery": {
+    "run_id": "20261215T132036Z-wsl2-validation",
+    "logs_dir": "logs/discovery",
+    "started_utc": "2026-12-15T13:20:37Z",
+    "finished_utc": "2026-12-15T13:22:58Z",
+    "duration_s": 140.59,
+    "counts": {
+      "kems_total": 44,
+      "kems_discovered": 44,
+      "kems_override_only": 0,
+      "kems_smoke_ok": 44,
+      "kems_smoke_failed": 0,
+      "kems_smoke_not_tested": 0,
+      "kems_tls_exposed": 34,
+      "kems_tls_not_exposed": 10,
+      "tls_groups_total": 92,
+      "tls_groups_benchmarked": 92,
+      "tls_pure_pq": 34,
+      "tls_hybrid": 56,
+      "tls_baseline": 2,
+      "tls_baseline_configured": 2,
+      "tls_other_classical": 0,
+      "tls_smoke_ok": 92,
+      "tls_smoke_failed": 0,
+      "tls_smoke_not_tested": 0,
+      "categories": {
+        "baseline": 2,
+        "pure_pq": 34,
+        "hybrid": 56
+      }
+    },
+    "smoke": {
+      "kems": {
+        "ran": true,
+        "ok": 44,
+        "failed": 0,
+        "log_dir": "results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/kem",
+        "mode": "self_test"
+      },
+      "groups": {
+        "ran": true,
+        "ok": 92,
+        "failed": 0,
+        "log_dir": "results/20261215T132036Z-wsl2-validation/logs/discovery/smoke/tls",
+        "scenario": "rtt_0ms",
+        "warmup": 0,
+        "handshakes": 1
+      }
+    },
+    "baseline_groups": [
+      "x25519",
+      "P-256"
+    ],
+    "primary_baseline": "x25519",
+    "baseline_failed": [],
+    "failed_kems": [],
+    "failed_groups": [],
+    "warnings": [],
+    "inventory_path": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/config/algorithms.yaml",
+    "inventory_generated_at_utc": "2026-12-15T13:22:58Z",
+    "smoke_status": {
+      "kem": {
+        "BIKE-L1": {
+          "status": "ok",
+          "reason": null
+        },
+        "BIKE-L3": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-348864": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-348864f": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-460896": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-460896f": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-6688128": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-6688128f": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-6960119": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-6960119f": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-8192128": {
+          "status": "ok",
+          "reason": null
+        },
+        "Classic-McEliece-8192128f": {
+          "status": "ok",
+          "reason": null
+        },
+        "HQC-128": {
+          "status": "ok",
+          "reason": null
+        },
+        "HQC-192": {
+          "status": "ok",
+          "reason": null
+        },
+        "HQC-256": {
+          "status": "ok",
+          "reason": null
+        },
+        "Kyber512": {
+          "status": "ok",
+          "reason": null
+        },
+        "Kyber768": {
+          "status": "ok",
+          "reason": null
+        },
+        "Kyber1024": {
+          "status": "ok",
+          "reason": null
+        },
+        "Kyber512-90s": {
+          "status": "ok",
+          "reason": null
+        },
+        "Kyber768-90s": {
+          "status": "ok",
+          "reason": null
+        },
+        "Kyber1024-90s": {
+          "status": "ok",
+          "reason": null
+        },
+        "NTRU-HPS-2048-509": {
+          "status": "ok",
+          "reason": null
+        },
+        "NTRU-HPS-2048-677": {
+          "status": "ok",
+          "reason": null
+        },
+        "NTRU-HPS-4096-821": {
+          "status": "ok",
+          "reason": null
+        },
+        "NTRU-HPS-4096-1229": {
+          "status": "ok",
+          "reason": null
+        },
+        "NTRU-HRSS-701": {
+          "status": "ok",
+          "reason": null
+        },
+        "NTRU-HRSS-1373": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr653": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr761": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr857": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr1277": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup653": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup761": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup857": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup1277": {
+          "status": "ok",
+          "reason": null
+        },
+        "LightSaber-KEM": {
+          "status": "ok",
+          "reason": null
+        },
+        "Saber-KEM": {
+          "status": "ok",
+          "reason": null
+        },
+        "FireSaber-KEM": {
+          "status": "ok",
+          "reason": null
+        },
+        "FrodoKEM-640-AES": {
+          "status": "ok",
+          "reason": null
+        },
+        "FrodoKEM-640-SHAKE": {
+          "status": "ok",
+          "reason": null
+        },
+        "FrodoKEM-976-AES": {
+          "status": "ok",
+          "reason": null
+        },
+        "FrodoKEM-976-SHAKE": {
+          "status": "ok",
+          "reason": null
+        },
+        "FrodoKEM-1344-AES": {
+          "status": "ok",
+          "reason": null
+        },
+        "FrodoKEM-1344-SHAKE": {
+          "status": "ok",
+          "reason": null
+        }
+      },
+      "tls": {
+        "x25519": {
+          "status": "ok",
+          "reason": null
+        },
+        "P-256": {
+          "status": "ok",
+          "reason": null
+        },
+        "bikel1": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_bikel1": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_bikel1": {
+          "status": "ok",
+          "reason": null
+        },
+        "bikel3": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_bikel3": {
+          "status": "ok",
+          "reason": null
+        },
+        "hqc128": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_hqc128": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_hqc128": {
+          "status": "ok",
+          "reason": null
+        },
+        "hqc192": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_hqc192": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_hqc192": {
+          "status": "ok",
+          "reason": null
+        },
+        "hqc256": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_hqc256": {
+          "status": "ok",
+          "reason": null
+        },
+        "kyber512": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_kyber512": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_kyber512": {
+          "status": "ok",
+          "reason": null
+        },
+        "kyber768": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_kyber768": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_kyber768": {
+          "status": "ok",
+          "reason": null
+        },
+        "kyber1024": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_kyber1024": {
+          "status": "ok",
+          "reason": null
+        },
+        "kyber90s512": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_kyber90s512": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_kyber90s512": {
+          "status": "ok",
+          "reason": null
+        },
+        "kyber90s768": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_kyber90s768": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_kyber90s768": {
+          "status": "ok",
+          "reason": null
+        },
+        "kyber90s1024": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_kyber90s1024": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntru_hps2048509": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_ntru_hps2048509": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_ntru_hps2048509": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntru_hps2048677": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_ntru_hps2048677": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_ntru_hps2048677": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntru_hps4096821": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_ntru_hps4096821": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntru_hps40961229": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_ntru_hps40961229": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntru_hrss701": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_ntru_hrss701": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_ntru_hrss701": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntru_hrss1373": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_ntru_hrss1373": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr653": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_ntrulpr653": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_ntrulpr653": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr761": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_ntrulpr761": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_ntrulpr761": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr857": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_ntrulpr857": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_ntrulpr857": {
+          "status": "ok",
+          "reason": null
+        },
+        "ntrulpr1277": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_ntrulpr1277": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup653": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_sntrup653": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_sntrup653": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup761": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_sntrup761": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_sntrup761": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup857": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_sntrup857": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_sntrup857": {
+          "status": "ok",
+          "reason": null
+        },
+        "sntrup1277": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_sntrup1277": {
+          "status": "ok",
+          "reason": null
+        },
+        "lightsaber": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_lightsaber": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_lightsaber": {
+          "status": "ok",
+          "reason": null
+        },
+        "saber": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_saber": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_saber": {
+          "status": "ok",
+          "reason": null
+        },
+        "firesaber": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_firesaber": {
+          "status": "ok",
+          "reason": null
+        },
+        "frodo640aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_frodo640aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_frodo640aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "frodo640shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "p256_frodo640shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "x25519_frodo640shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "frodo976aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_frodo976aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_frodo976aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "frodo976shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "p384_frodo976shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "x448_frodo976shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "frodo1344aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_frodo1344aes": {
+          "status": "ok",
+          "reason": null
+        },
+        "frodo1344shake": {
+          "status": "ok",
+          "reason": null
+        },
+        "p521_frodo1344shake": {
+          "status": "ok",
+          "reason": null
+        }
+      }
+    },
+    "inventory_counts": {
+      "kems_total": 44,
+      "kems_discovered": 44,
+      "kems_override_only": 0,
+      "kems_smoke_ok": 44,
+      "kems_smoke_failed": 0,
+      "kems_smoke_not_tested": 0,
+      "kems_tls_exposed": 34,
+      "kems_tls_not_exposed": 10,
+      "tls_groups_total": 92,
+      "tls_groups_benchmarked": 92,
+      "tls_pure_pq": 34,
+      "tls_hybrid": 56,
+      "tls_baseline": 2,
+      "tls_baseline_configured": 2,
+      "tls_other_classical": 0,
+      "tls_smoke_ok": 92,
+      "tls_smoke_failed": 0,
+      "tls_smoke_not_tested": 0,
+      "categories": {
+        "baseline": 2,
+        "pure_pq": 34,
+        "hybrid": 56
+      }
+    },
+    "inventory_snapshot": "config.snapshot/algorithms.yaml"
+  },
+  "warnings": [],
+  "skipped": [],
+  "run_dir": "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation",
+  "artifacts": {
+    "config_snapshot": "config.snapshot/",
+    "raw": "raw/",
+    "logs": "logs/",
+    "certs": "certs/",
+    "manifest": "manifest.json",
+    "summary": "summary.json",
+    "summary_csv": "summary.csv",
+    "slowdowns_csv": "slowdowns.csv",
+    "report": "report.md",
+    "figures": "figures/"
+  },
+  "baseline_failures": [],
+  "runtime_failures": [],
+  "correctness_failures": [],
+  "required_rtt_missing": [],
+  "scenario_status": {
+    "rtt_0ms": {
+      "status": "ok",
+      "reason": null,
+      "required": true,
+      "required_source": "config rtt_scenarios.required",
+      "configured_rtt_ms": 0,
+      "measured_rtt_mean_ms": 0.027,
+      "within_tolerance": true,
+      "downgraded": false
+    },
+    "rtt_50ms": {
+      "status": "ok",
+      "reason": null,
+      "required": false,
+      "required_source": "optional scenario",
+      "configured_rtt_ms": 50,
+      "measured_rtt_mean_ms": 50.14,
+      "within_tolerance": true,
+      "downgraded": false
+    }
+  },
+  "analysis": {
+    "baseline_group": "x25519"
+  },
+  "post_run_analysis_policy_update": {
+    "applied_at_utc": "2026-12-15T13:45:58Z",
+    "applied_by": "orch-dev (orchestration), per lead instruction",
+    "analysis_only": true,
+    "timing_parameters_changed": false,
+    "raw_modified": false,
+    "reason": "Assignment extra-RTT requirement: HQC/Frodo-family and hybrid handshakes at the 50 ms RTT scenario complete after needing extra round trip(s) (observed ~2.06-3.49x measured RTT vs max ~1.31x for the rest). An analysis-only rule `analysis.extra_rtt` was added to config/bench.yaml after the timing run so the reporting layer classifies those 24 groups at rtt_50ms as large_message/extra RTT and withholds finite slowdown ratios for that scenario, while keeping the 0 ms scenario slowdowns valid.",
+    "changed_config_section": "analysis.extra_rtt (new block appended under analysis; no timing, scenario, KEM, TLS, environment or path parameter changed)",
+    "diff_vs_run_time_snapshot": {
+      "added_lines": 27,
+      "removed_lines": 0,
+      "only_analysis_extra_rtt": true
+    },
+    "bench_yaml": {
+      "run_time_snapshot": {
+        "path": "config.snapshot/bench.run-time.yaml",
+        "sha256": "ebead4c3ed09ce5c2016de1ce68ba97cdac2ff963a6e876f0deb1f5fc21fc742",
+        "note": "verbatim copy of config/bench.yaml as snapshotted when the run started (2026-12-15T13:22:58Z)"
+      },
+      "analysis_snapshot": {
+        "path": "config.snapshot/bench.yaml",
+        "sha256": "6e5758b11dc4db389367094335594bf2f7ce7133806fa42fed99b93db2e963ed",
+        "note": "current repository config/bench.yaml (with analysis.extra_rtt) installed for re-aggregation"
+      },
+      "repo_config_at_update": {
+        "path": "config/bench.yaml",
+        "sha256": "6e5758b11dc4db389367094335594bf2f7ce7133806fa42fed99b93db2e963ed"
+      }
+    },
+    "metadata_before": {
+      "sha256": "b6ecc508ce18203685126cb6fff432e88b939a1911263be407c6179fcfa31272",
+      "note": "metadata.json as written by the run before this analysis-policy update"
+    },
+    "note_file": "config.snapshot/ANALYSIS_POLICY_NOTE.md",
+    "raw_evidence": {
+      "raw_files_checked_against_pre_update_manifest": 1330,
+      "raw_files_total": 3227,
+      "raw_mismatches": 0,
+      "raw_jsonl_records": 12605,
+      "raw_modified": false,
+      "manifest_before_sha256": "9a01636efb9e6fc30f8e2ccde473e6957cb13f9dc2a5ad12a1011b00fe2de88e"
+    },
+    "follow_up": "Re-aggregate with `./pqbench analyze --run-dir results/20261215T132036Z-wsl2-validation` so summary.json/summary.csv/slowdowns.csv/report.md/figures use the updated analysis policy; refresh manifest.json after regeneration (orchestration does this)."
+  }
+}

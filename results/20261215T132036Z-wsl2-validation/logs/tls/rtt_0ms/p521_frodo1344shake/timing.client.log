@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:25:50Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 33463 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_frodo1344shake/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_frodo1344shake/timing.client.process.json --group p521_frodo1344shake --algorithm FrodoKEM-1344-SHAKE --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=p521_frodo1344shake host=127.0.0.1 port=33463 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.114ms dur=20.315ms cpu=9.951ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=27
+tls_bench client: conn=1 ok tcp=0.039ms dur=18.834ms cpu=9.296ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=20
+tls_bench client: conn=2 ok tcp=0.065ms dur=18.223ms cpu=8.576ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=20
+tls_bench client: conn=3 ok tcp=0.046ms dur=18.238ms cpu=8.867ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=17
+tls_bench client: conn=4 ok tcp=0.072ms dur=19.000ms cpu=9.409ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=24
+tls_bench client: conn=5 ok tcp=0.045ms dur=18.390ms cpu=8.896ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=19
+tls_bench client: conn=6 ok tcp=0.080ms dur=18.379ms cpu=9.214ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=24
+tls_bench client: conn=7 ok tcp=0.045ms dur=18.125ms cpu=8.741ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=18
+tls_bench client: conn=8 ok tcp=0.080ms dur=18.352ms cpu=9.063ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=32
+tls_bench client: conn=9 ok tcp=0.051ms dur=18.300ms cpu=8.594ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=22
+tls_bench client: conn=10 ok tcp=0.065ms dur=18.263ms cpu=8.828ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=31
+tls_bench client: conn=11 ok tcp=0.068ms dur=24.364ms cpu=9.662ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=106
+tls_bench client: conn=12 ok tcp=0.093ms dur=18.770ms cpu=8.891ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=31
+tls_bench client: conn=13 ok tcp=0.069ms dur=18.516ms cpu=9.307ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=25
+tls_bench client: conn=14 ok tcp=0.070ms dur=18.657ms cpu=8.915ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=24
+tls_bench client: conn=15 ok tcp=0.079ms dur=18.969ms cpu=8.776ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=34
+tls_bench client: conn=16 ok tcp=0.083ms dur=18.084ms cpu=8.680ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=6/8 rtt_us=30
+tls_bench client: OK 17/17 connections (group=p521_frodo1344shake)

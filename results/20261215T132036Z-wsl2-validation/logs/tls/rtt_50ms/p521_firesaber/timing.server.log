@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:22Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-srv taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 10.200.0.1 --handshakes 15 --warmup 2 --timeout-ms 5000 --idle-timeout-ms 15000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_50ms/p521_firesaber/timing.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_firesaber/timing.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_firesaber/timing.server.process.json --group p521_firesaber --algorithm FireSaber-KEM --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench server: group=p521_firesaber bind=10.200.0.1 port=40199 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=61.894ms cpu=5.387ms wire_in=1640 wire_out=2451 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=1 ok dur=60.482ms cpu=4.916ms wire_in=1640 wire_out=2451 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=2 ok dur=60.154ms cpu=4.520ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=3 ok dur=60.446ms cpu=4.830ms wire_in=1640 wire_out=2451 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=4 ok dur=60.253ms cpu=4.470ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=5 ok dur=60.742ms cpu=4.449ms wire_in=1640 wire_out=2449 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=6 ok dur=60.650ms cpu=4.792ms wire_in=1640 wire_out=2449 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=7 ok dur=61.363ms cpu=5.093ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=8 ok dur=60.317ms cpu=4.471ms wire_in=1640 wire_out=2451 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=9 ok dur=61.163ms cpu=4.861ms wire_in=1640 wire_out=2449 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=10 ok dur=61.129ms cpu=4.732ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=11 ok dur=60.389ms cpu=4.726ms wire_in=1640 wire_out=2449 ch=1571/msg=3957 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=12 ok dur=60.100ms cpu=4.602ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=13 ok dur=60.028ms cpu=4.447ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=14 ok dur=59.912ms cpu=4.453ms wire_in=1640 wire_out=2451 ch=1571/msg=3959 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=15 ok dur=59.804ms cpu=4.414ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: conn=16 ok dur=60.179ms cpu=4.472ms wire_in=1640 wire_out=2450 ch=1571/msg=3958 key_shares=1/1 group=p521_firesaber
+tls_bench server: OK 17/17 connections (group=p521_firesaber)

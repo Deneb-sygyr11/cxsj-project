@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:30:08Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 34551 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_ntrulpr761/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_ntrulpr761/timing.client.process.json --group p256_ntrulpr761 --algorithm ntrulpr761 --family lattice --category hybrid --classical-component P-256 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p256_ntrulpr761 host=10.200.0.1 port=34551 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.031ms dur=55.183ms cpu=1.970ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50174
+tls_bench client: conn=1 ok tcp=51.948ms dur=53.875ms cpu=1.102ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50071
+tls_bench client: conn=2 ok tcp=52.241ms dur=53.954ms cpu=1.130ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50239
+tls_bench client: conn=3 ok tcp=52.141ms dur=53.789ms cpu=1.317ms wire_in=2078 wire_out=1299 ch=1230/msg=3245 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50196
+tls_bench client: conn=4 ok tcp=51.935ms dur=54.357ms cpu=1.495ms wire_in=2076 wire_out=1299 ch=1230/msg=3243 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50082
+tls_bench client: conn=5 ok tcp=51.956ms dur=53.826ms cpu=1.110ms wire_in=2076 wire_out=1299 ch=1230/msg=3243 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50082
+tls_bench client: conn=6 ok tcp=52.251ms dur=53.704ms cpu=1.122ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50150
+tls_bench client: conn=7 ok tcp=52.171ms dur=53.813ms cpu=1.157ms wire_in=2078 wire_out=1299 ch=1230/msg=3245 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50220
+tls_bench client: conn=8 ok tcp=52.223ms dur=53.728ms cpu=1.035ms wire_in=2078 wire_out=1299 ch=1230/msg=3245 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50307
+tls_bench client: conn=9 ok tcp=52.051ms dur=53.741ms cpu=1.173ms wire_in=2076 wire_out=1299 ch=1230/msg=3243 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50130
+tls_bench client: conn=10 ok tcp=51.986ms dur=53.746ms cpu=1.123ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50089
+tls_bench client: conn=11 ok tcp=51.959ms dur=53.577ms cpu=1.007ms wire_in=2076 wire_out=1299 ch=1230/msg=3243 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50104
+tls_bench client: conn=12 ok tcp=52.683ms dur=53.830ms cpu=1.057ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50691
+tls_bench client: conn=13 ok tcp=52.052ms dur=53.707ms cpu=1.055ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50143
+tls_bench client: conn=14 ok tcp=51.949ms dur=53.991ms cpu=1.191ms wire_in=2077 wire_out=1299 ch=1230/msg=3244 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50067
+tls_bench client: conn=15 ok tcp=52.010ms dur=53.679ms cpu=1.051ms wire_in=2076 wire_out=1299 ch=1230/msg=3243 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50142
+tls_bench client: conn=16 ok tcp=51.936ms dur=53.859ms cpu=1.362ms wire_in=2076 wire_out=1299 ch=1230/msg=3243 key_shares=1/1 group=p256_ntrulpr761 segs=4/5 rtt_us=50082
+tls_bench client: OK 17/17 connections (group=p256_ntrulpr761)

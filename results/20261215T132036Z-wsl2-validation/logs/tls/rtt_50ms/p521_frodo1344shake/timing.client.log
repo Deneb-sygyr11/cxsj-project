@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:32:36Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 43995 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_frodo1344shake/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p521_frodo1344shake/timing.client.process.json --group p521_frodo1344shake --algorithm FrodoKEM-1344-SHAKE --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p521_frodo1344shake host=10.200.0.1 port=43995 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.145ms dur=176.588ms cpu=9.977ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50128
+tls_bench client: conn=1 ok tcp=52.160ms dur=174.499ms cpu=8.992ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50077
+tls_bench client: conn=2 ok tcp=52.183ms dur=174.353ms cpu=8.590ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50118
+tls_bench client: conn=3 ok tcp=52.549ms dur=174.315ms cpu=8.669ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50280
+tls_bench client: conn=4 ok tcp=52.196ms dur=174.370ms cpu=8.827ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50151
+tls_bench client: conn=5 ok tcp=52.190ms dur=175.102ms cpu=8.732ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50114
+tls_bench client: conn=6 ok tcp=52.191ms dur=174.670ms cpu=8.965ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50155
+tls_bench client: conn=7 ok tcp=52.270ms dur=174.698ms cpu=8.778ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50135
+tls_bench client: conn=8 ok tcp=52.189ms dur=175.322ms cpu=9.468ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50131
+tls_bench client: conn=9 ok tcp=52.151ms dur=176.179ms cpu=9.778ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50119
+tls_bench client: conn=10 ok tcp=52.145ms dur=176.278ms cpu=10.044ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50094
+tls_bench client: conn=11 ok tcp=52.133ms dur=175.068ms cpu=8.999ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50106
+tls_bench client: conn=12 ok tcp=52.130ms dur=174.882ms cpu=8.912ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50129
+tls_bench client: conn=13 ok tcp=52.244ms dur=174.283ms cpu=8.837ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50139
+tls_bench client: conn=14 ok tcp=52.135ms dur=174.650ms cpu=8.914ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50133
+tls_bench client: conn=15 ok tcp=52.235ms dur=175.816ms cpu=9.550ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50133
+tls_bench client: conn=16 ok tcp=52.229ms dur=175.005ms cpu=9.409ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake segs=25/27 rtt_us=50114
+tls_bench client: OK 17/17 connections (group=p521_frodo1344shake)

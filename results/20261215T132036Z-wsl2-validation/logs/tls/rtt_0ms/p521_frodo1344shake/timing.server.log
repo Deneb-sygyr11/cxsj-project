@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:25:50Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 127.0.0.1 --handshakes 15 --warmup 2 --timeout-ms 5000 --idle-timeout-ms 15000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_0ms/p521_frodo1344shake/timing.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_frodo1344shake/timing.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_frodo1344shake/timing.server.process.json --group p521_frodo1344shake --algorithm FrodoKEM-1344-SHAKE --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench server: group=p521_frodo1344shake bind=127.0.0.1 port=33463 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=20.505ms cpu=10.665ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=1 ok dur=18.510ms cpu=9.772ms wire_in=21853 wire_out=22616 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=2 ok dur=18.380ms cpu=9.845ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=3 ok dur=18.401ms cpu=9.563ms wire_in=21853 wire_out=22616 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=4 ok dur=19.144ms cpu=9.887ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=5 ok dur=17.279ms cpu=9.763ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=6 ok dur=18.496ms cpu=9.500ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=7 ok dur=18.190ms cpu=9.590ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=8 ok dur=18.471ms cpu=9.546ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=9 ok dur=18.357ms cpu=10.017ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=10 ok dur=18.383ms cpu=9.939ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=11 ok dur=24.604ms cpu=14.459ms wire_in=21853 wire_out=22614 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=12 ok dur=18.836ms cpu=10.073ms wire_in=21853 wire_out=22614 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=13 ok dur=18.219ms cpu=9.467ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=14 ok dur=18.741ms cpu=9.913ms wire_in=21853 wire_out=22616 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=15 ok dur=18.698ms cpu=10.478ms wire_in=21853 wire_out=22615 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: conn=16 ok dur=18.187ms cpu=9.612ms wire_in=21853 wire_out=22616 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344shake
+tls_bench server: OK 17/17 connections (group=p521_frodo1344shake)

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:29:18Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-srv taskset -c 6 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench server --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --key /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem --port 0 --bind-host 10.200.0.1 --handshakes 15 --warmup 2 --timeout-ms 5000 --idle-timeout-ms 15000 --ready-file /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_50ms/p256_ntru_hps2048509/timing.server.ready --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_ntru_hps2048509/timing.server.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_ntru_hps2048509/timing.server.process.json --group p256_ntru_hps2048509 --algorithm NTRU-HPS-2048-509 --family lattice --category hybrid --classical-component P-256 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench server: group=p256_ntru_hps2048509 bind=10.200.0.1 port=34371 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench server: conn=0 ok dur=55.507ms cpu=1.600ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=1 ok dur=53.690ms cpu=0.904ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=2 ok dur=53.710ms cpu=0.903ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=3 ok dur=53.352ms cpu=0.879ms wire_in=959 wire_out=1610 ch=890/msg=2437 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=4 ok dur=53.671ms cpu=1.059ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=5 ok dur=53.590ms cpu=0.924ms wire_in=959 wire_out=1608 ch=890/msg=2435 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=6 ok dur=53.300ms cpu=0.834ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=7 ok dur=53.855ms cpu=0.798ms wire_in=959 wire_out=1608 ch=890/msg=2435 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=8 ok dur=53.614ms cpu=0.957ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=9 ok dur=53.527ms cpu=0.850ms wire_in=959 wire_out=1608 ch=890/msg=2435 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=10 ok dur=53.318ms cpu=0.859ms wire_in=959 wire_out=1608 ch=890/msg=2435 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=11 ok dur=53.566ms cpu=0.928ms wire_in=959 wire_out=1610 ch=890/msg=2437 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=12 ok dur=53.357ms cpu=0.826ms wire_in=959 wire_out=1608 ch=890/msg=2435 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=13 ok dur=53.447ms cpu=0.890ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=14 ok dur=53.655ms cpu=1.019ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=15 ok dur=53.479ms cpu=0.954ms wire_in=959 wire_out=1608 ch=890/msg=2435 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: conn=16 ok dur=53.408ms cpu=0.889ms wire_in=959 wire_out=1609 ch=890/msg=2436 key_shares=1/1 group=p256_ntru_hps2048509
+tls_bench server: OK 17/17 connections (group=p256_ntru_hps2048509)

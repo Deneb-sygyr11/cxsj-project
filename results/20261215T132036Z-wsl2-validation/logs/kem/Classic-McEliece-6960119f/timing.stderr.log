@@ -1,0 +1,1 @@
+kem_bench: algorithm=Classic-McEliece-6960119f pk=1047319 sk=13908 ct=226 ss=32 mode=timing

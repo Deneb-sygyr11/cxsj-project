@@ -1,0 +1,1 @@
+kem_bench: algorithm=HQC-192 pk=4522 sk=4562 ct=9026 ss=64 mode=memory_probe

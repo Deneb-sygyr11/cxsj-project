@@ -1,0 +1,9 @@
+# started_utc=2026-12-15T13:26:49Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 33505 --handshakes 3 --warmup 1 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_sntrup857/heap_probe.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_sntrup857/heap_probe.client.process.json --group x448_sntrup857 --algorithm sntrup857 --family lattice --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace --memory-probe
+tls_bench client: group=x448_sntrup857 host=127.0.0.1 port=33505 handshakes=3 warmup=1 timeout_ms=5000 memory_probe=1 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.076ms dur=3.101ms cpu=1.673ms wire_in=2084 wire_out=1573 ch=1504/msg=3525 key_shares=1/1 group=x448_sntrup857 segs=3/5 rtt_us=23
+tls_bench client: conn=1 ok tcp=0.060ms dur=1.848ms cpu=1.029ms wire_in=2085 wire_out=1573 ch=1504/msg=3526 key_shares=1/1 group=x448_sntrup857 segs=3/5 rtt_us=20
+tls_bench client: conn=2 ok tcp=0.063ms dur=1.819ms cpu=1.017ms wire_in=2084 wire_out=1573 ch=1504/msg=3525 key_shares=1/1 group=x448_sntrup857 segs=3/5 rtt_us=21
+tls_bench client: conn=3 ok tcp=0.029ms dur=5.007ms cpu=1.111ms wire_in=2086 wire_out=1573 ch=1504/msg=3527 key_shares=1/1 group=x448_sntrup857 segs=3/5 rtt_us=8
+tls_bench client: OK 4/4 connections (group=x448_sntrup857)

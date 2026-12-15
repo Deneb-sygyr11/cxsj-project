@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:25:48Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 36841 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_frodo1344aes/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/p521_frodo1344aes/timing.client.process.json --group p521_frodo1344aes --algorithm FrodoKEM-1344-AES --family lattice --category hybrid --classical-component P-521 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=p521_frodo1344aes host=127.0.0.1 port=36841 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.068ms dur=14.131ms cpu=6.454ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=28
+tls_bench client: conn=1 ok tcp=0.040ms dur=11.997ms cpu=5.824ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=19
+tls_bench client: conn=2 ok tcp=0.080ms dur=11.174ms cpu=5.303ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=25
+tls_bench client: conn=3 ok tcp=0.068ms dur=11.442ms cpu=5.387ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=26
+tls_bench client: conn=4 ok tcp=0.067ms dur=11.771ms cpu=5.647ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=36
+tls_bench client: conn=5 ok tcp=0.065ms dur=11.668ms cpu=5.482ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=25
+tls_bench client: conn=6 ok tcp=0.070ms dur=11.582ms cpu=5.417ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=30
+tls_bench client: conn=7 ok tcp=0.065ms dur=11.453ms cpu=5.295ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=26
+tls_bench client: conn=8 ok tcp=0.072ms dur=11.491ms cpu=5.468ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=31
+tls_bench client: conn=9 ok tcp=0.070ms dur=11.961ms cpu=5.938ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=25
+tls_bench client: conn=10 ok tcp=0.070ms dur=12.657ms cpu=5.667ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=23
+tls_bench client: conn=11 ok tcp=0.052ms dur=11.469ms cpu=5.351ms wire_in=22616 wire_out=21853 ch=21779/msg=44327 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=26
+tls_bench client: conn=12 ok tcp=0.058ms dur=11.215ms cpu=5.239ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=19
+tls_bench client: conn=13 ok tcp=0.062ms dur=11.461ms cpu=5.393ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=24
+tls_bench client: conn=14 ok tcp=0.043ms dur=11.261ms cpu=5.351ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=11
+tls_bench client: conn=15 ok tcp=0.043ms dur=11.510ms cpu=5.170ms wire_in=22614 wire_out=21853 ch=21779/msg=44325 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=20
+tls_bench client: conn=16 ok tcp=0.043ms dur=11.400ms cpu=5.172ms wire_in=22615 wire_out=21853 ch=21779/msg=44326 key_shares=1/1 group=p521_frodo1344aes segs=6/8 rtt_us=14
+tls_bench client: OK 17/17 connections (group=p521_frodo1344aes)

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "record_type": "process",
+  "benchmark": "tls",
+  "role": "server",
+  "run_id": "20261215T132036Z-wsl2-validation",
+  "profile": "oqs-3.2.0-alpha2__oqsprov-0.4.0",
+  "environment_class": "wsl2",
+  "tool_version": "1.0.0",
+  "program": "tls_bench",
+  "pid": 21607,
+  "argv": ["/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench", "server", "--cert", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem", "--key", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem", "--port", "0", "--bind-host", "127.0.0.1", "--handshakes", "3", "--warmup", "1", "--timeout-ms", "5000", "--idle-timeout-ms", "8000", "--ready-file", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/tls/rtt_0ms/x25519_sntrup761/heap_probe.server.ready", "--jsonl", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_sntrup761/heap_probe.server.jsonl", "--process-json", "/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x25519_sntrup761/heap_probe.server.process.json", "--group", "x25519_sntrup761", "--algorithm", "sntrup761", "--family", "lattice", "--category", "hybrid", "--classical-component", "X25519", "--run-id", "20261215T132036Z-wsl2-validation", "--profile", "oqs-3.2.0-alpha2__oqsprov-0.4.0", "--environment-class", "wsl2", "--tool-version", "1.0.0", "--scenario", "rtt_0ms", "--provider-path", "/opt/pqbench/oqs-provider-0.4.0/lib", "--rss-trace", "--memory-probe"],
+  "started_utc": "2026-12-15T13:26:46Z",
+  "finished_utc": "2026-12-15T13:26:46Z",
+  "rss": {
+    "baseline_kib": 8276,
+    "peak_kib": 9328,
+    "end_kib": 9328,
+    "delta_peak_kib": 1052,
+    "delta_end_kib": 1052,
+    "source": "procfs_vmrss+procfs_vmhwm",
+    "valid": true
+  },
+  "cpu": {
+    "user_ns": 1000,
+    "sys_ns": 4626000,
+    "total_ns": 4626478
+  },
+  "affinity": {"cpus": "6", "count": 1},
+  "memory_hook": {"loaded": true, "semantics": "LD_PRELOAD libmemcount; glibc usable heap bytes; single-threaded; see docs/METHODOLOGY.md"},
+  "status": "ok",
+  "exit_code": 0,
+  "error": null,
+  "details": {"role":"server","group":"x25519_sntrup761","expected_group":"x25519_sntrup761","scenario":"rtt_0ms","algorithm":"sntrup761","family":"lattice","category":"hybrid","classical_component":"X25519","handshakes":3,"warmup":1,"total_connections":4,"completed_connections":4,"ok_connections":4,"failed_connections":0,"timeout_ms":5000,"idle_timeout_ms":8000,"status_counts":{"ok":4},"first_error":null,"first_failure_connection":null,"bind_host":"127.0.0.1","requested_port":0,"listen_port":36631,"listen_addr":"127.0.0.1:36631","provider_path":"/opt/pqbench/oqs-provider-0.4.0/lib","providers":["default","oqsprovider"],"openssl_version":"OpenSSL 3.2.0-alpha2 28 Sep 2023","cert_path":"/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem","cert_sha256":"c256ab6bd07e8b704e6efedf8451f31e6bfdb7cfefb2d9833a2bdf7b5d1c6497","key_path":"/mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/key.pem","cipher_suite":"TLS_AES_128_GCM_SHA256","sigalg":"ecdsa_secp256r1_sha256","min_tls_version":"TLSv1.3","max_tls_version":"TLSv1.3","bytes_scope":"wire","memory_probe":true,"memory_hook_loaded":true,"rss_trace":true,"timing_instrumented":true,"expected_group_known":true,"expected_group_wire_id":12211,"expected_group_nid":16789427,"exit_code":0,"rss_valid":true}
+}

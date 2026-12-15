@@ -1,0 +1,1 @@
+kem_bench: algorithm=HQC-256 pk=7245 sk=7285 ct=14469 ss=64 mode=timing

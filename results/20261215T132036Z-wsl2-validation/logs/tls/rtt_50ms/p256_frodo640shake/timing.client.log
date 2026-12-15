@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:31:42Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 33813 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_frodo640shake/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_frodo640shake/timing.client.process.json --group p256_frodo640shake --algorithm FrodoKEM-640-SHAKE --family lattice --category hybrid --classical-component P-256 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p256_frodo640shake host=10.200.0.1 port=33813 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.066ms dur=109.135ms cpu=3.895ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50132
+tls_bench client: conn=1 ok tcp=51.947ms dur=107.424ms cpu=2.659ms wire_in=10631 wire_out=9876 ch=9807/msg=20375 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50088
+tls_bench client: conn=2 ok tcp=51.948ms dur=107.280ms cpu=2.514ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50069
+tls_bench client: conn=3 ok tcp=52.117ms dur=107.371ms cpu=2.719ms wire_in=10629 wire_out=9876 ch=9807/msg=20373 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50164
+tls_bench client: conn=4 ok tcp=51.981ms dur=107.424ms cpu=2.593ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50092
+tls_bench client: conn=5 ok tcp=52.074ms dur=107.579ms cpu=2.665ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50207
+tls_bench client: conn=6 ok tcp=52.097ms dur=107.524ms cpu=2.635ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50093
+tls_bench client: conn=7 ok tcp=53.058ms dur=111.514ms cpu=2.582ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50091
+tls_bench client: conn=8 ok tcp=54.025ms dur=111.415ms cpu=2.590ms wire_in=10631 wire_out=9876 ch=9807/msg=20375 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50089
+tls_bench client: conn=9 ok tcp=54.044ms dur=112.011ms cpu=2.742ms wire_in=10629 wire_out=9876 ch=9807/msg=20373 key_shares=1/1 group=p256_frodo640shake segs=13/13 rtt_us=50067
+tls_bench client: conn=10 ok tcp=54.070ms dur=111.306ms cpu=2.527ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50070
+tls_bench client: conn=11 ok tcp=54.054ms dur=111.729ms cpu=2.557ms wire_in=10629 wire_out=9876 ch=9807/msg=20373 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50111
+tls_bench client: conn=12 ok tcp=54.058ms dur=111.494ms cpu=2.619ms wire_in=10629 wire_out=9876 ch=9807/msg=20373 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50075
+tls_bench client: conn=13 ok tcp=54.064ms dur=111.455ms cpu=2.553ms wire_in=10630 wire_out=9876 ch=9807/msg=20374 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50074
+tls_bench client: conn=14 ok tcp=54.067ms dur=111.465ms cpu=2.732ms wire_in=10631 wire_out=9876 ch=9807/msg=20375 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50117
+tls_bench client: conn=15 ok tcp=54.080ms dur=114.104ms cpu=2.689ms wire_in=10629 wire_out=9876 ch=9807/msg=20373 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50123
+tls_bench client: conn=16 ok tcp=54.017ms dur=111.505ms cpu=2.591ms wire_in=10631 wire_out=9876 ch=9807/msg=20375 key_shares=1/1 group=p256_frodo640shake segs=13/15 rtt_us=50058
+tls_bench client: OK 17/17 connections (group=p256_frodo640shake)

@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:24:57Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 127.0.0.1 --port 37091 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_ntru_hps2048677/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_0ms/x448_ntru_hps2048677/timing.client.process.json --group x448_ntru_hps2048677 --algorithm NTRU-HPS-2048-677 --family lattice --category hybrid --classical-component X448 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_0ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --rss-trace
+tls_bench client: group=x448_ntru_hps2048677 host=127.0.0.1 port=37091 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=0.073ms dur=2.042ms cpu=1.114ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=21
+tls_bench client: conn=1 ok tcp=0.042ms dur=2.406ms cpu=0.866ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=12
+tls_bench client: conn=2 ok tcp=0.063ms dur=1.520ms cpu=0.851ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=21
+tls_bench client: conn=3 ok tcp=0.040ms dur=1.444ms cpu=0.811ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=11
+tls_bench client: conn=4 ok tcp=0.066ms dur=1.513ms cpu=0.853ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=21
+tls_bench client: conn=5 ok tcp=0.057ms dur=1.443ms cpu=0.801ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=18
+tls_bench client: conn=6 ok tcp=0.034ms dur=1.350ms cpu=0.762ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=9
+tls_bench client: conn=7 ok tcp=0.063ms dur=1.440ms cpu=0.809ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=20
+tls_bench client: conn=8 ok tcp=0.046ms dur=1.720ms cpu=0.806ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=13
+tls_bench client: conn=9 ok tcp=0.038ms dur=1.348ms cpu=0.738ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=10
+tls_bench client: conn=10 ok tcp=0.084ms dur=1.506ms cpu=0.851ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=33
+tls_bench client: conn=11 ok tcp=0.041ms dur=1.405ms cpu=0.813ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=14
+tls_bench client: conn=12 ok tcp=0.058ms dur=1.993ms cpu=0.967ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=19
+tls_bench client: conn=13 ok tcp=0.076ms dur=1.557ms cpu=0.900ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=23
+tls_bench client: conn=14 ok tcp=0.025ms dur=1.336ms cpu=0.750ms wire_in=1832 wire_out=1181 ch=1112/msg=2881 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=9
+tls_bench client: conn=15 ok tcp=0.065ms dur=1.584ms cpu=0.901ms wire_in=1831 wire_out=1181 ch=1112/msg=2880 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=19
+tls_bench client: conn=16 ok tcp=0.047ms dur=1.508ms cpu=0.862ms wire_in=1830 wire_out=1181 ch=1112/msg=2879 key_shares=1/1 group=x448_ntru_hps2048677 segs=3/5 rtt_us=18
+tls_bench client: OK 17/17 connections (group=x448_ntru_hps2048677)

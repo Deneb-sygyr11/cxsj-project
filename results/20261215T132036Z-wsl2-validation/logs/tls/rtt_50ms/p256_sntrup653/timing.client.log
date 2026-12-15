@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:30:32Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 37903 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_sntrup653/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_sntrup653/timing.client.process.json --group p256_sntrup653 --algorithm sntrup653 --family lattice --category hybrid --classical-component P-256 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p256_sntrup653 host=10.200.0.1 port=37903 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.832ms dur=56.433ms cpu=2.326ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50159
+tls_bench client: conn=1 ok tcp=52.800ms dur=54.658ms cpu=1.228ms wire_in=1808 wire_out=1254 ch=1185/msg=2930 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50133
+tls_bench client: conn=2 ok tcp=52.730ms dur=54.726ms cpu=1.280ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50093
+tls_bench client: conn=3 ok tcp=52.730ms dur=54.773ms cpu=1.180ms wire_in=1806 wire_out=1254 ch=1185/msg=2928 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50091
+tls_bench client: conn=4 ok tcp=52.686ms dur=54.920ms cpu=1.311ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50078
+tls_bench client: conn=5 ok tcp=52.677ms dur=54.685ms cpu=1.294ms wire_in=1808 wire_out=1254 ch=1185/msg=2930 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50057
+tls_bench client: conn=6 ok tcp=52.694ms dur=54.722ms cpu=1.251ms wire_in=1806 wire_out=1254 ch=1185/msg=2928 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50056
+tls_bench client: conn=7 ok tcp=52.769ms dur=54.988ms cpu=1.409ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50098
+tls_bench client: conn=8 ok tcp=52.758ms dur=55.142ms cpu=1.830ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50075
+tls_bench client: conn=9 ok tcp=52.747ms dur=54.937ms cpu=1.271ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50110
+tls_bench client: conn=10 ok tcp=52.757ms dur=55.621ms cpu=1.097ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50167
+tls_bench client: conn=11 ok tcp=52.808ms dur=54.858ms cpu=1.313ms wire_in=1806 wire_out=1254 ch=1185/msg=2928 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50183
+tls_bench client: conn=12 ok tcp=52.728ms dur=54.643ms cpu=1.283ms wire_in=1806 wire_out=1254 ch=1185/msg=2928 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50080
+tls_bench client: conn=13 ok tcp=52.863ms dur=55.056ms cpu=1.612ms wire_in=1808 wire_out=1254 ch=1185/msg=2930 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50097
+tls_bench client: conn=14 ok tcp=52.691ms dur=55.116ms cpu=1.346ms wire_in=1806 wire_out=1254 ch=1185/msg=2928 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50073
+tls_bench client: conn=15 ok tcp=52.707ms dur=54.660ms cpu=1.193ms wire_in=1807 wire_out=1254 ch=1185/msg=2929 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50084
+tls_bench client: conn=16 ok tcp=52.704ms dur=54.746ms cpu=1.128ms wire_in=1808 wire_out=1254 ch=1185/msg=2930 key_shares=1/1 group=p256_sntrup653 segs=4/5 rtt_us=50071
+tls_bench client: OK 17/17 connections (group=p256_sntrup653)

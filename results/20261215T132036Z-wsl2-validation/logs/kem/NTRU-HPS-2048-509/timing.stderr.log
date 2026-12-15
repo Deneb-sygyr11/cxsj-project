@@ -1,0 +1,1 @@
+kem_bench: algorithm=NTRU-HPS-2048-509 pk=699 sk=935 ct=699 ss=32 mode=timing

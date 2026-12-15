@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# pqbench - PQ KEM TLS benchmark platform launcher.
+#
+# Usage: ./pqbench <command> [options]      (see ./pqbench --help)
+# Equivalent: PYTHONPATH=python python3 -m pqbench <command> [options]
+#
+# This wrapper only sets PYTHONPATH to the repository's python/ directory and
+# execs python3; all logic lives in python/pqbench/. Benchmark commands must run
+# on Linux (WSL2/container produce development-validation data only; native
+# Windows is refused with exit 3 and WSL2/Docker instructions).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="${PQ_BENCH_PYTHON:-python3}"
+if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+    echo "pqbench: python3 not found (set PQ_BENCH_PYTHON or install python3 with PyYAML/numpy/matplotlib)" >&2
+    exit 3
+fi
+export PYTHONPATH="$ROOT/python${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PYTHON_BIN" -m pqbench "$@"

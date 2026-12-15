@@ -1,0 +1,17 @@
+{
+  "label": "kem_list",
+  "command": [
+    "/mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/kem_bench",
+    "--list"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "started_utc": "2026-12-15T13:20:37Z",
+  "finished_utc": "2026-12-15T13:20:37Z",
+  "duration_ms": 12.334,
+  "stdout_log": "results/20261215T132036Z-wsl2-validation/logs/discovery/kem_list.stdout.json",
+  "stderr_log": "results/20261215T132036Z-wsl2-validation/logs/discovery/kem_list.stderr.log",
+  "error": null,
+  "stdout_bytes": 13170,
+  "stderr_bytes": 0
+}

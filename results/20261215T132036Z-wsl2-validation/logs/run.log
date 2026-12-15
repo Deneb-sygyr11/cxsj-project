@@ -1,0 +1,767 @@
+2026-12-15T13:20:37Z [info] run directory: /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation
+2026-12-15T13:20:37Z [info] mode=validation data_class=development-validation formal_data=False environment=wsl2
+2026-12-15T13:20:37Z [warning] DATA CLASS: development-validation (formal_data=false) — not formal benchmark data; environment wsl2 is not formal-eligible
+2026-12-15T13:20:37Z [info] == Discovery (list + overrides + smoke) ==
+2026-12-15T13:20:37Z [info] == Discovery: enumerating liboqs KEMs and provider TLS groups ==
+2026-12-15T13:20:37Z [info] discovery logs: /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/logs/discovery
+2026-12-15T13:20:37Z [info] liboqs KEM list: 44 enabled KEMs
+2026-12-15T13:20:38Z [info] provider TLS groups: 92 entries (incl. configured baselines)
+2026-12-15T13:20:38Z [info] == Discovery: KEM self-test smoke (44 KEMs) ==
+2026-12-15T13:20:38Z [debug] KEM smoke ok: BIKE-L1
+2026-12-15T13:20:39Z [debug] KEM smoke ok: BIKE-L3
+2026-12-15T13:20:39Z [debug] KEM smoke ok: Classic-McEliece-348864
+2026-12-15T13:20:40Z [debug] KEM smoke ok: Classic-McEliece-348864f
+2026-12-15T13:20:40Z [debug] KEM smoke ok: Classic-McEliece-460896
+2026-12-15T13:20:41Z [debug] KEM smoke ok: Classic-McEliece-460896f
+2026-12-15T13:20:42Z [debug] KEM smoke ok: Classic-McEliece-6688128
+2026-12-15T13:20:42Z [debug] KEM smoke ok: Classic-McEliece-6688128f
+2026-12-15T13:20:43Z [debug] KEM smoke ok: Classic-McEliece-6960119
+2026-12-15T13:20:44Z [debug] KEM smoke ok: Classic-McEliece-6960119f
+2026-12-15T13:20:45Z [debug] KEM smoke ok: Classic-McEliece-8192128
+2026-12-15T13:20:46Z [debug] KEM smoke ok: Classic-McEliece-8192128f
+2026-12-15T13:20:46Z [debug] KEM smoke ok: HQC-128
+2026-12-15T13:20:47Z [debug] KEM smoke ok: HQC-192
+2026-12-15T13:20:47Z [debug] KEM smoke ok: HQC-256
+2026-12-15T13:20:47Z [debug] KEM smoke ok: Kyber512
+2026-12-15T13:20:48Z [debug] KEM smoke ok: Kyber768
+2026-12-15T13:20:48Z [debug] KEM smoke ok: Kyber1024
+2026-12-15T13:20:49Z [debug] KEM smoke ok: Kyber512-90s
+2026-12-15T13:20:50Z [debug] KEM smoke ok: Kyber768-90s
+2026-12-15T13:20:51Z [debug] KEM smoke ok: Kyber1024-90s
+2026-12-15T13:20:51Z [debug] KEM smoke ok: NTRU-HPS-2048-509
+2026-12-15T13:20:52Z [debug] KEM smoke ok: NTRU-HPS-2048-677
+2026-12-15T13:20:52Z [debug] KEM smoke ok: NTRU-HPS-4096-821
+2026-12-15T13:20:53Z [debug] KEM smoke ok: NTRU-HPS-4096-1229
+2026-12-15T13:20:53Z [debug] KEM smoke ok: NTRU-HRSS-701
+2026-12-15T13:20:54Z [debug] KEM smoke ok: NTRU-HRSS-1373
+2026-12-15T13:20:54Z [debug] KEM smoke ok: ntrulpr653
+2026-12-15T13:20:55Z [debug] KEM smoke ok: ntrulpr761
+2026-12-15T13:20:55Z [debug] KEM smoke ok: ntrulpr857
+2026-12-15T13:20:56Z [debug] KEM smoke ok: ntrulpr1277
+2026-12-15T13:20:56Z [debug] KEM smoke ok: sntrup653
+2026-12-15T13:20:57Z [debug] KEM smoke ok: sntrup761
+2026-12-15T13:20:57Z [debug] KEM smoke ok: sntrup857
+2026-12-15T13:20:57Z [debug] KEM smoke ok: sntrup1277
+2026-12-15T13:20:58Z [debug] KEM smoke ok: LightSaber-KEM
+2026-12-15T13:20:58Z [debug] KEM smoke ok: Saber-KEM
+2026-12-15T13:20:59Z [debug] KEM smoke ok: FireSaber-KEM
+2026-12-15T13:20:59Z [debug] KEM smoke ok: FrodoKEM-640-AES
+2026-12-15T13:21:00Z [debug] KEM smoke ok: FrodoKEM-640-SHAKE
+2026-12-15T13:21:00Z [debug] KEM smoke ok: FrodoKEM-976-AES
+2026-12-15T13:21:01Z [debug] KEM smoke ok: FrodoKEM-976-SHAKE
+2026-12-15T13:21:01Z [debug] KEM smoke ok: FrodoKEM-1344-AES
+2026-12-15T13:21:02Z [debug] KEM smoke ok: FrodoKEM-1344-SHAKE
+2026-12-15T13:21:02Z [info] KEM smoke: 44 ok, 0 failed
+2026-12-15T13:21:02Z [info] == Discovery: TLS handshake smoke (one real handshake per benchmark group, baseline first) ==
+2026-12-15T13:21:02Z [info] TLS smoke [1/92]: x25519
+2026-12-15T13:21:03Z [info] TLS smoke [2/92]: P-256
+2026-12-15T13:21:04Z [info] TLS smoke [3/92]: bikel1
+2026-12-15T13:21:06Z [info] TLS smoke [4/92]: p256_bikel1
+2026-12-15T13:21:07Z [info] TLS smoke [5/92]: x25519_bikel1
+2026-12-15T13:21:08Z [info] TLS smoke [6/92]: bikel3
+2026-12-15T13:21:10Z [info] TLS smoke [7/92]: p384_bikel3
+2026-12-15T13:21:11Z [info] TLS smoke [8/92]: hqc128
+2026-12-15T13:21:12Z [info] TLS smoke [9/92]: p256_hqc128
+2026-12-15T13:21:13Z [info] TLS smoke [10/92]: x25519_hqc128
+2026-12-15T13:21:15Z [info] TLS smoke [11/92]: hqc192
+2026-12-15T13:21:16Z [info] TLS smoke [12/92]: p384_hqc192
+2026-12-15T13:21:18Z [info] TLS smoke [13/92]: x448_hqc192
+2026-12-15T13:21:19Z [info] TLS smoke [14/92]: hqc256
+2026-12-15T13:21:20Z [info] TLS smoke [15/92]: p521_hqc256
+2026-12-15T13:21:21Z [info] TLS smoke [16/92]: kyber512
+2026-12-15T13:21:24Z [info] TLS smoke [17/92]: p256_kyber512
+2026-12-15T13:21:26Z [info] TLS smoke [18/92]: x25519_kyber512
+2026-12-15T13:21:27Z [info] TLS smoke [19/92]: kyber768
+2026-12-15T13:21:28Z [info] TLS smoke [20/92]: p384_kyber768
+2026-12-15T13:21:30Z [info] TLS smoke [21/92]: x448_kyber768
+2026-12-15T13:21:31Z [info] TLS smoke [22/92]: kyber1024
+2026-12-15T13:21:32Z [info] TLS smoke [23/92]: p521_kyber1024
+2026-12-15T13:21:34Z [info] TLS smoke [24/92]: kyber90s512
+2026-12-15T13:21:35Z [info] TLS smoke [25/92]: p256_kyber90s512
+2026-12-15T13:21:36Z [info] TLS smoke [26/92]: x25519_kyber90s512
+2026-12-15T13:21:38Z [info] TLS smoke [27/92]: kyber90s768
+2026-12-15T13:21:39Z [info] TLS smoke [28/92]: p384_kyber90s768
+2026-12-15T13:21:40Z [info] TLS smoke [29/92]: x448_kyber90s768
+2026-12-15T13:21:42Z [info] TLS smoke [30/92]: kyber90s1024
+2026-12-15T13:21:43Z [info] TLS smoke [31/92]: p521_kyber90s1024
+2026-12-15T13:21:45Z [info] TLS smoke [32/92]: ntru_hps2048509
+2026-12-15T13:21:46Z [info] TLS smoke [33/92]: p256_ntru_hps2048509
+2026-12-15T13:21:48Z [info] TLS smoke [34/92]: x25519_ntru_hps2048509
+2026-12-15T13:21:49Z [info] TLS smoke [35/92]: ntru_hps2048677
+2026-12-15T13:21:50Z [info] TLS smoke [36/92]: p384_ntru_hps2048677
+2026-12-15T13:21:51Z [info] TLS smoke [37/92]: x448_ntru_hps2048677
+2026-12-15T13:21:52Z [info] TLS smoke [38/92]: ntru_hps4096821
+2026-12-15T13:21:53Z [info] TLS smoke [39/92]: p521_ntru_hps4096821
+2026-12-15T13:21:54Z [info] TLS smoke [40/92]: ntru_hps40961229
+2026-12-15T13:21:56Z [info] TLS smoke [41/92]: p521_ntru_hps40961229
+2026-12-15T13:21:59Z [info] TLS smoke [42/92]: ntru_hrss701
+2026-12-15T13:22:01Z [info] TLS smoke [43/92]: p384_ntru_hrss701
+2026-12-15T13:22:02Z [info] TLS smoke [44/92]: x448_ntru_hrss701
+2026-12-15T13:22:02Z [info] TLS smoke [45/92]: ntru_hrss1373
+2026-12-15T13:22:03Z [info] TLS smoke [46/92]: p521_ntru_hrss1373
+2026-12-15T13:22:04Z [info] TLS smoke [47/92]: ntrulpr653
+2026-12-15T13:22:05Z [info] TLS smoke [48/92]: p256_ntrulpr653
+2026-12-15T13:22:07Z [info] TLS smoke [49/92]: x25519_ntrulpr653
+2026-12-15T13:22:08Z [info] TLS smoke [50/92]: ntrulpr761
+2026-12-15T13:22:09Z [info] TLS smoke [51/92]: p256_ntrulpr761
+2026-12-15T13:22:10Z [info] TLS smoke [52/92]: x25519_ntrulpr761
+2026-12-15T13:22:11Z [info] TLS smoke [53/92]: ntrulpr857
+2026-12-15T13:22:12Z [info] TLS smoke [54/92]: p384_ntrulpr857
+2026-12-15T13:22:13Z [info] TLS smoke [55/92]: x448_ntrulpr857
+2026-12-15T13:22:14Z [info] TLS smoke [56/92]: ntrulpr1277
+2026-12-15T13:22:16Z [info] TLS smoke [57/92]: p521_ntrulpr1277
+2026-12-15T13:22:16Z [info] TLS smoke [58/92]: sntrup653
+2026-12-15T13:22:17Z [info] TLS smoke [59/92]: p256_sntrup653
+2026-12-15T13:22:19Z [info] TLS smoke [60/92]: x25519_sntrup653
+2026-12-15T13:22:20Z [info] TLS smoke [61/92]: sntrup761
+2026-12-15T13:22:21Z [info] TLS smoke [62/92]: p256_sntrup761
+2026-12-15T13:22:22Z [info] TLS smoke [63/92]: x25519_sntrup761
+2026-12-15T13:22:23Z [info] TLS smoke [64/92]: sntrup857
+2026-12-15T13:22:24Z [info] TLS smoke [65/92]: p384_sntrup857
+2026-12-15T13:22:25Z [info] TLS smoke [66/92]: x448_sntrup857
+2026-12-15T13:22:27Z [info] TLS smoke [67/92]: sntrup1277
+2026-12-15T13:22:28Z [info] TLS smoke [68/92]: p521_sntrup1277
+2026-12-15T13:22:29Z [info] TLS smoke [69/92]: lightsaber
+2026-12-15T13:22:32Z [info] TLS smoke [70/92]: p256_lightsaber
+2026-12-15T13:22:33Z [info] TLS smoke [71/92]: x25519_lightsaber
+2026-12-15T13:22:34Z [info] TLS smoke [72/92]: saber
+2026-12-15T13:22:35Z [info] TLS smoke [73/92]: p384_saber
+2026-12-15T13:22:36Z [info] TLS smoke [74/92]: x448_saber
+2026-12-15T13:22:37Z [info] TLS smoke [75/92]: firesaber
+2026-12-15T13:22:38Z [info] TLS smoke [76/92]: p521_firesaber
+2026-12-15T13:22:39Z [info] TLS smoke [77/92]: frodo640aes
+2026-12-15T13:22:41Z [info] TLS smoke [78/92]: p256_frodo640aes
+2026-12-15T13:22:42Z [info] TLS smoke [79/92]: x25519_frodo640aes
+2026-12-15T13:22:42Z [info] TLS smoke [80/92]: frodo640shake
+2026-12-15T13:22:44Z [info] TLS smoke [81/92]: p256_frodo640shake
+2026-12-15T13:22:45Z [info] TLS smoke [82/92]: x25519_frodo640shake
+2026-12-15T13:22:46Z [info] TLS smoke [83/92]: frodo976aes
+2026-12-15T13:22:47Z [info] TLS smoke [84/92]: p384_frodo976aes
+2026-12-15T13:22:48Z [info] TLS smoke [85/92]: x448_frodo976aes
+2026-12-15T13:22:49Z [info] TLS smoke [86/92]: frodo976shake
+2026-12-15T13:22:50Z [info] TLS smoke [87/92]: p384_frodo976shake
+2026-12-15T13:22:52Z [info] TLS smoke [88/92]: x448_frodo976shake
+2026-12-15T13:22:53Z [info] TLS smoke [89/92]: frodo1344aes
+2026-12-15T13:22:54Z [info] TLS smoke [90/92]: p521_frodo1344aes
+2026-12-15T13:22:56Z [info] TLS smoke [91/92]: frodo1344shake
+2026-12-15T13:22:57Z [info] TLS smoke [92/92]: p521_frodo1344shake
+2026-12-15T13:22:58Z [info] TLS smoke: 92 ok, 0 failed
+2026-12-15T13:22:58Z [info] discovery: 44 KEMs, 92 TLS groups, KEM smoke failed=0, TLS smoke failed=0
+2026-12-15T13:22:58Z [info] == KEM benchmarks ==
+2026-12-15T13:22:58Z [info] perf availability: unavailable (perf stat failed (exit 2): WARNING: perf not found for kernel 6.18.33.2-microsoft)
+2026-12-15T13:22:58Z [info] KEM [1/44] BIKE-L1: timing ops=keygen,encaps,decaps warmup=1 iterations=12 budget=8.0s (per-algorithm override)
+2026-12-15T13:22:58Z [info] KEM BIKE-L1: timing ok (samples: keygen=12, encaps=12, decaps=12)
+2026-12-15T13:22:59Z [info] KEM BIKE-L1: memory probe ok (3 memory samples)
+2026-12-15T13:22:59Z [info] KEM [2/44] BIKE-L3: timing ops=keygen,encaps,decaps warmup=1 iterations=12 budget=8.0s (per-algorithm override)
+2026-12-15T13:22:59Z [info] KEM BIKE-L3: timing ok (samples: keygen=12, encaps=12, decaps=12)
+2026-12-15T13:23:00Z [info] KEM BIKE-L3: memory probe ok (3 memory samples)
+2026-12-15T13:23:00Z [info] KEM [3/44] Classic-McEliece-348864: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:01Z [info] KEM Classic-McEliece-348864: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:02Z [info] KEM Classic-McEliece-348864: memory probe ok (3 memory samples)
+2026-12-15T13:23:02Z [info] KEM [4/44] Classic-McEliece-348864f: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:03Z [info] KEM Classic-McEliece-348864f: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:05Z [info] KEM Classic-McEliece-348864f: memory probe ok (3 memory samples)
+2026-12-15T13:23:05Z [info] KEM [5/44] Classic-McEliece-460896: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:08Z [info] KEM Classic-McEliece-460896: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:09Z [info] KEM Classic-McEliece-460896: memory probe ok (3 memory samples)
+2026-12-15T13:23:09Z [info] KEM [6/44] Classic-McEliece-460896f: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:12Z [info] KEM Classic-McEliece-460896f: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:13Z [info] KEM Classic-McEliece-460896f: memory probe ok (3 memory samples)
+2026-12-15T13:23:13Z [info] KEM [7/44] Classic-McEliece-6688128: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:18Z [info] KEM Classic-McEliece-6688128: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:20Z [info] KEM Classic-McEliece-6688128: memory probe ok (3 memory samples)
+2026-12-15T13:23:20Z [info] KEM [8/44] Classic-McEliece-6688128f: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:23Z [info] KEM Classic-McEliece-6688128f: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:24Z [info] KEM Classic-McEliece-6688128f: memory probe ok (3 memory samples)
+2026-12-15T13:23:24Z [info] KEM [9/44] Classic-McEliece-6960119: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:29Z [info] KEM Classic-McEliece-6960119: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:30Z [info] KEM Classic-McEliece-6960119: memory probe ok (3 memory samples)
+2026-12-15T13:23:30Z [info] KEM [10/44] Classic-McEliece-6960119f: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:33Z [info] KEM Classic-McEliece-6960119f: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:35Z [info] KEM Classic-McEliece-6960119f: memory probe ok (3 memory samples)
+2026-12-15T13:23:35Z [info] KEM [11/44] Classic-McEliece-8192128: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:40Z [info] KEM Classic-McEliece-8192128: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:42Z [info] KEM Classic-McEliece-8192128: memory probe ok (3 memory samples)
+2026-12-15T13:23:42Z [info] KEM [12/44] Classic-McEliece-8192128f: timing ops=keygen,encaps,decaps warmup=1 iterations=10 budget=6.0s (per-algorithm override)
+2026-12-15T13:23:46Z [info] KEM Classic-McEliece-8192128f: timing ok (samples: keygen=10, encaps=10, decaps=10)
+2026-12-15T13:23:47Z [info] KEM Classic-McEliece-8192128f: memory probe ok (3 memory samples)
+2026-12-15T13:23:47Z [info] KEM [13/44] HQC-128: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:23:47Z [info] KEM HQC-128: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:23:48Z [info] KEM HQC-128: memory probe ok (3 memory samples)
+2026-12-15T13:23:48Z [info] KEM [14/44] HQC-192: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:23:48Z [info] KEM HQC-192: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:23:48Z [info] KEM HQC-192: memory probe ok (3 memory samples)
+2026-12-15T13:23:49Z [info] KEM [15/44] HQC-256: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:23:49Z [info] KEM HQC-256: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:23:49Z [info] KEM HQC-256: memory probe ok (3 memory samples)
+2026-12-15T13:23:49Z [info] KEM [16/44] Kyber512: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:50Z [info] KEM Kyber512: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:50Z [info] KEM Kyber512: memory probe ok (3 memory samples)
+2026-12-15T13:23:50Z [info] KEM [17/44] Kyber768: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:51Z [info] KEM Kyber768: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:51Z [info] KEM Kyber768: memory probe ok (3 memory samples)
+2026-12-15T13:23:51Z [info] KEM [18/44] Kyber1024: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:51Z [info] KEM Kyber1024: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:52Z [info] KEM Kyber1024: memory probe ok (3 memory samples)
+2026-12-15T13:23:52Z [info] KEM [19/44] Kyber512-90s: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:52Z [info] KEM Kyber512-90s: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:53Z [info] KEM Kyber512-90s: memory probe ok (3 memory samples)
+2026-12-15T13:23:53Z [info] KEM [20/44] Kyber768-90s: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:53Z [info] KEM Kyber768-90s: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:53Z [info] KEM Kyber768-90s: memory probe ok (3 memory samples)
+2026-12-15T13:23:53Z [info] KEM [21/44] Kyber1024-90s: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:54Z [info] KEM Kyber1024-90s: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:54Z [info] KEM Kyber1024-90s: memory probe ok (3 memory samples)
+2026-12-15T13:23:54Z [info] KEM [22/44] NTRU-HPS-2048-509: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:55Z [info] KEM NTRU-HPS-2048-509: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:55Z [info] KEM NTRU-HPS-2048-509: memory probe ok (3 memory samples)
+2026-12-15T13:23:55Z [info] KEM [23/44] NTRU-HPS-2048-677: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:55Z [info] KEM NTRU-HPS-2048-677: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:56Z [info] KEM NTRU-HPS-2048-677: memory probe ok (3 memory samples)
+2026-12-15T13:23:56Z [info] KEM [24/44] NTRU-HPS-4096-821: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:56Z [info] KEM NTRU-HPS-4096-821: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:56Z [info] KEM NTRU-HPS-4096-821: memory probe ok (3 memory samples)
+2026-12-15T13:23:57Z [info] KEM [25/44] NTRU-HPS-4096-1229: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:57Z [info] KEM NTRU-HPS-4096-1229: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:57Z [info] KEM NTRU-HPS-4096-1229: memory probe ok (3 memory samples)
+2026-12-15T13:23:57Z [info] KEM [26/44] NTRU-HRSS-701: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:58Z [info] KEM NTRU-HRSS-701: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:58Z [info] KEM NTRU-HRSS-701: memory probe ok (3 memory samples)
+2026-12-15T13:23:58Z [info] KEM [27/44] NTRU-HRSS-1373: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:23:59Z [info] KEM NTRU-HRSS-1373: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:23:59Z [info] KEM NTRU-HRSS-1373: memory probe ok (3 memory samples)
+2026-12-15T13:23:59Z [info] KEM [28/44] ntrulpr653: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:00Z [info] KEM ntrulpr653: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:00Z [info] KEM ntrulpr653: memory probe ok (3 memory samples)
+2026-12-15T13:24:00Z [info] KEM [29/44] ntrulpr761: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:00Z [info] KEM ntrulpr761: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:01Z [info] KEM ntrulpr761: memory probe ok (3 memory samples)
+2026-12-15T13:24:01Z [info] KEM [30/44] ntrulpr857: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:01Z [info] KEM ntrulpr857: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:02Z [info] KEM ntrulpr857: memory probe ok (3 memory samples)
+2026-12-15T13:24:02Z [info] KEM [31/44] ntrulpr1277: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:02Z [info] KEM ntrulpr1277: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:03Z [info] KEM ntrulpr1277: memory probe ok (3 memory samples)
+2026-12-15T13:24:03Z [info] KEM [32/44] sntrup653: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:03Z [info] KEM sntrup653: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:03Z [info] KEM sntrup653: memory probe ok (3 memory samples)
+2026-12-15T13:24:03Z [info] KEM [33/44] sntrup761: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:04Z [info] KEM sntrup761: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:04Z [info] KEM sntrup761: memory probe ok (3 memory samples)
+2026-12-15T13:24:04Z [info] KEM [34/44] sntrup857: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:04Z [info] KEM sntrup857: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:05Z [info] KEM sntrup857: memory probe ok (3 memory samples)
+2026-12-15T13:24:05Z [info] KEM [35/44] sntrup1277: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:05Z [info] KEM sntrup1277: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:06Z [info] KEM sntrup1277: memory probe ok (3 memory samples)
+2026-12-15T13:24:06Z [info] KEM [36/44] LightSaber-KEM: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:06Z [info] KEM LightSaber-KEM: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:06Z [info] KEM LightSaber-KEM: memory probe ok (3 memory samples)
+2026-12-15T13:24:06Z [info] KEM [37/44] Saber-KEM: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:07Z [info] KEM Saber-KEM: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:07Z [info] KEM Saber-KEM: memory probe ok (3 memory samples)
+2026-12-15T13:24:07Z [info] KEM [38/44] FireSaber-KEM: timing ops=keygen,encaps,decaps warmup=2 iterations=20 budget=8.0s
+2026-12-15T13:24:08Z [info] KEM FireSaber-KEM: timing ok (samples: keygen=20, encaps=20, decaps=20)
+2026-12-15T13:24:08Z [info] KEM FireSaber-KEM: memory probe ok (3 memory samples)
+2026-12-15T13:24:08Z [info] KEM [39/44] FrodoKEM-640-AES: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:24:09Z [info] KEM FrodoKEM-640-AES: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:24:09Z [info] KEM FrodoKEM-640-AES: memory probe ok (3 memory samples)
+2026-12-15T13:24:09Z [info] KEM [40/44] FrodoKEM-640-SHAKE: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:24:09Z [info] KEM FrodoKEM-640-SHAKE: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:24:10Z [info] KEM FrodoKEM-640-SHAKE: memory probe ok (3 memory samples)
+2026-12-15T13:24:10Z [info] KEM [41/44] FrodoKEM-976-AES: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:24:10Z [info] KEM FrodoKEM-976-AES: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:24:12Z [info] KEM FrodoKEM-976-AES: memory probe ok (3 memory samples)
+2026-12-15T13:24:12Z [info] KEM [42/44] FrodoKEM-976-SHAKE: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:24:12Z [info] KEM FrodoKEM-976-SHAKE: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:24:13Z [info] KEM FrodoKEM-976-SHAKE: memory probe ok (3 memory samples)
+2026-12-15T13:24:13Z [info] KEM [43/44] FrodoKEM-1344-AES: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:24:13Z [info] KEM FrodoKEM-1344-AES: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:24:14Z [info] KEM FrodoKEM-1344-AES: memory probe ok (3 memory samples)
+2026-12-15T13:24:14Z [info] KEM [44/44] FrodoKEM-1344-SHAKE: timing ops=keygen,encaps,decaps warmup=2 iterations=15 budget=8.0s (per-algorithm override)
+2026-12-15T13:24:14Z [info] KEM FrodoKEM-1344-SHAKE: timing ok (samples: keygen=15, encaps=15, decaps=15)
+2026-12-15T13:24:15Z [info] KEM FrodoKEM-1344-SHAKE: memory probe ok (3 memory samples)
+2026-12-15T13:24:15Z [info] == TLS benchmarks (RTT scenarios, baseline first) ==
+2026-12-15T13:24:15Z [info] CPU affinity: pinned=True client_cpu=2 server_cpu=6 siblings={'client': '2-3', 'server': '6-7'}
+2026-12-15T13:24:15Z [info] certificate: c256ab6bd07e8b704e6efedf8451f31e6bfdb7cfefb2d9833a2bdf7b5d1c6497 (ecdsa-with-SHA256)
+2026-12-15T13:24:15Z [info] == RTT scenario rtt_0ms (loopback, configured 0 ms) ==
+2026-12-15T13:24:17Z [info] rtt_0ms: RTT actual mean=0.027 ms (min=0.023, max=0.034, configured=0 +/- 5.0 ms, within_tolerance=True)
+2026-12-15T13:24:17Z [info] [rtt_0ms] TLS x25519: warmup=3 handshakes=30 (per-group override)
+2026-12-15T13:24:18Z [info] [rtt_0ms] x25519: timing ok (33/33 handshakes, 1176.752 ms)
+2026-12-15T13:24:18Z [info] [rtt_0ms] TLS P-256: warmup=3 handshakes=30 (per-group override)
+2026-12-15T13:24:19Z [info] [rtt_0ms] P-256: timing ok (33/33 handshakes, 1202.157 ms)
+2026-12-15T13:24:19Z [info] [rtt_0ms] TLS bikel1: warmup=2 handshakes=15
+2026-12-15T13:24:20Z [info] [rtt_0ms] bikel1: timing ok (17/17 handshakes, 1066.245 ms)
+2026-12-15T13:24:20Z [info] [rtt_0ms] TLS p256_bikel1: warmup=2 handshakes=15
+2026-12-15T13:24:21Z [info] [rtt_0ms] p256_bikel1: timing ok (17/17 handshakes, 863.991 ms)
+2026-12-15T13:24:21Z [info] [rtt_0ms] TLS x25519_bikel1: warmup=2 handshakes=15
+2026-12-15T13:24:23Z [info] [rtt_0ms] x25519_bikel1: timing ok (17/17 handshakes, 1145.301 ms)
+2026-12-15T13:24:23Z [info] [rtt_0ms] TLS bikel3: warmup=2 handshakes=15
+2026-12-15T13:24:24Z [info] [rtt_0ms] bikel3: timing ok (17/17 handshakes, 970.28 ms)
+2026-12-15T13:24:24Z [info] [rtt_0ms] TLS p384_bikel3: warmup=2 handshakes=15
+2026-12-15T13:24:25Z [info] [rtt_0ms] p384_bikel3: timing ok (17/17 handshakes, 976.701 ms)
+2026-12-15T13:24:25Z [info] [rtt_0ms] TLS hqc128: warmup=2 handshakes=15
+2026-12-15T13:24:26Z [info] [rtt_0ms] hqc128: timing ok (17/17 handshakes, 1106.285 ms)
+2026-12-15T13:24:26Z [info] [rtt_0ms] TLS p256_hqc128: warmup=2 handshakes=15
+2026-12-15T13:24:27Z [info] [rtt_0ms] p256_hqc128: timing ok (17/17 handshakes, 907.032 ms)
+2026-12-15T13:24:27Z [info] [rtt_0ms] TLS x25519_hqc128: warmup=2 handshakes=15
+2026-12-15T13:24:28Z [info] [rtt_0ms] x25519_hqc128: timing ok (17/17 handshakes, 1127.929 ms)
+2026-12-15T13:24:28Z [info] [rtt_0ms] TLS hqc192: warmup=2 handshakes=15
+2026-12-15T13:24:29Z [info] [rtt_0ms] hqc192: timing ok (17/17 handshakes, 861.186 ms)
+2026-12-15T13:24:29Z [info] [rtt_0ms] TLS p384_hqc192: warmup=2 handshakes=15
+2026-12-15T13:24:30Z [info] [rtt_0ms] p384_hqc192: timing ok (17/17 handshakes, 914.73 ms)
+2026-12-15T13:24:30Z [info] [rtt_0ms] TLS x448_hqc192: warmup=2 handshakes=15
+2026-12-15T13:24:31Z [info] [rtt_0ms] x448_hqc192: timing ok (17/17 handshakes, 1038.959 ms)
+2026-12-15T13:24:31Z [info] [rtt_0ms] TLS hqc256: warmup=2 handshakes=15
+2026-12-15T13:24:32Z [info] [rtt_0ms] hqc256: timing ok (17/17 handshakes, 1070.113 ms)
+2026-12-15T13:24:32Z [info] [rtt_0ms] TLS p521_hqc256: warmup=2 handshakes=15
+2026-12-15T13:24:33Z [info] [rtt_0ms] p521_hqc256: timing ok (17/17 handshakes, 1216.743 ms)
+2026-12-15T13:24:33Z [info] [rtt_0ms] TLS kyber512: warmup=2 handshakes=15
+2026-12-15T13:24:34Z [info] [rtt_0ms] kyber512: timing ok (17/17 handshakes, 979.907 ms)
+2026-12-15T13:24:34Z [info] [rtt_0ms] TLS p256_kyber512: warmup=2 handshakes=15
+2026-12-15T13:24:35Z [info] [rtt_0ms] p256_kyber512: timing ok (17/17 handshakes, 960.263 ms)
+2026-12-15T13:24:35Z [info] [rtt_0ms] TLS x25519_kyber512: warmup=2 handshakes=15
+2026-12-15T13:24:36Z [info] [rtt_0ms] x25519_kyber512: timing ok (17/17 handshakes, 960.634 ms)
+2026-12-15T13:24:36Z [info] [rtt_0ms] TLS kyber768: warmup=2 handshakes=15
+2026-12-15T13:24:37Z [info] [rtt_0ms] kyber768: timing ok (17/17 handshakes, 1111.725 ms)
+2026-12-15T13:24:37Z [info] [rtt_0ms] TLS p384_kyber768: warmup=2 handshakes=15
+2026-12-15T13:24:38Z [info] [rtt_0ms] p384_kyber768: timing ok (17/17 handshakes, 1145.487 ms)
+2026-12-15T13:24:38Z [info] [rtt_0ms] TLS x448_kyber768: warmup=2 handshakes=15
+2026-12-15T13:24:39Z [info] [rtt_0ms] x448_kyber768: timing ok (17/17 handshakes, 720.917 ms)
+2026-12-15T13:24:39Z [info] [rtt_0ms] TLS kyber1024: warmup=2 handshakes=15
+2026-12-15T13:24:41Z [info] [rtt_0ms] kyber1024: timing ok (17/17 handshakes, 1218.426 ms)
+2026-12-15T13:24:41Z [info] [rtt_0ms] TLS p521_kyber1024: warmup=2 handshakes=15
+2026-12-15T13:24:42Z [info] [rtt_0ms] p521_kyber1024: timing ok (17/17 handshakes, 1223.96 ms)
+2026-12-15T13:24:42Z [info] [rtt_0ms] TLS kyber90s512: warmup=2 handshakes=15
+2026-12-15T13:24:43Z [info] [rtt_0ms] kyber90s512: timing ok (17/17 handshakes, 1030.448 ms)
+2026-12-15T13:24:43Z [info] [rtt_0ms] TLS p256_kyber90s512: warmup=2 handshakes=15
+2026-12-15T13:24:44Z [info] [rtt_0ms] p256_kyber90s512: timing ok (17/17 handshakes, 994.217 ms)
+2026-12-15T13:24:44Z [info] [rtt_0ms] TLS x25519_kyber90s512: warmup=2 handshakes=15
+2026-12-15T13:24:46Z [info] [rtt_0ms] x25519_kyber90s512: timing ok (17/17 handshakes, 2264.578 ms)
+2026-12-15T13:24:46Z [info] [rtt_0ms] TLS kyber90s768: warmup=2 handshakes=15
+2026-12-15T13:24:47Z [info] [rtt_0ms] kyber90s768: timing ok (17/17 handshakes, 1059.972 ms)
+2026-12-15T13:24:47Z [info] [rtt_0ms] TLS p384_kyber90s768: warmup=2 handshakes=15
+2026-12-15T13:24:49Z [info] [rtt_0ms] p384_kyber90s768: timing ok (17/17 handshakes, 1251.999 ms)
+2026-12-15T13:24:49Z [info] [rtt_0ms] TLS x448_kyber90s768: warmup=2 handshakes=15
+2026-12-15T13:24:50Z [info] [rtt_0ms] x448_kyber90s768: timing ok (17/17 handshakes, 1076.917 ms)
+2026-12-15T13:24:50Z [info] [rtt_0ms] TLS kyber90s1024: warmup=2 handshakes=15
+2026-12-15T13:24:51Z [info] [rtt_0ms] kyber90s1024: timing ok (17/17 handshakes, 974.416 ms)
+2026-12-15T13:24:51Z [info] [rtt_0ms] TLS p521_kyber90s1024: warmup=2 handshakes=15
+2026-12-15T13:24:52Z [info] [rtt_0ms] p521_kyber90s1024: timing ok (17/17 handshakes, 967.091 ms)
+2026-12-15T13:24:52Z [info] [rtt_0ms] TLS ntru_hps2048509: warmup=2 handshakes=15
+2026-12-15T13:24:52Z [info] [rtt_0ms] ntru_hps2048509: timing ok (17/17 handshakes, 729.204 ms)
+2026-12-15T13:24:52Z [info] [rtt_0ms] TLS p256_ntru_hps2048509: warmup=2 handshakes=15
+2026-12-15T13:24:53Z [info] [rtt_0ms] p256_ntru_hps2048509: timing ok (17/17 handshakes, 915.871 ms)
+2026-12-15T13:24:53Z [info] [rtt_0ms] TLS x25519_ntru_hps2048509: warmup=2 handshakes=15
+2026-12-15T13:24:54Z [info] [rtt_0ms] x25519_ntru_hps2048509: timing ok (17/17 handshakes, 750.808 ms)
+2026-12-15T13:24:54Z [info] [rtt_0ms] TLS ntru_hps2048677: warmup=2 handshakes=15
+2026-12-15T13:24:55Z [info] [rtt_0ms] ntru_hps2048677: timing ok (17/17 handshakes, 904.233 ms)
+2026-12-15T13:24:55Z [info] [rtt_0ms] TLS p384_ntru_hps2048677: warmup=2 handshakes=15
+2026-12-15T13:24:56Z [info] [rtt_0ms] p384_ntru_hps2048677: timing ok (17/17 handshakes, 1085.046 ms)
+2026-12-15T13:24:56Z [info] [rtt_0ms] TLS x448_ntru_hps2048677: warmup=2 handshakes=15
+2026-12-15T13:24:57Z [info] [rtt_0ms] x448_ntru_hps2048677: timing ok (17/17 handshakes, 982.133 ms)
+2026-12-15T13:24:57Z [info] [rtt_0ms] TLS ntru_hps4096821: warmup=2 handshakes=15
+2026-12-15T13:24:58Z [info] [rtt_0ms] ntru_hps4096821: timing ok (17/17 handshakes, 849.024 ms)
+2026-12-15T13:24:58Z [info] [rtt_0ms] TLS p521_ntru_hps4096821: warmup=2 handshakes=15
+2026-12-15T13:24:59Z [info] [rtt_0ms] p521_ntru_hps4096821: timing ok (17/17 handshakes, 1042.707 ms)
+2026-12-15T13:24:59Z [info] [rtt_0ms] TLS ntru_hps40961229: warmup=2 handshakes=15
+2026-12-15T13:25:00Z [info] [rtt_0ms] ntru_hps40961229: timing ok (17/17 handshakes, 1009.603 ms)
+2026-12-15T13:25:00Z [info] [rtt_0ms] TLS p521_ntru_hps40961229: warmup=2 handshakes=15
+2026-12-15T13:25:01Z [info] [rtt_0ms] p521_ntru_hps40961229: timing ok (17/17 handshakes, 984.652 ms)
+2026-12-15T13:25:01Z [info] [rtt_0ms] TLS ntru_hrss701: warmup=2 handshakes=15
+2026-12-15T13:25:02Z [info] [rtt_0ms] ntru_hrss701: timing ok (17/17 handshakes, 644.359 ms)
+2026-12-15T13:25:02Z [info] [rtt_0ms] TLS p384_ntru_hrss701: warmup=2 handshakes=15
+2026-12-15T13:25:03Z [info] [rtt_0ms] p384_ntru_hrss701: timing ok (17/17 handshakes, 902.273 ms)
+2026-12-15T13:25:03Z [info] [rtt_0ms] TLS x448_ntru_hrss701: warmup=2 handshakes=15
+2026-12-15T13:25:04Z [info] [rtt_0ms] x448_ntru_hrss701: timing ok (17/17 handshakes, 946.578 ms)
+2026-12-15T13:25:04Z [info] [rtt_0ms] TLS ntru_hrss1373: warmup=2 handshakes=15
+2026-12-15T13:25:05Z [info] [rtt_0ms] ntru_hrss1373: timing ok (17/17 handshakes, 808.86 ms)
+2026-12-15T13:25:05Z [info] [rtt_0ms] TLS p521_ntru_hrss1373: warmup=2 handshakes=15
+2026-12-15T13:25:06Z [info] [rtt_0ms] p521_ntru_hrss1373: timing ok (17/17 handshakes, 1080.625 ms)
+2026-12-15T13:25:06Z [info] [rtt_0ms] TLS ntrulpr653: warmup=2 handshakes=15
+2026-12-15T13:25:07Z [info] [rtt_0ms] ntrulpr653: timing ok (17/17 handshakes, 965.119 ms)
+2026-12-15T13:25:07Z [info] [rtt_0ms] TLS p256_ntrulpr653: warmup=2 handshakes=15
+2026-12-15T13:25:08Z [info] [rtt_0ms] p256_ntrulpr653: timing ok (17/17 handshakes, 1402.22 ms)
+2026-12-15T13:25:08Z [info] [rtt_0ms] TLS x25519_ntrulpr653: warmup=2 handshakes=15
+2026-12-15T13:25:09Z [info] [rtt_0ms] x25519_ntrulpr653: timing ok (17/17 handshakes, 1011.491 ms)
+2026-12-15T13:25:09Z [info] [rtt_0ms] TLS ntrulpr761: warmup=2 handshakes=15
+2026-12-15T13:25:10Z [info] [rtt_0ms] ntrulpr761: timing ok (17/17 handshakes, 1002.513 ms)
+2026-12-15T13:25:10Z [info] [rtt_0ms] TLS p256_ntrulpr761: warmup=2 handshakes=15
+2026-12-15T13:25:11Z [info] [rtt_0ms] p256_ntrulpr761: timing ok (17/17 handshakes, 1008.462 ms)
+2026-12-15T13:25:12Z [info] [rtt_0ms] TLS x25519_ntrulpr761: warmup=2 handshakes=15
+2026-12-15T13:25:13Z [info] [rtt_0ms] x25519_ntrulpr761: timing ok (17/17 handshakes, 1010.593 ms)
+2026-12-15T13:25:13Z [info] [rtt_0ms] TLS ntrulpr857: warmup=2 handshakes=15
+2026-12-15T13:25:13Z [info] [rtt_0ms] ntrulpr857: timing ok (17/17 handshakes, 855.365 ms)
+2026-12-15T13:25:13Z [info] [rtt_0ms] TLS p384_ntrulpr857: warmup=2 handshakes=15
+2026-12-15T13:25:15Z [info] [rtt_0ms] p384_ntrulpr857: timing ok (17/17 handshakes, 1022.714 ms)
+2026-12-15T13:25:15Z [info] [rtt_0ms] TLS x448_ntrulpr857: warmup=2 handshakes=15
+2026-12-15T13:25:16Z [info] [rtt_0ms] x448_ntrulpr857: timing ok (17/17 handshakes, 956.638 ms)
+2026-12-15T13:25:16Z [info] [rtt_0ms] TLS ntrulpr1277: warmup=2 handshakes=15
+2026-12-15T13:25:16Z [info] [rtt_0ms] ntrulpr1277: timing ok (17/17 handshakes, 841.146 ms)
+2026-12-15T13:25:16Z [info] [rtt_0ms] TLS p521_ntrulpr1277: warmup=2 handshakes=15
+2026-12-15T13:25:18Z [info] [rtt_0ms] p521_ntrulpr1277: timing ok (17/17 handshakes, 1209.711 ms)
+2026-12-15T13:25:19Z [info] [rtt_0ms] TLS sntrup653: warmup=2 handshakes=15
+2026-12-15T13:25:20Z [info] [rtt_0ms] sntrup653: timing ok (17/17 handshakes, 937.448 ms)
+2026-12-15T13:25:20Z [info] [rtt_0ms] TLS p256_sntrup653: warmup=2 handshakes=15
+2026-12-15T13:25:21Z [info] [rtt_0ms] p256_sntrup653: timing ok (17/17 handshakes, 785.445 ms)
+2026-12-15T13:25:21Z [info] [rtt_0ms] TLS x25519_sntrup653: warmup=2 handshakes=15
+2026-12-15T13:25:21Z [info] [rtt_0ms] x25519_sntrup653: timing ok (17/17 handshakes, 562.28 ms)
+2026-12-15T13:25:21Z [info] [rtt_0ms] TLS sntrup761: warmup=2 handshakes=15
+2026-12-15T13:25:22Z [info] [rtt_0ms] sntrup761: timing ok (17/17 handshakes, 838.912 ms)
+2026-12-15T13:25:22Z [info] [rtt_0ms] TLS p256_sntrup761: warmup=2 handshakes=15
+2026-12-15T13:25:23Z [info] [rtt_0ms] p256_sntrup761: timing ok (17/17 handshakes, 677.228 ms)
+2026-12-15T13:25:23Z [info] [rtt_0ms] TLS x25519_sntrup761: warmup=2 handshakes=15
+2026-12-15T13:25:24Z [info] [rtt_0ms] x25519_sntrup761: timing ok (17/17 handshakes, 753.45 ms)
+2026-12-15T13:25:24Z [info] [rtt_0ms] TLS sntrup857: warmup=2 handshakes=15
+2026-12-15T13:25:24Z [info] [rtt_0ms] sntrup857: timing ok (17/17 handshakes, 783.338 ms)
+2026-12-15T13:25:24Z [info] [rtt_0ms] TLS p384_sntrup857: warmup=2 handshakes=15
+2026-12-15T13:25:25Z [info] [rtt_0ms] p384_sntrup857: timing ok (17/17 handshakes, 849.644 ms)
+2026-12-15T13:25:25Z [info] [rtt_0ms] TLS x448_sntrup857: warmup=2 handshakes=15
+2026-12-15T13:25:26Z [info] [rtt_0ms] x448_sntrup857: timing ok (17/17 handshakes, 884.134 ms)
+2026-12-15T13:25:26Z [info] [rtt_0ms] TLS sntrup1277: warmup=2 handshakes=15
+2026-12-15T13:25:27Z [info] [rtt_0ms] sntrup1277: timing ok (17/17 handshakes, 799.781 ms)
+2026-12-15T13:25:27Z [info] [rtt_0ms] TLS p521_sntrup1277: warmup=2 handshakes=15
+2026-12-15T13:25:28Z [info] [rtt_0ms] p521_sntrup1277: timing ok (17/17 handshakes, 1053.302 ms)
+2026-12-15T13:25:28Z [info] [rtt_0ms] TLS lightsaber: warmup=2 handshakes=15
+2026-12-15T13:25:29Z [info] [rtt_0ms] lightsaber: timing ok (17/17 handshakes, 967.151 ms)
+2026-12-15T13:25:29Z [info] [rtt_0ms] TLS p256_lightsaber: warmup=2 handshakes=15
+2026-12-15T13:25:30Z [info] [rtt_0ms] p256_lightsaber: timing ok (17/17 handshakes, 1060.14 ms)
+2026-12-15T13:25:30Z [info] [rtt_0ms] TLS x25519_lightsaber: warmup=2 handshakes=15
+2026-12-15T13:25:31Z [info] [rtt_0ms] x25519_lightsaber: timing ok (17/17 handshakes, 903.593 ms)
+2026-12-15T13:25:31Z [info] [rtt_0ms] TLS saber: warmup=2 handshakes=15
+2026-12-15T13:25:32Z [info] [rtt_0ms] saber: timing ok (17/17 handshakes, 744.92 ms)
+2026-12-15T13:25:32Z [info] [rtt_0ms] TLS p384_saber: warmup=2 handshakes=15
+2026-12-15T13:25:33Z [info] [rtt_0ms] p384_saber: timing ok (17/17 handshakes, 927.953 ms)
+2026-12-15T13:25:33Z [info] [rtt_0ms] TLS x448_saber: warmup=2 handshakes=15
+2026-12-15T13:25:34Z [info] [rtt_0ms] x448_saber: timing ok (17/17 handshakes, 693.456 ms)
+2026-12-15T13:25:34Z [info] [rtt_0ms] TLS firesaber: warmup=2 handshakes=15
+2026-12-15T13:25:34Z [info] [rtt_0ms] firesaber: timing ok (17/17 handshakes, 624.893 ms)
+2026-12-15T13:25:34Z [info] [rtt_0ms] TLS p521_firesaber: warmup=2 handshakes=15
+2026-12-15T13:25:36Z [info] [rtt_0ms] p521_firesaber: timing ok (17/17 handshakes, 1189.902 ms)
+2026-12-15T13:25:36Z [info] [rtt_0ms] TLS frodo640aes: warmup=2 handshakes=15
+2026-12-15T13:25:37Z [info] [rtt_0ms] frodo640aes: timing ok (17/17 handshakes, 900.445 ms)
+2026-12-15T13:25:37Z [info] [rtt_0ms] TLS p256_frodo640aes: warmup=2 handshakes=15
+2026-12-15T13:25:38Z [info] [rtt_0ms] p256_frodo640aes: timing ok (17/17 handshakes, 1147.812 ms)
+2026-12-15T13:25:38Z [info] [rtt_0ms] TLS x25519_frodo640aes: warmup=2 handshakes=15
+2026-12-15T13:25:39Z [info] [rtt_0ms] x25519_frodo640aes: timing ok (17/17 handshakes, 1167.955 ms)
+2026-12-15T13:25:39Z [info] [rtt_0ms] TLS frodo640shake: warmup=2 handshakes=15
+2026-12-15T13:25:40Z [info] [rtt_0ms] frodo640shake: timing ok (17/17 handshakes, 853.187 ms)
+2026-12-15T13:25:40Z [info] [rtt_0ms] TLS p256_frodo640shake: warmup=2 handshakes=15
+2026-12-15T13:25:41Z [info] [rtt_0ms] p256_frodo640shake: timing ok (17/17 handshakes, 772.711 ms)
+2026-12-15T13:25:41Z [info] [rtt_0ms] TLS x25519_frodo640shake: warmup=2 handshakes=15
+2026-12-15T13:25:41Z [info] [rtt_0ms] x25519_frodo640shake: timing ok (17/17 handshakes, 714.913 ms)
+2026-12-15T13:25:41Z [info] [rtt_0ms] TLS frodo976aes: warmup=2 handshakes=15
+2026-12-15T13:25:42Z [info] [rtt_0ms] frodo976aes: timing ok (17/17 handshakes, 790.478 ms)
+2026-12-15T13:25:42Z [info] [rtt_0ms] TLS p384_frodo976aes: warmup=2 handshakes=15
+2026-12-15T13:25:43Z [info] [rtt_0ms] p384_frodo976aes: timing ok (17/17 handshakes, 947.65 ms)
+2026-12-15T13:25:43Z [info] [rtt_0ms] TLS x448_frodo976aes: warmup=2 handshakes=15
+2026-12-15T13:25:44Z [info] [rtt_0ms] x448_frodo976aes: timing ok (17/17 handshakes, 747.359 ms)
+2026-12-15T13:25:44Z [info] [rtt_0ms] TLS frodo976shake: warmup=2 handshakes=15
+2026-12-15T13:25:45Z [info] [rtt_0ms] frodo976shake: timing ok (17/17 handshakes, 920.76 ms)
+2026-12-15T13:25:45Z [info] [rtt_0ms] TLS p384_frodo976shake: warmup=2 handshakes=15
+2026-12-15T13:25:46Z [info] [rtt_0ms] p384_frodo976shake: timing ok (17/17 handshakes, 1135.525 ms)
+2026-12-15T13:25:46Z [info] [rtt_0ms] TLS x448_frodo976shake: warmup=2 handshakes=15
+2026-12-15T13:25:47Z [info] [rtt_0ms] x448_frodo976shake: timing ok (17/17 handshakes, 832.094 ms)
+2026-12-15T13:25:47Z [info] [rtt_0ms] TLS frodo1344aes: warmup=2 handshakes=15
+2026-12-15T13:25:48Z [info] [rtt_0ms] frodo1344aes: timing ok (17/17 handshakes, 965.766 ms)
+2026-12-15T13:25:48Z [info] [rtt_0ms] TLS p521_frodo1344aes: warmup=2 handshakes=15
+2026-12-15T13:25:49Z [info] [rtt_0ms] p521_frodo1344aes: timing ok (17/17 handshakes, 1085.284 ms)
+2026-12-15T13:25:49Z [info] [rtt_0ms] TLS frodo1344shake: warmup=2 handshakes=15
+2026-12-15T13:25:50Z [info] [rtt_0ms] frodo1344shake: timing ok (17/17 handshakes, 1080.151 ms)
+2026-12-15T13:25:50Z [info] [rtt_0ms] TLS p521_frodo1344shake: warmup=2 handshakes=15
+2026-12-15T13:25:51Z [info] [rtt_0ms] p521_frodo1344shake: timing ok (17/17 handshakes, 972.476 ms)
+2026-12-15T13:25:51Z [info] == [rtt_0ms] heap probe (92 groups) ==
+2026-12-15T13:25:53Z [info] [rtt_0ms] x25519: heap probe ok (1722.481 ms, 4/4 handshakes)
+2026-12-15T13:25:54Z [info] [rtt_0ms] P-256: heap probe ok (583.898 ms, 4/4 handshakes)
+2026-12-15T13:25:54Z [info] [rtt_0ms] bikel1: heap probe ok (658.01 ms, 4/4 handshakes)
+2026-12-15T13:25:55Z [info] [rtt_0ms] p256_bikel1: heap probe ok (752.074 ms, 4/4 handshakes)
+2026-12-15T13:25:56Z [info] [rtt_0ms] x25519_bikel1: heap probe ok (653.095 ms, 4/4 handshakes)
+2026-12-15T13:25:57Z [info] [rtt_0ms] bikel3: heap probe ok (948.738 ms, 4/4 handshakes)
+2026-12-15T13:25:58Z [info] [rtt_0ms] p384_bikel3: heap probe ok (925.448 ms, 4/4 handshakes)
+2026-12-15T13:25:58Z [info] [rtt_0ms] hqc128: heap probe ok (752.223 ms, 4/4 handshakes)
+2026-12-15T13:25:59Z [info] [rtt_0ms] p256_hqc128: heap probe ok (890.957 ms, 4/4 handshakes)
+2026-12-15T13:26:00Z [info] [rtt_0ms] x25519_hqc128: heap probe ok (725.638 ms, 4/4 handshakes)
+2026-12-15T13:26:01Z [info] [rtt_0ms] hqc192: heap probe ok (806.178 ms, 4/4 handshakes)
+2026-12-15T13:26:02Z [info] [rtt_0ms] p384_hqc192: heap probe ok (874.604 ms, 4/4 handshakes)
+2026-12-15T13:26:03Z [info] [rtt_0ms] x448_hqc192: heap probe ok (637.162 ms, 4/4 handshakes)
+2026-12-15T13:26:03Z [info] [rtt_0ms] hqc256: heap probe ok (590.202 ms, 4/4 handshakes)
+2026-12-15T13:26:04Z [info] [rtt_0ms] p521_hqc256: heap probe ok (739.312 ms, 4/4 handshakes)
+2026-12-15T13:26:05Z [info] [rtt_0ms] kyber512: heap probe ok (654.852 ms, 4/4 handshakes)
+2026-12-15T13:26:06Z [info] [rtt_0ms] p256_kyber512: heap probe ok (906.571 ms, 4/4 handshakes)
+2026-12-15T13:26:06Z [info] [rtt_0ms] x25519_kyber512: heap probe ok (677.351 ms, 4/4 handshakes)
+2026-12-15T13:26:07Z [info] [rtt_0ms] kyber768: heap probe ok (974.243 ms, 4/4 handshakes)
+2026-12-15T13:26:08Z [info] [rtt_0ms] p384_kyber768: heap probe ok (992.35 ms, 4/4 handshakes)
+2026-12-15T13:26:09Z [info] [rtt_0ms] x448_kyber768: heap probe ok (944.742 ms, 4/4 handshakes)
+2026-12-15T13:26:10Z [info] [rtt_0ms] kyber1024: heap probe ok (788.498 ms, 4/4 handshakes)
+2026-12-15T13:26:11Z [info] [rtt_0ms] p521_kyber1024: heap probe ok (711.605 ms, 4/4 handshakes)
+2026-12-15T13:26:12Z [info] [rtt_0ms] kyber90s512: heap probe ok (749.93 ms, 4/4 handshakes)
+2026-12-15T13:26:13Z [info] [rtt_0ms] p256_kyber90s512: heap probe ok (798.799 ms, 4/4 handshakes)
+2026-12-15T13:26:14Z [info] [rtt_0ms] x25519_kyber90s512: heap probe ok (836.201 ms, 4/4 handshakes)
+2026-12-15T13:26:15Z [info] [rtt_0ms] kyber90s768: heap probe ok (1020.274 ms, 4/4 handshakes)
+2026-12-15T13:26:16Z [info] [rtt_0ms] p384_kyber90s768: heap probe ok (1022.89 ms, 4/4 handshakes)
+2026-12-15T13:26:17Z [info] [rtt_0ms] x448_kyber90s768: heap probe ok (1062.839 ms, 4/4 handshakes)
+2026-12-15T13:26:18Z [info] [rtt_0ms] kyber90s1024: heap probe ok (1031.181 ms, 4/4 handshakes)
+2026-12-15T13:26:19Z [info] [rtt_0ms] p521_kyber90s1024: heap probe ok (1067.242 ms, 4/4 handshakes)
+2026-12-15T13:26:20Z [info] [rtt_0ms] ntru_hps2048509: heap probe ok (600.608 ms, 4/4 handshakes)
+2026-12-15T13:26:20Z [info] [rtt_0ms] p256_ntru_hps2048509: heap probe ok (816.785 ms, 4/4 handshakes)
+2026-12-15T13:26:21Z [info] [rtt_0ms] x25519_ntru_hps2048509: heap probe ok (572.026 ms, 4/4 handshakes)
+2026-12-15T13:26:22Z [info] [rtt_0ms] ntru_hps2048677: heap probe ok (749.524 ms, 4/4 handshakes)
+2026-12-15T13:26:23Z [info] [rtt_0ms] p384_ntru_hps2048677: heap probe ok (735.407 ms, 4/4 handshakes)
+2026-12-15T13:26:23Z [info] [rtt_0ms] x448_ntru_hps2048677: heap probe ok (713.876 ms, 4/4 handshakes)
+2026-12-15T13:26:24Z [info] [rtt_0ms] ntru_hps4096821: heap probe ok (759.127 ms, 4/4 handshakes)
+2026-12-15T13:26:26Z [info] [rtt_0ms] p521_ntru_hps4096821: heap probe ok (2118.044 ms, 4/4 handshakes)
+2026-12-15T13:26:27Z [info] [rtt_0ms] ntru_hps40961229: heap probe ok (663.099 ms, 4/4 handshakes)
+2026-12-15T13:26:28Z [info] [rtt_0ms] p521_ntru_hps40961229: heap probe ok (870.129 ms, 4/4 handshakes)
+2026-12-15T13:26:28Z [info] [rtt_0ms] ntru_hrss701: heap probe ok (491.363 ms, 4/4 handshakes)
+2026-12-15T13:26:29Z [info] [rtt_0ms] p384_ntru_hrss701: heap probe ok (608.637 ms, 4/4 handshakes)
+2026-12-15T13:26:30Z [info] [rtt_0ms] x448_ntru_hrss701: heap probe ok (791.111 ms, 4/4 handshakes)
+2026-12-15T13:26:31Z [info] [rtt_0ms] ntru_hrss1373: heap probe ok (758.674 ms, 4/4 handshakes)
+2026-12-15T13:26:31Z [info] [rtt_0ms] p521_ntru_hrss1373: heap probe ok (662.858 ms, 4/4 handshakes)
+2026-12-15T13:26:32Z [info] [rtt_0ms] ntrulpr653: heap probe ok (818.77 ms, 4/4 handshakes)
+2026-12-15T13:26:33Z [info] [rtt_0ms] p256_ntrulpr653: heap probe ok (809.222 ms, 4/4 handshakes)
+2026-12-15T13:26:34Z [info] [rtt_0ms] x25519_ntrulpr653: heap probe ok (686.036 ms, 4/4 handshakes)
+2026-12-15T13:26:35Z [info] [rtt_0ms] ntrulpr761: heap probe ok (773.829 ms, 4/4 handshakes)
+2026-12-15T13:26:36Z [info] [rtt_0ms] p256_ntrulpr761: heap probe ok (856.247 ms, 4/4 handshakes)
+2026-12-15T13:26:37Z [info] [rtt_0ms] x25519_ntrulpr761: heap probe ok (925.909 ms, 4/4 handshakes)
+2026-12-15T13:26:38Z [info] [rtt_0ms] ntrulpr857: heap probe ok (1043.503 ms, 4/4 handshakes)
+2026-12-15T13:26:39Z [info] [rtt_0ms] p384_ntrulpr857: heap probe ok (998.225 ms, 4/4 handshakes)
+2026-12-15T13:26:40Z [info] [rtt_0ms] x448_ntrulpr857: heap probe ok (962.339 ms, 4/4 handshakes)
+2026-12-15T13:26:41Z [info] [rtt_0ms] ntrulpr1277: heap probe ok (834.462 ms, 4/4 handshakes)
+2026-12-15T13:26:41Z [info] [rtt_0ms] p521_ntrulpr1277: heap probe ok (678.122 ms, 4/4 handshakes)
+2026-12-15T13:26:42Z [info] [rtt_0ms] sntrup653: heap probe ok (652.58 ms, 4/4 handshakes)
+2026-12-15T13:26:43Z [info] [rtt_0ms] p256_sntrup653: heap probe ok (827.295 ms, 4/4 handshakes)
+2026-12-15T13:26:44Z [info] [rtt_0ms] x25519_sntrup653: heap probe ok (856.503 ms, 4/4 handshakes)
+2026-12-15T13:26:45Z [info] [rtt_0ms] sntrup761: heap probe ok (1017.125 ms, 4/4 handshakes)
+2026-12-15T13:26:46Z [info] [rtt_0ms] p256_sntrup761: heap probe ok (620.69 ms, 4/4 handshakes)
+2026-12-15T13:26:46Z [info] [rtt_0ms] x25519_sntrup761: heap probe ok (741.668 ms, 4/4 handshakes)
+2026-12-15T13:26:47Z [info] [rtt_0ms] sntrup857: heap probe ok (721.342 ms, 4/4 handshakes)
+2026-12-15T13:26:48Z [info] [rtt_0ms] p384_sntrup857: heap probe ok (994.461 ms, 4/4 handshakes)
+2026-12-15T13:26:49Z [info] [rtt_0ms] x448_sntrup857: heap probe ok (1011.005 ms, 4/4 handshakes)
+2026-12-15T13:26:50Z [info] [rtt_0ms] sntrup1277: heap probe ok (725.578 ms, 4/4 handshakes)
+2026-12-15T13:26:51Z [info] [rtt_0ms] p521_sntrup1277: heap probe ok (666.998 ms, 4/4 handshakes)
+2026-12-15T13:26:52Z [info] [rtt_0ms] lightsaber: heap probe ok (806.414 ms, 4/4 handshakes)
+2026-12-15T13:26:52Z [info] [rtt_0ms] p256_lightsaber: heap probe ok (739.775 ms, 4/4 handshakes)
+2026-12-15T13:26:53Z [info] [rtt_0ms] x25519_lightsaber: heap probe ok (730.973 ms, 4/4 handshakes)
+2026-12-15T13:26:54Z [info] [rtt_0ms] saber: heap probe ok (852.236 ms, 4/4 handshakes)
+2026-12-15T13:26:55Z [info] [rtt_0ms] p384_saber: heap probe ok (674.518 ms, 4/4 handshakes)
+2026-12-15T13:26:56Z [info] [rtt_0ms] x448_saber: heap probe ok (1010.31 ms, 4/4 handshakes)
+2026-12-15T13:26:57Z [info] [rtt_0ms] firesaber: heap probe ok (877.678 ms, 4/4 handshakes)
+2026-12-15T13:26:58Z [info] [rtt_0ms] p521_firesaber: heap probe ok (888.305 ms, 4/4 handshakes)
+2026-12-15T13:26:59Z [info] [rtt_0ms] frodo640aes: heap probe ok (759.524 ms, 4/4 handshakes)
+2026-12-15T13:27:01Z [info] [rtt_0ms] p256_frodo640aes: heap probe ok (1990.717 ms, 4/4 handshakes)
+2026-12-15T13:27:01Z [info] [rtt_0ms] x25519_frodo640aes: heap probe ok (784.486 ms, 4/4 handshakes)
+2026-12-15T13:27:02Z [info] [rtt_0ms] frodo640shake: heap probe ok (915.658 ms, 4/4 handshakes)
+2026-12-15T13:27:03Z [info] [rtt_0ms] p256_frodo640shake: heap probe ok (702.833 ms, 4/4 handshakes)
+2026-12-15T13:27:04Z [info] [rtt_0ms] x25519_frodo640shake: heap probe ok (819.621 ms, 4/4 handshakes)
+2026-12-15T13:27:05Z [info] [rtt_0ms] frodo976aes: heap probe ok (906.431 ms, 4/4 handshakes)
+2026-12-15T13:27:06Z [info] [rtt_0ms] p384_frodo976aes: heap probe ok (1004.724 ms, 4/4 handshakes)
+2026-12-15T13:27:07Z [info] [rtt_0ms] x448_frodo976aes: heap probe ok (969.862 ms, 4/4 handshakes)
+2026-12-15T13:27:08Z [info] [rtt_0ms] frodo976shake: heap probe ok (1108.283 ms, 4/4 handshakes)
+2026-12-15T13:27:09Z [info] [rtt_0ms] p384_frodo976shake: heap probe ok (1101.887 ms, 4/4 handshakes)
+2026-12-15T13:27:10Z [info] [rtt_0ms] x448_frodo976shake: heap probe ok (1001.396 ms, 4/4 handshakes)
+2026-12-15T13:27:11Z [info] [rtt_0ms] frodo1344aes: heap probe ok (856.816 ms, 4/4 handshakes)
+2026-12-15T13:27:12Z [info] [rtt_0ms] p521_frodo1344aes: heap probe ok (785.915 ms, 4/4 handshakes)
+2026-12-15T13:27:13Z [info] [rtt_0ms] frodo1344shake: heap probe ok (861.11 ms, 4/4 handshakes)
+2026-12-15T13:27:14Z [info] [rtt_0ms] p521_frodo1344shake: heap probe ok (943.006 ms, 4/4 handshakes)
+2026-12-15T13:27:14Z [info] == [rtt_0ms] long-run RSS trace (12 groups, warmup=5, handshakes=100) ==
+2026-12-15T13:27:15Z [info] [rtt_0ms] x25519: long-run ok (1123.04 ms, 105/105 handshakes)
+2026-12-15T13:27:17Z [info] [rtt_0ms] kyber512: long-run ok (1377.443 ms, 105/105 handshakes)
+2026-12-15T13:27:18Z [info] [rtt_0ms] kyber768: long-run ok (1421.244 ms, 105/105 handshakes)
+2026-12-15T13:27:19Z [info] [rtt_0ms] kyber1024: long-run ok (1394.664 ms, 105/105 handshakes)
+2026-12-15T13:27:21Z [info] [rtt_0ms] p256_kyber512: long-run ok (1771.571 ms, 105/105 handshakes)
+2026-12-15T13:27:23Z [info] [rtt_0ms] p384_kyber768: long-run ok (1782.967 ms, 105/105 handshakes)
+2026-12-15T13:27:25Z [info] [rtt_0ms] p521_kyber1024: long-run ok (2126.985 ms, 105/105 handshakes)
+2026-12-15T13:27:27Z [info] [rtt_0ms] bikel1: long-run ok (1225.011 ms, 105/105 handshakes)
+2026-12-15T13:27:28Z [info] [rtt_0ms] bikel3: long-run ok (1606.978 ms, 105/105 handshakes)
+2026-12-15T13:27:30Z [info] [rtt_0ms] hqc256: long-run ok (1328.426 ms, 105/105 handshakes)
+2026-12-15T13:27:31Z [info] [rtt_0ms] p256_bikel1: long-run ok (1547.052 ms, 105/105 handshakes)
+2026-12-15T13:27:35Z [info] [rtt_0ms] p384_bikel3: long-run ok (3483.145 ms, 105/105 handshakes)
+2026-12-15T13:27:35Z [info] == RTT scenario rtt_50ms (netem_netns, configured 50 ms) ==
+2026-12-15T13:27:37Z [info] rtt_50ms: RTT actual mean=50.14 ms (min=50.099, max=50.214, configured=50 +/- 10.0 ms, within_tolerance=True)
+2026-12-15T13:27:37Z [info] [rtt_50ms] TLS x25519: warmup=3 handshakes=30 (per-group override)
+2026-12-15T13:27:41Z [info] [rtt_50ms] x25519: timing ok (33/33 handshakes, 4261.421 ms)
+2026-12-15T13:27:41Z [info] [rtt_50ms] TLS P-256: warmup=3 handshakes=30 (per-group override)
+2026-12-15T13:27:45Z [info] [rtt_50ms] P-256: timing ok (33/33 handshakes, 4199.198 ms)
+2026-12-15T13:27:45Z [info] [rtt_50ms] TLS bikel1: warmup=2 handshakes=15
+2026-12-15T13:27:48Z [info] [rtt_50ms] bikel1: timing ok (17/17 handshakes, 2458.281 ms)
+2026-12-15T13:27:48Z [info] [rtt_50ms] TLS p256_bikel1: warmup=2 handshakes=15
+2026-12-15T13:27:51Z [info] [rtt_50ms] p256_bikel1: timing ok (17/17 handshakes, 2640.945 ms)
+2026-12-15T13:27:51Z [info] [rtt_50ms] TLS x25519_bikel1: warmup=2 handshakes=15
+2026-12-15T13:27:53Z [info] [rtt_50ms] x25519_bikel1: timing ok (17/17 handshakes, 2837.487 ms)
+2026-12-15T13:27:53Z [info] [rtt_50ms] TLS bikel3: warmup=2 handshakes=15
+2026-12-15T13:27:56Z [info] [rtt_50ms] bikel3: timing ok (17/17 handshakes, 2494.599 ms)
+2026-12-15T13:27:56Z [info] [rtt_50ms] TLS p384_bikel3: warmup=2 handshakes=15
+2026-12-15T13:27:59Z [info] [rtt_50ms] p384_bikel3: timing ok (17/17 handshakes, 2681.517 ms)
+2026-12-15T13:27:59Z [info] [rtt_50ms] TLS hqc128: warmup=2 handshakes=15
+2026-12-15T13:28:02Z [info] [rtt_50ms] hqc128: timing ok (17/17 handshakes, 3513.263 ms)
+2026-12-15T13:28:02Z [info] [rtt_50ms] TLS p256_hqc128: warmup=2 handshakes=15
+2026-12-15T13:28:07Z [info] [rtt_50ms] p256_hqc128: timing ok (17/17 handshakes, 4885.517 ms)
+2026-12-15T13:28:07Z [info] [rtt_50ms] TLS x25519_hqc128: warmup=2 handshakes=15
+2026-12-15T13:28:11Z [info] [rtt_50ms] x25519_hqc128: timing ok (17/17 handshakes, 3429.708 ms)
+2026-12-15T13:28:11Z [info] [rtt_50ms] TLS hqc192: warmup=2 handshakes=15
+2026-12-15T13:28:14Z [info] [rtt_50ms] hqc192: timing ok (17/17 handshakes, 3599.773 ms)
+2026-12-15T13:28:14Z [info] [rtt_50ms] TLS p384_hqc192: warmup=2 handshakes=15
+2026-12-15T13:28:18Z [info] [rtt_50ms] p384_hqc192: timing ok (17/17 handshakes, 3638.086 ms)
+2026-12-15T13:28:18Z [info] [rtt_50ms] TLS x448_hqc192: warmup=2 handshakes=15
+2026-12-15T13:28:22Z [info] [rtt_50ms] x448_hqc192: timing ok (17/17 handshakes, 3530.271 ms)
+2026-12-15T13:28:22Z [info] [rtt_50ms] TLS hqc256: warmup=2 handshakes=15
+2026-12-15T13:28:25Z [info] [rtt_50ms] hqc256: timing ok (17/17 handshakes, 3505.554 ms)
+2026-12-15T13:28:25Z [info] [rtt_50ms] TLS p521_hqc256: warmup=2 handshakes=15
+2026-12-15T13:28:29Z [info] [rtt_50ms] p521_hqc256: timing ok (17/17 handshakes, 3770.317 ms)
+2026-12-15T13:28:29Z [info] [rtt_50ms] TLS kyber512: warmup=2 handshakes=15
+2026-12-15T13:28:32Z [info] [rtt_50ms] kyber512: timing ok (17/17 handshakes, 2881.999 ms)
+2026-12-15T13:28:32Z [info] [rtt_50ms] TLS p256_kyber512: warmup=2 handshakes=15
+2026-12-15T13:28:35Z [info] [rtt_50ms] p256_kyber512: timing ok (17/17 handshakes, 2892.466 ms)
+2026-12-15T13:28:35Z [info] [rtt_50ms] TLS x25519_kyber512: warmup=2 handshakes=15
+2026-12-15T13:28:37Z [info] [rtt_50ms] x25519_kyber512: timing ok (17/17 handshakes, 2698.298 ms)
+2026-12-15T13:28:37Z [info] [rtt_50ms] TLS kyber768: warmup=2 handshakes=15
+2026-12-15T13:28:42Z [info] [rtt_50ms] kyber768: timing ok (17/17 handshakes, 4085.898 ms)
+2026-12-15T13:28:42Z [info] [rtt_50ms] TLS p384_kyber768: warmup=2 handshakes=15
+2026-12-15T13:28:44Z [info] [rtt_50ms] p384_kyber768: timing ok (17/17 handshakes, 2641.435 ms)
+2026-12-15T13:28:44Z [info] [rtt_50ms] TLS x448_kyber768: warmup=2 handshakes=15
+2026-12-15T13:28:47Z [info] [rtt_50ms] x448_kyber768: timing ok (17/17 handshakes, 2539.255 ms)
+2026-12-15T13:28:47Z [info] [rtt_50ms] TLS kyber1024: warmup=2 handshakes=15
+2026-12-15T13:28:49Z [info] [rtt_50ms] kyber1024: timing ok (17/17 handshakes, 2603.036 ms)
+2026-12-15T13:28:49Z [info] [rtt_50ms] TLS p521_kyber1024: warmup=2 handshakes=15
+2026-12-15T13:28:52Z [info] [rtt_50ms] p521_kyber1024: timing ok (17/17 handshakes, 2725.182 ms)
+2026-12-15T13:28:52Z [info] [rtt_50ms] TLS kyber90s512: warmup=2 handshakes=15
+2026-12-15T13:28:55Z [info] [rtt_50ms] kyber90s512: timing ok (17/17 handshakes, 2615.175 ms)
+2026-12-15T13:28:55Z [info] [rtt_50ms] TLS p256_kyber90s512: warmup=2 handshakes=15
+2026-12-15T13:28:58Z [info] [rtt_50ms] p256_kyber90s512: timing ok (17/17 handshakes, 2646.107 ms)
+2026-12-15T13:28:58Z [info] [rtt_50ms] TLS x25519_kyber90s512: warmup=2 handshakes=15
+2026-12-15T13:29:00Z [info] [rtt_50ms] x25519_kyber90s512: timing ok (17/17 handshakes, 2535.082 ms)
+2026-12-15T13:29:00Z [info] [rtt_50ms] TLS kyber90s768: warmup=2 handshakes=15
+2026-12-15T13:29:03Z [info] [rtt_50ms] kyber90s768: timing ok (17/17 handshakes, 2414.239 ms)
+2026-12-15T13:29:03Z [info] [rtt_50ms] TLS p384_kyber90s768: warmup=2 handshakes=15
+2026-12-15T13:29:06Z [info] [rtt_50ms] p384_kyber90s768: timing ok (17/17 handshakes, 2887.756 ms)
+2026-12-15T13:29:06Z [info] [rtt_50ms] TLS x448_kyber90s768: warmup=2 handshakes=15
+2026-12-15T13:29:08Z [info] [rtt_50ms] x448_kyber90s768: timing ok (17/17 handshakes, 2762.223 ms)
+2026-12-15T13:29:08Z [info] [rtt_50ms] TLS kyber90s1024: warmup=2 handshakes=15
+2026-12-15T13:29:11Z [info] [rtt_50ms] kyber90s1024: timing ok (17/17 handshakes, 2611.68 ms)
+2026-12-15T13:29:11Z [info] [rtt_50ms] TLS p521_kyber90s1024: warmup=2 handshakes=15
+2026-12-15T13:29:15Z [info] [rtt_50ms] p521_kyber90s1024: timing ok (17/17 handshakes, 4236.226 ms)
+2026-12-15T13:29:15Z [info] [rtt_50ms] TLS ntru_hps2048509: warmup=2 handshakes=15
+2026-12-15T13:29:18Z [info] [rtt_50ms] ntru_hps2048509: timing ok (17/17 handshakes, 2651.015 ms)
+2026-12-15T13:29:18Z [info] [rtt_50ms] TLS p256_ntru_hps2048509: warmup=2 handshakes=15
+2026-12-15T13:29:20Z [info] [rtt_50ms] p256_ntru_hps2048509: timing ok (17/17 handshakes, 2479.635 ms)
+2026-12-15T13:29:20Z [info] [rtt_50ms] TLS x25519_ntru_hps2048509: warmup=2 handshakes=15
+2026-12-15T13:29:23Z [info] [rtt_50ms] x25519_ntru_hps2048509: timing ok (17/17 handshakes, 2483.487 ms)
+2026-12-15T13:29:23Z [info] [rtt_50ms] TLS ntru_hps2048677: warmup=2 handshakes=15
+2026-12-15T13:29:26Z [info] [rtt_50ms] ntru_hps2048677: timing ok (17/17 handshakes, 2701.705 ms)
+2026-12-15T13:29:26Z [info] [rtt_50ms] TLS p384_ntru_hps2048677: warmup=2 handshakes=15
+2026-12-15T13:29:29Z [info] [rtt_50ms] p384_ntru_hps2048677: timing ok (17/17 handshakes, 2802.394 ms)
+2026-12-15T13:29:29Z [info] [rtt_50ms] TLS x448_ntru_hps2048677: warmup=2 handshakes=15
+2026-12-15T13:29:31Z [info] [rtt_50ms] x448_ntru_hps2048677: timing ok (17/17 handshakes, 2786.781 ms)
+2026-12-15T13:29:31Z [info] [rtt_50ms] TLS ntru_hps4096821: warmup=2 handshakes=15
+2026-12-15T13:29:34Z [info] [rtt_50ms] ntru_hps4096821: timing ok (17/17 handshakes, 2507.029 ms)
+2026-12-15T13:29:34Z [info] [rtt_50ms] TLS p521_ntru_hps4096821: warmup=2 handshakes=15
+2026-12-15T13:29:37Z [info] [rtt_50ms] p521_ntru_hps4096821: timing ok (17/17 handshakes, 2818.939 ms)
+2026-12-15T13:29:37Z [info] [rtt_50ms] TLS ntru_hps40961229: warmup=2 handshakes=15
+2026-12-15T13:29:39Z [info] [rtt_50ms] ntru_hps40961229: timing ok (17/17 handshakes, 2633.881 ms)
+2026-12-15T13:29:39Z [info] [rtt_50ms] TLS p521_ntru_hps40961229: warmup=2 handshakes=15
+2026-12-15T13:29:42Z [info] [rtt_50ms] p521_ntru_hps40961229: timing ok (17/17 handshakes, 2780.894 ms)
+2026-12-15T13:29:42Z [info] [rtt_50ms] TLS ntru_hrss701: warmup=2 handshakes=15
+2026-12-15T13:29:45Z [info] [rtt_50ms] ntru_hrss701: timing ok (17/17 handshakes, 2730.627 ms)
+2026-12-15T13:29:45Z [info] [rtt_50ms] TLS p384_ntru_hrss701: warmup=2 handshakes=15
+2026-12-15T13:29:49Z [info] [rtt_50ms] p384_ntru_hrss701: timing ok (17/17 handshakes, 4192.672 ms)
+2026-12-15T13:29:49Z [info] [rtt_50ms] TLS x448_ntru_hrss701: warmup=2 handshakes=15
+2026-12-15T13:29:52Z [info] [rtt_50ms] x448_ntru_hrss701: timing ok (17/17 handshakes, 2384.914 ms)
+2026-12-15T13:29:52Z [info] [rtt_50ms] TLS ntru_hrss1373: warmup=2 handshakes=15
+2026-12-15T13:29:54Z [info] [rtt_50ms] ntru_hrss1373: timing ok (17/17 handshakes, 2529.417 ms)
+2026-12-15T13:29:54Z [info] [rtt_50ms] TLS p521_ntru_hrss1373: warmup=2 handshakes=15
+2026-12-15T13:29:57Z [info] [rtt_50ms] p521_ntru_hrss1373: timing ok (17/17 handshakes, 2850.501 ms)
+2026-12-15T13:29:57Z [info] [rtt_50ms] TLS ntrulpr653: warmup=2 handshakes=15
+2026-12-15T13:30:00Z [info] [rtt_50ms] ntrulpr653: timing ok (17/17 handshakes, 2728.42 ms)
+2026-12-15T13:30:00Z [info] [rtt_50ms] TLS p256_ntrulpr653: warmup=2 handshakes=15
+2026-12-15T13:30:03Z [info] [rtt_50ms] p256_ntrulpr653: timing ok (17/17 handshakes, 2634.278 ms)
+2026-12-15T13:30:03Z [info] [rtt_50ms] TLS x25519_ntrulpr653: warmup=2 handshakes=15
+2026-12-15T13:30:05Z [info] [rtt_50ms] x25519_ntrulpr653: timing ok (17/17 handshakes, 2363.493 ms)
+2026-12-15T13:30:05Z [info] [rtt_50ms] TLS ntrulpr761: warmup=2 handshakes=15
+2026-12-15T13:30:08Z [info] [rtt_50ms] ntrulpr761: timing ok (17/17 handshakes, 2625.894 ms)
+2026-12-15T13:30:08Z [info] [rtt_50ms] TLS p256_ntrulpr761: warmup=2 handshakes=15
+2026-12-15T13:30:10Z [info] [rtt_50ms] p256_ntrulpr761: timing ok (17/17 handshakes, 2783.464 ms)
+2026-12-15T13:30:11Z [info] [rtt_50ms] TLS x25519_ntrulpr761: warmup=2 handshakes=15
+2026-12-15T13:30:13Z [info] [rtt_50ms] x25519_ntrulpr761: timing ok (17/17 handshakes, 2580.587 ms)
+2026-12-15T13:30:13Z [info] [rtt_50ms] TLS ntrulpr857: warmup=2 handshakes=15
+2026-12-15T13:30:16Z [info] [rtt_50ms] ntrulpr857: timing ok (17/17 handshakes, 2775.356 ms)
+2026-12-15T13:30:16Z [info] [rtt_50ms] TLS p384_ntrulpr857: warmup=2 handshakes=15
+2026-12-15T13:30:19Z [info] [rtt_50ms] p384_ntrulpr857: timing ok (17/17 handshakes, 2596.74 ms)
+2026-12-15T13:30:19Z [info] [rtt_50ms] TLS x448_ntrulpr857: warmup=2 handshakes=15
+2026-12-15T13:30:23Z [info] [rtt_50ms] x448_ntrulpr857: timing ok (17/17 handshakes, 4043.823 ms)
+2026-12-15T13:30:23Z [info] [rtt_50ms] TLS ntrulpr1277: warmup=2 handshakes=15
+2026-12-15T13:30:25Z [info] [rtt_50ms] ntrulpr1277: timing ok (17/17 handshakes, 2604.383 ms)
+2026-12-15T13:30:25Z [info] [rtt_50ms] TLS p521_ntrulpr1277: warmup=2 handshakes=15
+2026-12-15T13:30:28Z [info] [rtt_50ms] p521_ntrulpr1277: timing ok (17/17 handshakes, 2917.985 ms)
+2026-12-15T13:30:28Z [info] [rtt_50ms] TLS sntrup653: warmup=2 handshakes=15
+2026-12-15T13:30:31Z [info] [rtt_50ms] sntrup653: timing ok (17/17 handshakes, 2942.723 ms)
+2026-12-15T13:30:31Z [info] [rtt_50ms] TLS p256_sntrup653: warmup=2 handshakes=15
+2026-12-15T13:30:34Z [info] [rtt_50ms] p256_sntrup653: timing ok (17/17 handshakes, 2843.159 ms)
+2026-12-15T13:30:34Z [info] [rtt_50ms] TLS x25519_sntrup653: warmup=2 handshakes=15
+2026-12-15T13:30:37Z [info] [rtt_50ms] x25519_sntrup653: timing ok (17/17 handshakes, 2901.386 ms)
+2026-12-15T13:30:37Z [info] [rtt_50ms] TLS sntrup761: warmup=2 handshakes=15
+2026-12-15T13:30:40Z [info] [rtt_50ms] sntrup761: timing ok (17/17 handshakes, 2912.741 ms)
+2026-12-15T13:30:40Z [info] [rtt_50ms] TLS p256_sntrup761: warmup=2 handshakes=15
+2026-12-15T13:30:43Z [info] [rtt_50ms] p256_sntrup761: timing ok (17/17 handshakes, 2829.584 ms)
+2026-12-15T13:30:43Z [info] [rtt_50ms] TLS x25519_sntrup761: warmup=2 handshakes=15
+2026-12-15T13:30:46Z [info] [rtt_50ms] x25519_sntrup761: timing ok (17/17 handshakes, 2816.319 ms)
+2026-12-15T13:30:46Z [info] [rtt_50ms] TLS sntrup857: warmup=2 handshakes=15
+2026-12-15T13:30:49Z [info] [rtt_50ms] sntrup857: timing ok (17/17 handshakes, 2750.243 ms)
+2026-12-15T13:30:49Z [info] [rtt_50ms] TLS p384_sntrup857: warmup=2 handshakes=15
+2026-12-15T13:30:51Z [info] [rtt_50ms] p384_sntrup857: timing ok (17/17 handshakes, 2654.078 ms)
+2026-12-15T13:30:51Z [info] [rtt_50ms] TLS x448_sntrup857: warmup=2 handshakes=15
+2026-12-15T13:30:54Z [info] [rtt_50ms] x448_sntrup857: timing ok (17/17 handshakes, 2732.893 ms)
+2026-12-15T13:30:54Z [info] [rtt_50ms] TLS sntrup1277: warmup=2 handshakes=15
+2026-12-15T13:30:58Z [info] [rtt_50ms] sntrup1277: timing ok (17/17 handshakes, 4057.744 ms)
+2026-12-15T13:30:58Z [info] [rtt_50ms] TLS p521_sntrup1277: warmup=2 handshakes=15
+2026-12-15T13:31:01Z [info] [rtt_50ms] p521_sntrup1277: timing ok (17/17 handshakes, 2895.008 ms)
+2026-12-15T13:31:01Z [info] [rtt_50ms] TLS lightsaber: warmup=2 handshakes=15
+2026-12-15T13:31:04Z [info] [rtt_50ms] lightsaber: timing ok (17/17 handshakes, 2646.491 ms)
+2026-12-15T13:31:04Z [info] [rtt_50ms] TLS p256_lightsaber: warmup=2 handshakes=15
+2026-12-15T13:31:07Z [info] [rtt_50ms] p256_lightsaber: timing ok (17/17 handshakes, 2651.486 ms)
+2026-12-15T13:31:07Z [info] [rtt_50ms] TLS x25519_lightsaber: warmup=2 handshakes=15
+2026-12-15T13:31:09Z [info] [rtt_50ms] x25519_lightsaber: timing ok (17/17 handshakes, 2666.818 ms)
+2026-12-15T13:31:09Z [info] [rtt_50ms] TLS saber: warmup=2 handshakes=15
+2026-12-15T13:31:12Z [info] [rtt_50ms] saber: timing ok (17/17 handshakes, 2857.608 ms)
+2026-12-15T13:31:12Z [info] [rtt_50ms] TLS p384_saber: warmup=2 handshakes=15
+2026-12-15T13:31:15Z [info] [rtt_50ms] p384_saber: timing ok (17/17 handshakes, 2912.269 ms)
+2026-12-15T13:31:15Z [info] [rtt_50ms] TLS x448_saber: warmup=2 handshakes=15
+2026-12-15T13:31:18Z [info] [rtt_50ms] x448_saber: timing ok (17/17 handshakes, 2907.497 ms)
+2026-12-15T13:31:18Z [info] [rtt_50ms] TLS firesaber: warmup=2 handshakes=15
+2026-12-15T13:31:21Z [info] [rtt_50ms] firesaber: timing ok (17/17 handshakes, 3004.365 ms)
+2026-12-15T13:31:21Z [info] [rtt_50ms] TLS p521_firesaber: warmup=2 handshakes=15
+2026-12-15T13:31:24Z [info] [rtt_50ms] p521_firesaber: timing ok (17/17 handshakes, 3113.312 ms)
+2026-12-15T13:31:24Z [info] [rtt_50ms] TLS frodo640aes: warmup=2 handshakes=15
+2026-12-15T13:31:28Z [info] [rtt_50ms] frodo640aes: timing ok (17/17 handshakes, 3906.583 ms)
+2026-12-15T13:31:28Z [info] [rtt_50ms] TLS p256_frodo640aes: warmup=2 handshakes=15
+2026-12-15T13:31:34Z [info] [rtt_50ms] p256_frodo640aes: timing ok (17/17 handshakes, 5427.796 ms)
+2026-12-15T13:31:34Z [info] [rtt_50ms] TLS x25519_frodo640aes: warmup=2 handshakes=15
+2026-12-15T13:31:38Z [info] [rtt_50ms] x25519_frodo640aes: timing ok (17/17 handshakes, 3829.627 ms)
+2026-12-15T13:31:38Z [info] [rtt_50ms] TLS frodo640shake: warmup=2 handshakes=15
+2026-12-15T13:31:42Z [info] [rtt_50ms] frodo640shake: timing ok (17/17 handshakes, 3823.816 ms)
+2026-12-15T13:31:42Z [info] [rtt_50ms] TLS p256_frodo640shake: warmup=2 handshakes=15
+2026-12-15T13:31:45Z [info] [rtt_50ms] p256_frodo640shake: timing ok (17/17 handshakes, 3789.305 ms)
+2026-12-15T13:31:45Z [info] [rtt_50ms] TLS x25519_frodo640shake: warmup=2 handshakes=15
+2026-12-15T13:31:49Z [info] [rtt_50ms] x25519_frodo640shake: timing ok (17/17 handshakes, 3820.396 ms)
+2026-12-15T13:31:49Z [info] [rtt_50ms] TLS frodo976aes: warmup=2 handshakes=15
+2026-12-15T13:31:54Z [info] [rtt_50ms] frodo976aes: timing ok (17/17 handshakes, 4873.743 ms)
+2026-12-15T13:31:54Z [info] [rtt_50ms] TLS p384_frodo976aes: warmup=2 handshakes=15
+2026-12-15T13:31:59Z [info] [rtt_50ms] p384_frodo976aes: timing ok (17/17 handshakes, 4915.253 ms)
+2026-12-15T13:31:59Z [info] [rtt_50ms] TLS x448_frodo976aes: warmup=2 handshakes=15
+2026-12-15T13:32:05Z [info] [rtt_50ms] x448_frodo976aes: timing ok (17/17 handshakes, 6127.192 ms)
+2026-12-15T13:32:05Z [info] [rtt_50ms] TLS frodo976shake: warmup=2 handshakes=15
+2026-12-15T13:32:10Z [info] [rtt_50ms] frodo976shake: timing ok (17/17 handshakes, 4830.444 ms)
+2026-12-15T13:32:10Z [info] [rtt_50ms] TLS p384_frodo976shake: warmup=2 handshakes=15
+2026-12-15T13:32:15Z [info] [rtt_50ms] p384_frodo976shake: timing ok (17/17 handshakes, 4864.008 ms)
+2026-12-15T13:32:15Z [info] [rtt_50ms] TLS x448_frodo976shake: warmup=2 handshakes=15
+2026-12-15T13:32:20Z [info] [rtt_50ms] x448_frodo976shake: timing ok (17/17 handshakes, 4879.543 ms)
+2026-12-15T13:32:20Z [info] [rtt_50ms] TLS frodo1344aes: warmup=2 handshakes=15
+2026-12-15T13:32:25Z [info] [rtt_50ms] frodo1344aes: timing ok (17/17 handshakes, 4718.37 ms)
+2026-12-15T13:32:25Z [info] [rtt_50ms] TLS p521_frodo1344aes: warmup=2 handshakes=15
+2026-12-15T13:32:30Z [info] [rtt_50ms] p521_frodo1344aes: timing ok (17/17 handshakes, 4868.814 ms)
+2026-12-15T13:32:30Z [info] [rtt_50ms] TLS frodo1344shake: warmup=2 handshakes=15
+2026-12-15T13:32:35Z [info] [rtt_50ms] frodo1344shake: timing ok (17/17 handshakes, 4940.086 ms)
+2026-12-15T13:32:35Z [info] [rtt_50ms] TLS p521_frodo1344shake: warmup=2 handshakes=15
+2026-12-15T13:32:41Z [info] [rtt_50ms] p521_frodo1344shake: timing ok (17/17 handshakes, 6298.207 ms)
+2026-12-15T13:32:41Z [info] rtt_50ms: netem teardown ok
+2026-12-15T13:37:38Z [info] aggregation/report generation complete
+2026-12-15T13:39:44Z [info] matrix run finished: exit 0

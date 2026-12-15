@@ -1,0 +1,22 @@
+# started_utc=2026-12-15T13:28:55Z
+# cwd=/mnt/d/肥鱼工作区/pq-kem-tls-bench
+$ ip netns exec pqb-cli taskset -c 2 /mnt/d/肥鱼工作区/pq-kem-tls-bench/build/bench/bin/tls_bench client --cert /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/certs/cert.pem --host 10.200.0.1 --port 44915 --handshakes 15 --warmup 2 --timeout-ms 5000 --jsonl /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_kyber90s512/timing.client.jsonl --process-json /mnt/d/肥鱼工作区/pq-kem-tls-bench/results/20261215T132036Z-wsl2-validation/raw/tls/rtt_50ms/p256_kyber90s512/timing.client.process.json --group p256_kyber90s512 --algorithm Kyber512-90s --family lattice --category hybrid --classical-component P-256 --run-id 20261215T132036Z-wsl2-validation --profile oqs-3.2.0-alpha2__oqsprov-0.4.0 --environment-class wsl2 --tool-version 1.0.0 --scenario rtt_50ms --provider-path /opt/pqbench/oqs-provider-0.4.0/lib --allow-subnet 10.200.0.0/24 --rss-trace
+tls_bench client: group=p256_kyber90s512 host=10.200.0.1 port=44915 handshakes=15 warmup=2 timeout_ms=5000 memory_probe=0 bytes_scope=wire openssl=OpenSSL 3.2.0-alpha2 28 Sep 2023
+tls_bench client: conn=0 ok tcp=52.758ms dur=56.010ms cpu=2.043ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50107
+tls_bench client: conn=1 ok tcp=52.755ms dur=54.437ms cpu=1.068ms wire_in=1679 wire_out=1060 ch=991/msg=2607 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50144
+tls_bench client: conn=2 ok tcp=53.115ms dur=54.303ms cpu=1.010ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50366
+tls_bench client: conn=3 ok tcp=52.859ms dur=54.389ms cpu=1.238ms wire_in=1677 wire_out=1060 ch=991/msg=2605 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50079
+tls_bench client: conn=4 ok tcp=52.627ms dur=54.313ms cpu=1.087ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50052
+tls_bench client: conn=5 ok tcp=52.671ms dur=54.401ms cpu=1.062ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50086
+tls_bench client: conn=6 ok tcp=52.673ms dur=54.988ms cpu=1.077ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50087
+tls_bench client: conn=7 ok tcp=52.701ms dur=54.374ms cpu=1.040ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50084
+tls_bench client: conn=8 ok tcp=53.017ms dur=54.459ms cpu=1.110ms wire_in=1677 wire_out=1060 ch=991/msg=2605 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50326
+tls_bench client: conn=9 ok tcp=52.380ms dur=54.234ms cpu=1.192ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50070
+tls_bench client: conn=10 ok tcp=52.413ms dur=54.087ms cpu=1.078ms wire_in=1677 wire_out=1060 ch=991/msg=2605 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50082
+tls_bench client: conn=11 ok tcp=52.413ms dur=54.341ms cpu=1.047ms wire_in=1677 wire_out=1060 ch=991/msg=2605 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50075
+tls_bench client: conn=12 ok tcp=52.454ms dur=54.273ms cpu=1.154ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50095
+tls_bench client: conn=13 ok tcp=52.430ms dur=54.267ms cpu=1.167ms wire_in=1678 wire_out=1060 ch=991/msg=2606 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50110
+tls_bench client: conn=14 ok tcp=52.429ms dur=54.164ms cpu=1.056ms wire_in=1677 wire_out=1060 ch=991/msg=2605 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50084
+tls_bench client: conn=15 ok tcp=52.454ms dur=54.083ms cpu=1.035ms wire_in=1679 wire_out=1060 ch=991/msg=2607 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50117
+tls_bench client: conn=16 ok tcp=52.384ms dur=53.993ms cpu=1.045ms wire_in=1679 wire_out=1060 ch=991/msg=2607 key_shares=1/1 group=p256_kyber90s512 segs=4/5 rtt_us=50067
+tls_bench client: OK 17/17 connections (group=p256_kyber90s512)
