@@ -1,0 +1,117 @@
+# Toolchain profiles for the PQ KEM TLS benchmark platform.
+#
+# A profile pins every source version and installation path. Each profile is
+# built independently, records its own versions in results/<run-id>/metadata.json,
+# and measures its own X25519 baseline. Absolute timings from different profiles
+# or different data classes (formal vs development-validation) must never be
+# merged; only within-profile slowdown ratios are comparable across profiles.
+#
+# The default profile below is the ONLY profile pinned by this repository.
+# Additional profiles can be added with their own versions/prefixes; see
+# docs/BUILD.md ("Multiple profiles"). Do not silently upgrade a profile.
+
+schema_version: "1.0"
+
+default_profile: oqs-3.2.0-alpha2__oqsprov-0.4.0
+
+profiles:
+  oqs-3.2.0-alpha2__oqsprov-0.4.0:
+    label: "OpenSSL 3.2.0-alpha2 + oqs-provider 0.4.0 + liboqs 0.7.2 (Kyber round 3)"
+    status: verified
+    description: >-
+      Pinned legacy/pre-release toolchain required by the task: OpenSSL
+      3.2.0-alpha2 (September 2023), oqs-provider 0.4.0 (August 2022), and
+      liboqs 0.7.2 (the version declared compatible by the oqs-provider 0.4.0
+      release notes). Algorithms are the liboqs 0.7.2 names: Kyber (round 3),
+      not FIPS-203 ML-KEM.
+    toolchain_prefix: /opt/pqbench
+    openssl:
+      name: OpenSSL
+      version: "3.2.0-alpha2"
+      tag: openssl-3.2.0-alpha2
+      commit: 1e6b4baf546f46211e4f5c389c961d9878bbd198
+      source_url: https://github.com/openssl/openssl.git
+      archive_url: https://github.com/openssl/openssl/archive/refs/tags/openssl-3.2.0-alpha2.tar.gz
+      archive_sha256: acc5b9bf577a989543301a584df9d1c235004157bc90b5e69b4d74b4dbee0411
+      prefix: /opt/pqbench/openssl-3.2.0-alpha2
+      lib_dir: /opt/pqbench/openssl-3.2.0-alpha2/lib64
+      bin_dir: /opt/pqbench/openssl-3.2.0-alpha2/bin
+      modules_dir: /opt/pqbench/openssl-3.2.0-alpha2/lib64/ossl-modules
+      configure: >-
+        ./Configure linux-x86_64 --prefix=/opt/pqbench/openssl-3.2.0-alpha2
+        --openssldir=/opt/pqbench/openssl-3.2.0-alpha2/ssl shared no-docs no-tests
+        -Wl,-rpath,/opt/pqbench/openssl-3.2.0-alpha2/lib64
+      release_date: "2023-09-28"
+      notes: >-
+        Pre-release alpha. Note: the configured rpath originally pointed at
+        lib/ while OpenSSL installed shared libraries into lib64/; runtime
+        scripts therefore always set LD_LIBRARY_PATH to lib64/.
+    liboqs:
+      name: liboqs
+      version: "0.7.2"
+      tag: "0.7.2"
+      commit: ea44f391fd8f43dad6d42026e5c631f82e561a5a
+      source_url: https://github.com/open-quantum-safe/liboqs.git
+      archive_url: https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.7.2.tar.gz
+      archive_sha256: 8432209a3dc7d96af03460fc161676c89e14fca5aaa588a272eb43992b53de76
+      prefix: /opt/pqbench/liboqs-0.7.2
+      lib_dir: /opt/pqbench/liboqs-0.7.2/lib
+      release_date: "2023-03"
+      build_options:
+        CMAKE_BUILD_TYPE: Release
+        BUILD_SHARED_LIBS: "ON"
+        OQS_USE_OPENSSL: "ON"
+        OQS_DIST_BUILD: "OFF"
+        OQS_OPT_TARGET: auto
+        OQS_BUILD_ONLY_LIB: "ON"
+      notes: >-
+        Compatible version stated by the oqs-provider 0.4.0 release notes.
+        Built against the pinned OpenSSL 3.2.0-alpha2 (not system OpenSSL).
+    oqs_provider:
+      name: oqs-provider
+      version: "0.4.0"
+      tag: "0.4.0"
+      commit: 3f3d8a8cf331c73a26fe93a598273997cb54eb4f
+      source_url: https://github.com/open-quantum-safe/oqs-provider.git
+      archive_url: https://github.com/open-quantum-safe/oqs-provider/archive/refs/tags/0.4.0.tar.gz
+      archive_sha256: ffe0510fd5b41395cbaa80765b6fb06fb87e11fa7339cd65543c39b96292e883
+      prefix: /opt/pqbench/oqs-provider-0.4.0
+      lib_dir: /opt/pqbench/oqs-provider-0.4.0/lib
+      module: oqsprovider
+      release_date: "2022-08-22"
+      notes: >-
+        Release notes state it was tested with liboqs 0.7.2. OpenSSL 3.2.0-alpha2
+        provides the provider TLS-GROUP capability used by oqs-provider 0.4.0.
+        Provider/module version is recorded from the pinned build; the provider
+        does not expose a runtime version query in this release.
+    providers:
+      required: [default, oqsprovider]
+      module_path: /opt/pqbench/oqs-provider-0.4.0/lib
+      notes: >-
+        oqsprovider must be explicitly loaded alongside the default provider.
+        The default provider supplies classic primitives (X25519, P-256/P-384/
+        P-521, ECDSA and TLS record protection) that oqs-provider relies on.
+    implementation_map:
+      baseline:
+        provider: default
+        implementation: "OpenSSL 3.2.0-alpha2 native"
+      pure_pq:
+        provider: oqsprovider
+        implementation: "liboqs 0.7.2 via oqs-provider 0.4.0"
+      hybrid:
+        provider: oqsprovider
+        implementation: "liboqs 0.7.2 KEM + OpenSSL 3.2.0-alpha2 classic ECDH via oqs-provider 0.4.0"
+
+  # Template for a second, independent profile. It is intentionally disabled
+  # and unbuilt; do not enable it without building and validating it first.
+  # All fields mirror the default profile. Each profile gets its own prefix
+  # (e.g. /opt/pqbench/oqs-3.2.0__0.5.0) and its own baseline run.
+  example-second-profile:
+    label: "EXAMPLE ONLY - unbuilt second profile template"
+    status: template
+    enabled: false
+    toolchain_prefix: /opt/pqbench/example-second-profile
+    notes: >-
+      Copy this entry, pin real versions/commits/checksums, build it with
+      scripts/build_toolchain.sh --profile <name>, then validate it. Never
+      reuse the default profile's binaries or baseline for this profile.
