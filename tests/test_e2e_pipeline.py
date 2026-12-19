@@ -129,6 +129,9 @@ class E2ERunArtifacts(_E2EBase):
             self.assertEqual(self.summary.get("environment_class"), "wsl2",
                              "WSL2 run must be recorded as environment_class=wsl2")
         self.assertEqual(self.summary["tls"]["baseline_group"], "x25519")
+        self.assertIs(self.summary["tls"]["tcp_nodelay"], False)
+        self.assertIn("`TCP_NODELAY` on both TLS peers is **off**",
+                      (self.run_dir / "report.md").read_text(encoding="utf-8"))
         self.assertEqual(self.summary["stats"]["quantile_method"], "linear_r7")
 
     def test_run_directory_layout(self):
@@ -167,6 +170,12 @@ class E2ERunArtifacts(_E2EBase):
         self.assertIn("files", manifest)
         entries = {e["path"]: e for e in manifest["files"] if isinstance(e, dict) and "path" in e}
         self.assertGreater(len(entries), 20)
+        # Include the final log write as well as summaries and raw measurements.
+        self.assertIn("logs/run.log", entries)
+        for rel, entry in entries.items():
+            path = self.run_dir / rel
+            self.assertEqual(entry["size_bytes"], path.stat().st_size, rel)
+            self.assertEqual(entry["sha256"], _sha256(path), rel)
         # Every raw file must be listed in the manifest with a matching hash.
         raw_files = sorted(str(p.relative_to(self.run_dir)).replace("\\", "/")
                            for p in (self.run_dir / "raw").rglob("*") if p.is_file())
@@ -187,6 +196,7 @@ class E2ERunArtifacts(_E2EBase):
 
     def test_metadata_environment_toolchain_and_config_snapshots(self):
         meta = self.metadata
+        self.assertEqual(meta["run_exit_code"], self.proc.returncode)
         self.assertEqual(meta.get("profile"), support.DEFAULT_PROFILE)
         self.assertEqual(meta.get("data_class"), "development-validation")
         self.assertIs(meta.get("formal_data"), False)
@@ -680,6 +690,8 @@ class E2ERecomputation(_E2EBase):
         raw_after = {str(p.relative_to(copy_dir)): _sha256(p)
                      for p in (copy_dir / "raw").rglob("*") if p.is_file()}
         self.assertEqual(raw_before, raw_after, "analyze must not modify raw data")
+        self.assertEqual(support.read_json_strict(copy_dir / "metadata.json")["run_exit_code"],
+                         self.proc.returncode)
         regen = support.read_json_strict(copy_dir / "summary.json")
         self.assertEqual(regen.get("data_class"), "development-validation")
         self.assertIs(regen.get("formal_data"), False)

@@ -16,6 +16,18 @@ handshake bytes, TCP statistics, process RSS, heap-accounted allocations,
 long-run RSS growth, measured RTT and explicit failure modes. Raw samples are
 retained, and every summary/CSV/report/figure can be recomputed from them.
 
+For fresh runs, rebuild the benchmark binaries with `bash scripts/build_bench.sh`.
+The optional `tls.tcp_nodelay` setting applies to both peers and defaults to
+`false`. See [the paired experiment](docs/METHODOLOGY.md#45-tcp-statistics-and-extra-rtts).
+Before re-analysis, run `python3 scripts/verify_run.py results/<run-id>`
+on a complete matrix. It now checks manifest digests, absolute sample counts
+and medians, paired endpoints, memory probes and measured-RTT classifications.
+New runs retain the original exit code in `metadata.json` across re-analysis.
+The verifier rejects failed commands, including missing mandatory RTT scenarios
+and failed `--strict` runs. Optional RTT skips remain visible as warnings. The original
+verification counts below describe the delivered version. Regenerating a
+report refreshes the manifest, so preserve the original run separately.
+
 > **Security warning — research/benchmark use only.**
 > The pinned stack contains a **pre-release OpenSSL alpha** (3.2.0-alpha2),
 > a 2022 provider (oqs-provider 0.4.0) and 2023 liboqs with **round-3 Kyber**
@@ -42,7 +54,7 @@ retained, and every summary/CSV/report/figure can be recomputed from them.
 | Pinned toolchain build (OpenSSL 3.2.0-alpha2 + liboqs 0.7.2 + oqs-provider 0.4.0) | **Verified in WSL2 Ubuntu 24.04** — `scripts/build_toolchain.sh --check` passes; provider loads; 44 liboqs KEMs, 91 provider EVP KEMs, 90 TLS groups; all 90 provider groups passed real TLS 1.3 smoke handshakes. Evidence: [`results/m1-toolchain/`](results/m1-toolchain/), [`docs/M1_BUILD_REPORT.md`](docs/M1_BUILD_REPORT.md), [`VERSIONS.lock`](VERSIONS.lock). |
 | C harnesses (`kem_bench`, `tls_bench`, `libmemcount.so`) | **Verified** — built with CMake/Ninja against pinned OpenSSL/liboqs; `scripts/build_bench.sh --check` confirms both binaries resolve only pinned libraries. KEM and TLS schema smoke runs succeeded (see [`docs/SCHEMA.md`](docs/SCHEMA.md)). |
 | Orchestration pipeline, discovery, analysis, report, figures | **Implemented**; see the delivered run below for actual output. |
-| **Validation benchmark run** — `20261215T132036Z-wsl2-validation` (all 44 KEMs, all 92 TLS groups at 0 ms + 50 ms RTT, heap probes, long-run RSS) | **Performed in WSL2** → `data_class: "development-validation"`, `formal_data: false`; exit 0. 44/44 KEM `ok`; 92/92 TLS `ok` at `rtt_0ms`; 68 `ok` + 24 `large_message` (extra RTT) at `rtt_50ms`; 0 failures/warnings; measured RTT 0.027 ms / 50.140 ms. Results: [`docs/RESULTS.md`](docs/RESULTS.md), [`results/20261215T132036Z-wsl2-validation/report.md`](results/20261215T132036Z-wsl2-validation/report.md), [`summary.json`](results/20261215T132036Z-wsl2-validation/summary.json), [`figures/`](results/20261215T132036Z-wsl2-validation/figures/). An **analysis-only** extra-RTT policy (`analysis.extra_rtt`) was added post-run (raw untouched; provenance in `config.snapshot/ANALYSIS_POLICY_NOTE.md` and `metadata.json`). |
+| **Validation benchmark run** — `20261215T132036Z-wsl2-validation` (all 44 KEMs, all 92 TLS groups at 0 ms + 50 ms RTT, heap probes, long-run RSS) | **Performed in WSL2** → `data_class: "development-validation"`, `formal_data: false`; exit 0. 44/44 KEM `ok`; 92/92 TLS `ok` at `rtt_0ms`; 68 `ok` + 24 `large_message` (duration threshold) at `rtt_50ms`; 0 failures/warnings; measured RTT 0.027 ms / 50.140 ms. Results: [`docs/RESULTS.md`](docs/RESULTS.md), [`results/20261215T132036Z-wsl2-validation/report.md`](results/20261215T132036Z-wsl2-validation/report.md), [`summary.json`](results/20261215T132036Z-wsl2-validation/summary.json), [`figures/`](results/20261215T132036Z-wsl2-validation/figures/). An **analysis-only** extra-RTT policy (`analysis.extra_rtt`) was added post-run (raw untouched; provenance in `config.snapshot/ANALYSIS_POLICY_NOTE.md` and `metadata.json`). |
 | Independent run verifier (`scripts/verify_run.py`) | **PASS** on the delivered run — 931 checks, 0 errors, 0 warnings on the final re-aggregated artifacts (recomputes R7 medians and slowdowns from raw JSONL independently). |
 | **Formal run** (bare-metal/standalone-VM Linux x86_64) | **Not performed.** No formal timing data is claimed. The pipeline, pinned build and Dockerfile/bootstraps are supplied so it can be collected on eligible hardware. |
 | Docker image (`docker/Dockerfile`) | **Supplied / not executed** — Docker was not available on the development host. Treat as unverified until built once. |
@@ -292,9 +304,9 @@ python3 scripts/verify_run.py results/<run-id>
   raw log). Never assume 0 or 50 ms.
 - **Extra RTT / `large_message`:** at a scenario with non-trivial measured RTT
   (≥ 5 ms; i.e. `rtt_50ms`), `observed_rtts = median(client handshake) /
-  measured mean RTT`. If `observed_rtts > 1.5`, the handshake completed but
-  needed extra RTT(s): the group/scenario is classified **`large_message`**
-  (transport extra RTT), observed timings/bytes/segments are retained, and
+  measured mean RTT`. If `observed_rtts > 1.5`, a completed handshake
+  triggers the **`large_message`** timing heuristic. The ratio alone cannot
+  determine the cause. Observed timings/bytes/segments are retained, and
   **no finite `S_*` ratios are computed for that scenario**. It is not HRR
   (`hrr`/`extra_rtts` are 0 everywhere) and not a handshake failure. `rtt_0ms`
   (actual RTT 0.027 ms) is unaffected by this rule. See
@@ -333,7 +345,7 @@ extras. A slowdown row is:
   at `rtt_0ms` only; `S_mem_peak_rss` is still reported);
 - `not_computed` — a core ratio is missing/invalid (note lists it);
 - `failed` — the group/scenario failed (all `S_*` null);
-- `large_message` / no finite `S_*` — the scenario needed extra RTT
+- `large_message` / no finite `S_*` — the scenario exceeded the timing threshold
   (`observed_rtts > 1.5` at measured RTT ≥ 5 ms); observed values stay in
   summary/report, but the row has no finite ratios.
 
@@ -414,8 +426,8 @@ for full tables and interpretation):
   X25519 (see [`docs/RESULTS.md`](docs/RESULTS.md) §4).
 - **TLS at `rtt_50ms`**: the 50 ms round trip dominates small handshakes —
   68 `ok` groups have `S_time` **0.983–1.246** (median 1.022; e.g. `kyber768`
-  1.001, `p521_kyber1024` 1.157). The 24 HQC/Frodo(+hybrid) groups needed
-  extra RTTs (`observed_rtts` **2.06–3.49**; medians 103.3–174.9 ms;
+  1.001, `p521_kyber1024` 1.157). The 24 HQC/Frodo(+hybrid) groups crossed
+  the threshold (`observed_rtts` **2.06–3.49**; medians 103.3–174.9 ms;
   handshakes 7.7–44.5 KB) and are classified **`large_message`** with **no
   finite `S_*`** at `rtt_50ms`; they are valid handshakes, not failures, and
   their `rtt_0ms` slowdowns remain valid. Rule:

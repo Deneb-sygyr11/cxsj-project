@@ -228,7 +228,7 @@ def _write_and_analyze(
     make_figures: bool = True,
     analyze: bool = True,
 ) -> dict:
-    """Write metadata + manifest, run aggregation, refresh manifest."""
+    """Write metadata and a preliminary manifest, then run aggregation."""
     run_dir = Path(run_dir)
     write_metadata(run_dir, metadata)
     build_manifest(
@@ -291,7 +291,17 @@ def _write_and_analyze(
                 pass
             metadata.setdefault("warnings", []).append(msg)
             write_metadata(run_dir, metadata)
-    # refresh manifest so summary/report/figures are included
+    return result
+
+
+def _finish_run(ctx, logger, run_dir, metadata, analysis, command, exit_code):
+    """Seal the manifest only after the last write to logs/run.log."""
+    # Re-analysis refreshes the manifest. Keep the original command result
+    # with the measurements so regenerating a report cannot erase a failure.
+    metadata["run_exit_code"] = int(exit_code)
+    write_metadata(run_dir, metadata)
+    logger.info(f"{command} run finished: exit {exit_code}")
+    logger.close()
     build_manifest(
         ctx,
         run_dir,
@@ -300,10 +310,9 @@ def _write_and_analyze(
             "data_class": metadata.get("data_class"),
             "formal_data": metadata.get("formal_data"),
             "environment_class": metadata.get("environment_class"),
-            "analysis_error": result["analysis_error"],
+            "analysis_error": analysis["analysis_error"],
         },
     )
-    return result
 
 
 def _emit_json_or_text(args, payload: dict, text: str) -> None:
@@ -955,7 +964,7 @@ def cmd_kem(ctx: ConfigContext, logger, args, argv: list[str]) -> int:
         exit_code = int(ExitCode.BASELINE)
     elif target_failures or kem_result["memory"].get("failed"):
         exit_code = int(ExitCode.TARGET)
-    logger.info(f"KEM run finished: exit {exit_code}")
+    _finish_run(ctx, logger, run_dir, metadata, analysis, "KEM", exit_code)
     summary_text = _render_kem_summary(kem_result, run_dir, exit_code)
     payload = {
         "command": "kem",
@@ -1119,7 +1128,7 @@ def cmd_tls(ctx: ConfigContext, logger, args, argv: list[str]) -> int:
     metadata["memory"] = {**tls_result["memory"], "kem": {"enabled": False, "ran": [], "failed": []}}
     metadata["scenario_status"] = tls_result.get("scenario_status", {})
     metadata["config"]["snapshots"] = snap
-    _write_and_analyze(
+    analysis = _write_and_analyze(
         ctx,
         logger,
         run_dir,
@@ -1128,7 +1137,7 @@ def cmd_tls(ctx: ConfigContext, logger, args, argv: list[str]) -> int:
         make_figures=not bool(getattr(args, "no_figures", False)),
     )
     exit_code = int(tls_result.get("exit_code_hint") or 0)
-    logger.info(f"TLS run finished: exit {exit_code}")
+    _finish_run(ctx, logger, run_dir, metadata, analysis, "TLS", exit_code)
     text = _render_tls_summary(tls_result, run_dir, exit_code)
     payload = {
         "command": "tls",
@@ -1139,6 +1148,7 @@ def cmd_tls(ctx: ConfigContext, logger, args, argv: list[str]) -> int:
         "formal_data": guard["formal_data"],
         "environment_class": env["environment_class"],
         "baseline_group": baseline_group,
+        "analysis_error": analysis.get("analysis_error"),
         "groups_selected": tls_result["groups_selected"],
         "groups_benchmarked": tls_result["groups_benchmarked"],
         "groups_skipped": tls_result["groups_skipped"],
@@ -1195,7 +1205,7 @@ def _render_tls_summary(tls_result: Mapping[str, Any], run_dir: Path, exit_code:
                 lines.append(f"  - {g} [{sid}/{info.get('stage')}]: {str(info.get('reason'))[:180]}")
     runtime = tls_result.get("runtime_failures") or []
     if runtime:
-        lines.append(f"Runtime memory/probe failures: {len(runtime)}")
+        lines.append(f"TLS runtime failures: {len(runtime)}")
         for item in runtime:
             lines.append(f"  - {item.get('group')} [{item.get('scenario')}/{item.get('stage')}]: {str(item.get('reason'))[:180]}")
     lines.append(f"Exit code: {exit_code}")
@@ -1730,7 +1740,7 @@ def cmd_run(ctx: ConfigContext, logger, args, argv: list[str]) -> int:
         )
         if strict_failures:
             exit_code = int(ExitCode.TARGET)
-    logger.info(f"matrix run finished: exit {exit_code}")
+    _finish_run(ctx, logger, run_dir, metadata, analysis, "matrix", exit_code)
 
     text = _render_run_summary(
         ctx,
@@ -1841,6 +1851,14 @@ def _render_run_summary(
             )
     else:
         lines.append("TLS: skipped")
+    runtime = (tls_result or {}).get("runtime_failures") or []
+    if runtime:
+        lines.append(f"TLS runtime failures ({len(runtime)}):")
+        for item in runtime[:10]:
+            lines.append(f"  - {item.get('group')} [{item.get('scenario')}/{item.get('stage')}]: "
+                         f"{str(item.get('reason'))[:180]}")
+        if len(runtime) > 10:
+            lines.append("  See metadata.json for the remaining failures.")
     if baseline_failed:
         lines.append("Baseline failures:")
         for b in baseline_failed:

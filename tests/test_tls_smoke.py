@@ -489,6 +489,8 @@ class TLSSmoke(_TLSBase):
         self.assertIn("x25519", self.discovered,
                       "x25519 baseline group is missing from the discovered TLS group inventory")
         res = self._assert_group_run("x25519")
+        self.assertIs(res["server_proc"]["details"]["tcp_nodelay"], False)
+        self.assertEqual(res["client_proc"]["details"]["connect_timeout_ms"], 5000)
         # Baseline records: explicit invariants called out in the spec.
         for rec in res["client_records"] + res["server_records"]:
             self.assertEqual(rec.get("tls_version"), "TLSv1.3")
@@ -497,6 +499,20 @@ class TLSSmoke(_TLSBase):
             self.assertEqual(rec.get("new_session_tickets"), 0)
             self.assertEqual(rec.get("negotiated_group"), "x25519")
             self.assertEqual(rec.get("bytes_scope"), "wire")
+
+    def test_tcp_nodelay_and_independent_connect_timeout(self):
+        res = self.run_pair("x25519", extra_server=["--tcp-nodelay"],
+                            extra_client=["--tcp-nodelay", "--connect-timeout-ms", "1379"])
+        for role in ("client", "server"):
+            self.assertEqual(res[role + "_rc"], 0, res["_diagnostics"])
+            details = res[role + "_proc"]["details"]
+            self.assertIs(details["tcp_nodelay"], True)
+            self.assertEqual(details["timeout_ms"], 5000)
+            self.assertTrue(res[role + "_records"])
+            for row in res[role + "_records"]:
+                self.assertIs(row["tcp_nodelay"], True)
+                self.assertIs(row["ok"], True)
+        self.assertEqual(res["client_proc"]["details"]["connect_timeout_ms"], 1379)
 
     def test_p256_baseline_group_normalization(self):
         if "P-256" not in self.discovered:

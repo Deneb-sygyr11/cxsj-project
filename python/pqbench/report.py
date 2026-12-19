@@ -405,6 +405,8 @@ def _section_toolchain(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> st
 
 
 def _section_method(summary: Mapping[str, Any]) -> str:
+    nodelay = (summary.get("tls") or {}).get("tcp_nodelay")
+    policy = "unrecorded" if nodelay is None else ("on" if nodelay else "off")
     lines = [
         "## 4. Method summary",
         "",
@@ -423,6 +425,8 @@ def _section_method(summary: Mapping[str, Any]) -> str:
         "- **TLS timing:** client median is the median of client `duration_ns` (from before `SSL_connect()` to its "
         "return); server median is reported separately from server `duration_ns` (after `accept()` through "
         "`SSL_accept()`). CPU medians use each side's own `cpu_ns`. `tcp_connect_ns` is client-only.",
+        f"- **TCP policy:** `TCP_NODELAY` on both TLS peers is **{policy}**. "
+        "Compare settings in separate runs with the same group, RTT and certificate profile.",
         "- **Bytes:** median of `handshake_wire_bytes` when `bytes_scope == \"wire\"`; otherwise the fallback "
         "`handshake_message_bytes` when `bytes_scope == \"handshake_messages\"`. Scopes are never mixed: `S_bytes` "
         "requires baseline and group to share a known scope, otherwise it is null with a note.",
@@ -441,11 +445,11 @@ def _section_method(summary: Mapping[str, Any]) -> str:
         "- **Extra-RTT / large-message classification:** at scenarios with a non-trivial measured RTT "
         "(`analysis.extra_rtt.min_measured_rtt_ms`, default 5 ms), `observed_rtts = median(client TLS handshake "
         "duration) / measured mean RTT`. If `observed_rtts > threshold_rtt_multiple` (default 1.5), the handshake "
-        "completed but needed extra RTT(s): the scenario and group are classified `large_message` (transport extra "
-        "RTT), `observed_rtts` / bytes / TCP segment counts / reason are recorded, and **no finite `S_*` ratios are "
+        "completed and triggered the `large_message` timing heuristic. The report records `observed_rtts`, "
+        "bytes, TCP segment counts and the reason. **No finite `S_*` ratios are "
         "computed for that scenario** (all `S_*` null, slowdown status `large_message`). Raw timings, CPU, bytes and "
-        "TCP statistics remain reported. At `rtt_0ms` the test is inapplicable (measured RTT ~0.03 ms), so 0 ms "
-        "slowdowns remain valid. HRR is separately forbidden and is never a valid handshake.",
+        "TCP statistics remain reported. The rule requires a measured RTT at or above the configured minimum. "
+        "HRR is separately forbidden and is never a valid handshake.",
         "- **Memory definitions:** static algorithm sizes (bytes) are configuration/validation constants; process RSS "
         "(KiB, whole process including shared libraries) is attributable only because each KEM/group ran in its own "
         "process; heap probe (bytes) covers malloc-family allocations around the KEM call / TLS handshake via "
@@ -1133,7 +1137,7 @@ def _section_tls(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
         "per-handshake heap peak deltas from the 0 ms heap probe. Row status: `ok` when the five core ratios "
         "(`S_time`, `S_time_delta`, `S_cpu_client`, `S_cpu_server`, `S_bytes`) are computed; `not_computed` when a core "
         "ratio is missing/invalid; `failed` for failed groups/invalid baselines; `large_message` when the handshake "
-        "needed extra RTT(s) at this scenario (all `S_*` null, measured timings still shown). `S_mem_peak_rss` / "
+        "crossed the timing threshold (all `S_*` null, measured timings still shown). `S_mem_peak_rss` / "
         "`S_mem_heap` are optional memory extras and may be null with a note without forcing `not_computed`."
     )
     lines.append("")
@@ -1195,7 +1199,7 @@ def _section_tls(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
         if lm_groups:
             lines.append(
                 f"**Extra-RTT / large-message:** {len(lm_groups)} group(s) classified `large_message` at this "
-                "scenario — the handshake completed but observed > threshold RTTs (large handshake flights; no HRR, "
+                "scenario — the handshake duration exceeded the threshold (no HRR, "
                 "one key share). Measured timings/bytes remain in the tables below; **no finite `S_*` ratios** are "
                 "computed for these rows (slowdown status `large_message`, all `S_*` null). See §8."
                 + str(len(scenario_order) + 1)
@@ -1224,7 +1228,7 @@ def _section_tls(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
         lines.append(
             "`S_time_delta` may be negative when a group is faster than the baseline. `status=not_computed` means a "
             "core ratio (`S_time`, `S_time_delta`, `S_cpu_client`, `S_cpu_server`, `S_bytes`) is missing/invalid and "
-            "the note lists it; `status=large_message` marks transport extra-RTT rows (all `S_*` null, no finite "
+            "the note lists it; `status=large_message` marks rows above the timing threshold (all `S_*` null, no finite "
             "slowdown ratio per assignment); `S_mem_peak_rss`/`S_mem_heap` are optional memory extras and may be null "
             "with an explanatory note (e.g. 50 ms `S_mem_heap` — heap probe runs only at 0 ms) while the row stays `ok`."
         )
@@ -1246,9 +1250,9 @@ def _section_tls(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
         "Rule (`analysis.extra_rtt`): for scenarios with a non-trivial measured RTT"
         + (" (" + ", ".join(cfg_bits) + ")" if cfg_bits else "")
         + ", `observed_rtts = median(client TLS handshake duration) / measured mean RTT`; if `observed_rtts > "
-        "threshold`, the handshake completed but needed extra RTT(s), so the group/scenario is classified "
-        "`large_message` and receives **no finite `S_*` ratios** for that scenario. At 0 ms RTT the test is "
-        "inapplicable, so 0 ms slowdowns remain valid. HRR is separately forbidden (`hrr=0`) and never occurs here."
+        "threshold`, the group/scenario is classified "
+        "`large_message` and receives **no finite `S_*` ratios** for that scenario. The rule is inapplicable "
+        "when a measured RTT is missing or below the configured minimum. HRR is excluded independently."
     )
     lines.append("")
     if not lm_entries:
@@ -1271,10 +1275,8 @@ def _section_tls(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
             summary_bits.append(f"max non-flagged observed_rtts {_fmt_ratio(max(non_flagged_obs), digits=2)}")
         lines.append(
             ", ".join(summary_bits)
-            + ". All flagged handshakes completed TLS 1.3 with no HRR, one supported group and one key share; the "
-            "extra RTT is a transport/large-message effect (large ClientHello/ServerHello key-share and certificate "
-            "flights, likely TCP segmentation / Nagle / delayed-ACK interactions), not a protocol retry. Per the "
-            "assignment, a KEM needing extra RTT is recorded as `large_message` rather than given a finite slowdown."
+            + ". Valid samples completed TLS 1.3 with no HRR and one key share. The ratio includes computation "
+            "and scheduling as well as transport time. Attribution requires separate measurements."
         )
         lines.append("")
         rows = []
@@ -1465,7 +1467,8 @@ def _section_memory(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
             "Scope: " + HEAP_ALLOC_SCOPE_TEXT + " Server and client are joined on `connection_index`; both sides must be "
             "valid, `phase=measure`, `ok`, and `timing_instrumented=true`. Warmup and invalid attempts are excluded and "
             "counted in `Excluded attempts` / `errors`. `heap_peak_delta_bytes` is the S_mem_heap numerator; "
-            "client-side ratios are retained in `summary.json`."
+            "client-side ratios are retained in `summary.json`. Partial probes retain diagnostic samples, "
+            "but a failed group or baseline probe suppresses the corresponding heap ratios."
         )
         lines.append("")
     else:
@@ -1725,14 +1728,9 @@ def _section_limitations(summary: Mapping[str, Any]) -> str:
             "group/version, timeouts and check failures are excluded and counted. Failed or skipped groups never receive "
             "finite slowdowns. Error buckets are mutually exclusive per `connection_index` with priority "
             "timeout → HRR → resumed → wrong group → wrong version → failed → other.",
-            "**Extra-RTT / large-message classification:** at scenarios with measured RTT ≥ `min_measured_rtt_ms` "
-            "(5 ms) a handshake whose client median exceeds `threshold_rtt_multiple` (1.5) × measured RTT is classified "
-            "`large_message` and receives no finite slowdown ratio at that scenario. The pattern is a transport/large-"
-            "message effect (large handshake flights; likely TCP segmentation, Nagle and delayed-ACK interactions) — "
-            "TLS 1.3 completed with no HRR and one key share. The 1.5× threshold cleanly separated the observed "
-            "clusters in this run (see §8.3), but it is a heuristic: boundary groups or different RTT settings/TCP "
-            "stacks could shift observed_rtts; raw timings, bytes and TCP statistics are retained for recomputation, "
-            "and the 0 ms scenario remains valid for all groups because the test is inapplicable there.",
+            "**Extra-RTT / large-message classification** uses the timing heuristic in §8.3. "
+            "Elapsed time divided by RTT does not count protocol round trips or identify a transport cause. "
+            "Use the retained samples and controlled changes to TCP settings to investigate a flagged result.",
             "**Statistics:** R7 linear-interpolation quantiles over the measured samples; adaptive sampling bounded by "
             "iterations/time budget. Small n (especially after exclusions) makes p99/mean unstable; n is always reported. "
             "No confidence intervals or significance tests are computed.",

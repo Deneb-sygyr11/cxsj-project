@@ -325,6 +325,38 @@ overhead and any protocol framing; message bytes exclude TLS record headers).
 
 ### 4.5 TCP statistics and extra RTTs
 
+The `tls.tcp_nodelay` switch in `config/bench.yaml` defaults to `false` to
+preserve the original socket behavior. When enabled, both endpoints set
+`TCP_NODELAY` before timing TLS. The driver records it in each sample and
+in both process files. Analysis rejects mismatched settings. A historical
+run with no such field is reported as unrecorded. The client's
+`connect_timeout_ms` limits the TCP connect poll. `handshake_timeout_ms`
+sets the receive and send socket timeouts during TLS. These are per-I/O
+timeouts, not an absolute deadline for the full handshake.
+
+To test sensitivity to Nagle's algorithm, first build the current C driver
+and run discovery. In a Linux environment with netem privileges, run two
+copies of the same inventory and vary only the socket option. Use a fresh
+working directory for each pair and alternate the order across repeats.
+
+```bash
+work=$(mktemp -d)
+cp -R config "$work/off"
+cp -R config "$work/on"
+sed -i 's/^  tcp_nodelay: false$/  tcp_nodelay: true/' "$work/on/bench.yaml"
+for mode in off on; do
+  ./pqbench run --mode validation --config-dir "$work/$mode" --no-discover \
+    --skip-kem --skip-memory --skip-perf --no-figures --strict --require-rtt \
+    --groups x25519,x25519_kyber512,x25519_hqc128,frodo640aes,frodo1344aes \
+    --iterations 15 --warmup 2 --output-dir "$work/run-$mode" || break
+done
+```
+
+Compare paired client medians and actual RTTs. Keep the historical
+`large_message` label for compatibility. A change in elapsed time after a
+socket option change motivates further transport measurements. It cannot
+by itself identify delayed ACKs, congestion-window stalls or retransmissions.
+
 On the client after a handshake, `getsockopt(TCP_INFO)` is read when available
 to record `tcp_segs_in`, `tcp_segs_out` and `tcp_rtt_us`; otherwise these are
 `null`. These are kernel-maintained statistics for the connection, not a
@@ -552,7 +584,11 @@ S_cpu_client,S_cpu_server,S_bytes,S_mem_peak_rss,S_mem_heap,status,note`.
   slowdowns (the `memory.tls.<group>.status` field uses `ok`/`partial`/
   `missing`).
 - **Scenario scope of memory ratios:** `S_mem_heap*` is computed only for the
-  scenario where the heap probe ran (`rtt_0ms` by config).
+  scenario where the heap probe ran (`rtt_0ms` by config). If a probe
+  fails, valid samples stay in the diagnostic tables. Heap ratios using
+  that probe (as target or baseline) are null. The independent verifier
+  checks each planned probe, reports recorded failures, and rejects
+  failed strict runs even when their timing passes all succeeded.
   `S_mem_peak_rss*` uses the process peak RSS recorded for that scenario: the
   timing-process RSS (or the memory-probe process RSS when it belongs to the
   same scenario and the timing RSS is invalid), so it is available for both
@@ -575,12 +611,12 @@ ratio. The platform implements this as an analysis rule
 extra_rtt:
   enabled: true
   min_measured_rtt_ms: 5.0      # rule applies only when measured RTT is non-trivial
-  threshold_rtt_multiple: 1.5   # observed_rtts above this => extra RTT
+  threshold_rtt_multiple: 1.5   # flag durations above this ratio
   classification: large_message
 ```
 
-- **`observed_rtts`** = `median(client TLS handshake duration_ns) / measured
-  mean RTT (ms)`. It compares the measured handshake wall time with the
+- **`observed_rtts`** = `median(client TLS handshake duration_ns) / (1e6 × measured
+  mean RTT in ms)`. It compares the measured handshake wall time with the
   scenario's actual ping-measured RTT (the measured RTT, not the configured
   value). The definition is recorded in `summary.json` and the report.
 - The rule is applied only when the measured RTT is at least
@@ -588,9 +624,9 @@ extra_rtt:
   ~0.03 ms, so the test is **inapplicable** and 0 ms slowdowns remain valid
   even for groups with large handshake messages.
 - If `observed_rtts > threshold_rtt_multiple`, the handshake **completed**
-  (TLS 1.3, no HRR, one key share, all invariants pass) but needed extra
-  round trip(s); the group/scenario is classified `large_message` (transport
-  extra RTT) instead of `ok`, its observed timing/CPU/bytes/segment values are
+  (TLS 1.3, no HRR, one key share, all invariants pass) and exceeded the
+  duration threshold. The group/scenario is classified `large_message`.
+  Its observed timing, CPU, bytes and segment values are
   retained and reported, and **no finite `S_*` ratios are computed for that
   scenario** (all `S_*` null; slowdown status `large_message`; note
   "large_message: observed_rtts=… > 1.5 …; no finite S_* computed"). The
@@ -599,8 +635,8 @@ extra_rtt:
 - This is **not** an HRR condition: HRR is separately forbidden and never a
   valid handshake (`hrr` must be false, `clienthello_count == 1`,
   `serverhello_count == 1`); `extra_rtts` (the raw HRR counter) is 0
-  everywhere in the delivered run. `observed_rtts` is a transport-level
-  multi-RTT indicator, not an HRR verdict.
+  everywhere in the delivered run. `observed_rtts` includes CPU time, network
+  delay and scheduling. Missing measured RTT disables classification.
 - Delivered run separation at `rtt_50ms` (measured mean RTT 50.140 ms): max
   non-flagged `observed_rtts` ≈ 1.31, min flagged ≈ 2.06 (HQC/Frodo families);
   threshold 1.5 cleanly separates the clusters. 68 groups are `ok`; 24 groups
@@ -968,10 +1004,9 @@ a finite number and never as 0.
     `observed_rtts` divides the median client handshake wall time by the
     scenario's ping-measured **mean** RTT; the threshold 1.5× at measured RTT
     ≥ 5 ms is a policy choice (clean separation in the delivered run: ≤1.31
-    non-flagged vs ≥2.06 flagged). It flags transport-level multi-RTT
-    handshakes (e.g. large key-share flights/TCP segmentation effects) at
-    `rtt_50ms`, not an HRR condition (HRR is 0 everywhere), and does not
-    attribute the exact cause (no packet capture). Flagged groups get no
+    non-flagged vs ≥2.06 flagged). It flags long handshakes at
+    `rtt_50ms`. This ratio alone cannot count network round trips or
+    attribute the delay to a specific cause. Flagged groups get no
     finite `S_*` at that scenario, so only the 68 `ok` groups are comparable
     at `rtt_50ms`; their `rtt_0ms` slowdowns remain valid. A different
     RTT/network path or threshold could change the flagged set.

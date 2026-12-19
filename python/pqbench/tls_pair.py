@@ -177,6 +177,8 @@ def build_commands(
         scenario_id=scenario_id,
     )
     common += ["--provider-path", provider_dir]
+    if tls_cfg.get("tcp_nodelay", False):
+        common.append("--tcp-nodelay")
     subnet = _scenario_subnet(scenario)
     if subnet:
         common += ["--allow-subnet", subnet]
@@ -240,6 +242,8 @@ def build_commands(
                 str(int(handshakes)),
                 "--warmup",
                 str(int(warmup)),
+                "--connect-timeout-ms",
+                str(connect_ms),
                 "--timeout-ms",
                 str(timeout_ms),
                 "--jsonl",

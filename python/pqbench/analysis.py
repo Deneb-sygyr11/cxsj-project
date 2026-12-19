@@ -946,6 +946,8 @@ def _normalize_rtt(ctx: _RunContext) -> dict[str, Any]:
         if tolerance is None:
             tolerance = cfg.get("tolerance_ms")
         mean_ms = _first_num(actual, ("mean_ms", "mean", "avg_ms", "avg"))
+        if actual.get("measured") is False:
+            mean_ms = None
         min_ms = _first_num(actual, ("min_ms", "min"))
         max_ms = _first_num(actual, ("max_ms", "max"))
         mdev_ms = _first_num(actual, ("mdev_ms", "mdev", "stddev_ms"))
@@ -2180,6 +2182,7 @@ def _classify_pair(
     *,
     require_duration: bool = True,
     require_instrumented: bool | None = None,
+    tcp_nodelay: bool | None = None,
 ) -> tuple[str | None, list[str]]:
     """Classify a joined client/server attempt; ``None`` means valid."""
     if client is None or server is None:
@@ -2282,6 +2285,12 @@ def _classify_pair(
         return "failed", fail_reasons
 
     other: list[str] = []
+    # Older captures have neither a policy in their snapshot nor socket fields.
+    if tcp_nodelay is not None or "tcp_nodelay" in client or "tcp_nodelay" in server:
+        expected_policy = client.get("tcp_nodelay") if tcp_nodelay is None else tcp_nodelay
+        if (not isinstance(expected_policy, bool) or client.get("tcp_nodelay") is not expected_policy
+                or server.get("tcp_nodelay") is not expected_policy):
+            other.append("tcp_nodelay mismatch between peers or configuration")
     for side, rec, checks in (("client", client, c_checks), ("server", server, s_checks)):
         for key, expected in _schema.TLS_SCALAR_INVARIANTS.items():
             value = rec.get(key)
@@ -2389,6 +2398,7 @@ def _join_attempts(
                 client, server, group,
                 require_duration=require_duration,
                 require_instrumented=require_instrumented,
+                tcp_nodelay=(ctx.config.get("tls") or {}).get("tcp_nodelay"),
             )
         if category is None:
             if phase == "measure":
@@ -2706,22 +2716,20 @@ def _rtt_for_extra_rtt(ctx: _RunContext, sid: str) -> tuple[float | None, str]:
     info = ctx.rtt_info.get(sid) or {}
     actual = info.get("actual_rtt_ms") if isinstance(info.get("actual_rtt_ms"), Mapping) else {}
     mean = actual.get("mean_ms") if isinstance(actual, Mapping) else None
-    if _is_num(mean) and mean > 0:
+    if _is_num(mean) and mean > 0 and info.get("status") not in ("failed", "skipped"):
         return float(mean), "rtt_actual.mean_ms"
-    configured = info.get("configured_rtt_ms")
-    if _is_num(configured):
-        return float(configured), "configured_rtt_ms"
+    # A configured delay is not evidence that it was achieved.
     return None, "unavailable"
 
 
 def _apply_extra_rtt_classification(ctx: _RunContext, group: str, sid: str, block: dict[str, Any]) -> dict[str, Any]:
-    """Classify a handshake as ``large_message`` when it needed extra RTT(s).
+    """Apply the duration/RTT heuristic without inferring the cause of a delay.
 
     Rule (DESIGN_SPEC 5.4 / ``analysis.extra_rtt``): for scenarios whose
     measured mean RTT is at least ``min_measured_rtt_ms`` (default 5 ms),
     ``observed_rtts = median(client handshake duration) / measured mean RTT``.
     If ``observed_rtts > threshold_rtt_multiple`` (default 1.5), the handshake
-    completed but needed extra RTT(s): scenario status becomes
+    crossed the duration threshold: scenario status becomes
     ``large_message``, no finite ``S_*`` ratios are computed for that scenario,
     and observed_rtts / bytes / TCP segment counts / reason are retained.
     At 0 ms (measured RTT ~0.03 ms) the test is inapplicable.
@@ -2788,13 +2796,13 @@ def _apply_extra_rtt_classification(ctx: _RunContext, group: str, sid: str, bloc
     extra: dict[str, Any] = {"applicable": True, "observed_rtts": observed, "reason": None, **base}
     if observed > threshold:
         reason = (
-            f"extra RTT observed at {sid}: median client handshake {client_ms:.3f} ms / measured mean RTT "
+            f"extra RTT heuristic at {sid}: median client handshake {client_ms:.3f} ms / measured mean RTT "
             f"{rtt_ms:.3f} ms = {observed:.2f} RTTs > {threshold:g} threshold; handshake completed "
-            "(TLS 1.3, no HRR, one key share) but required extra RTT(s)"
+            "(TLS 1.3, no HRR, one key share). The timing ratio alone cannot establish a cause."
         )
         note = (
             f"large_message: observed_rtts={observed:.2f} > {threshold:g} at measured RTT {rtt_ms:.3f} ms; "
-            "handshake completed with extra RTT; no finite S_* computed"
+            "handshake completed, extra RTT heuristic triggered, no finite S_* computed"
         )
         extra["reason"] = reason
         block["status"] = label
@@ -3044,6 +3052,8 @@ def _aggregate_tls_probe(ctx: _RunContext, group: str, sid: str, files: Mapping[
         error_messages.append(f"orchestrator failure: {failure_info.get('reason')}")
     if not valid and (client_path or server_path):
         error_messages.append("no valid measured probe pairs")
+    if probe_errors.get("total") or _process_failed(proc_client) or _process_failed(proc_server):
+        error_messages.append("incomplete heap probe, S_mem_heap unavailable")
     return {
         "scenario": sid,
         "heap_alloc_scope": HEAP_ALLOC_SCOPE_NOTE,
@@ -3294,7 +3304,8 @@ def _build_tls_memory_section(
             break
 
     # Process RSS for the memory section: probe process preferred, else timing, else long-run.
-    probe_proc = (probe or {}).get("process") or {}
+    incomplete_probe = bool(probe and (probe.get("failure") or probe.get("error_messages")))
+    probe_proc = {} if incomplete_probe else (probe or {}).get("process") or {}
     longrun_proc = (longrun or {}).get("process") or {}
     rss_scenario = probe_sid or longrun_sid or (ctx.scenario_ids[0] if ctx.scenario_ids else None)
     timing_block = scenarios.get(probe_sid) if probe_sid else None
@@ -3318,7 +3329,7 @@ def _build_tls_memory_section(
             entry["origin"] = origin
         rss_entries[role] = entry
 
-    has_probe = bool(probe and (probe.get("server") or probe.get("client")))
+    has_probe = bool(not incomplete_probe and probe and (probe.get("server") or probe.get("client")))
     has_rss = any(rss_entries.get(role) is not None for role in ("server", "client"))
     has_trend = bool(rss_trend and (rss_trend.get("server") or rss_trend.get("client")))
     pieces = [has_probe, has_rss, has_trend]
@@ -3755,6 +3766,7 @@ def _build_tls_section(ctx: _RunContext) -> tuple[dict[str, Any], dict[str, Any]
         "baseline_groups": ctx.baseline_groups,
         "scenario_order": list(ctx.scenario_ids),
         "rtt": rtt,
+        "tcp_nodelay": (ctx.config.get("tls") or {}).get("tcp_nodelay"),
         "extra_rtt": copy.deepcopy(ctx.extra_rtt_config),
         "large_message": large_message_entries,
         "baseline": baseline_scenarios,
@@ -3827,6 +3839,10 @@ def _heap_delta_for_scenario(
     probe_sid = single.get("scenario")
     if probe_sid != sid:
         return None, f"heap probe recorded at {probe_sid!r} only"
+    # Retain the valid samples for diagnosis without turning a failed run
+    # into a comparison against a complete baseline (or vice versa).
+    if single.get("failure") or single.get("error_messages"):
+        return None, "incomplete heap probe"
     entry = single.get(role)
     if not isinstance(entry, Mapping) or not entry.get("n"):
         return None, f"no valid {role} heap probe samples"
@@ -3862,13 +3878,13 @@ def _slowdown_for(
         out["note"] = "scenario block missing"
         return out
     if sc.get("status") == "large_message":
-        # Handshake completed but needed extra RTT(s): transport classification
+        # Handshake completed but crossed the configured timing threshold.
         # large_message/extra RTT — no finite S_* ratios are computed.
         out["status"] = "large_message"
         out["note"] = (
             sc.get("large_message_note")
             or sc.get("large_message_reason")
-            or f"large_message: extra RTT observed at {sid}; no finite S_* computed"
+            or f"large_message: extra RTT heuristic triggered at {sid}; no finite S_* computed"
         )
         return out
     if sc.get("status") == "failed":

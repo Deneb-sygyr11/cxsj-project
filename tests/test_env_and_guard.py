@@ -419,6 +419,14 @@ class ConfigurationHandling(unittest.TestCase, _PQEnvMixin):
         self.write_bench(cfg, lambda b: b.__setitem__("schema_version", "9.9"))
         self.assert_usage_error(lambda: self.load_context(config_dir=cfg), "schema_version")
 
+    def test_socket_policy_validation(self):
+        for key, value in (("tcp_nodelay", "false"), ("connect_timeout_ms", 0.5),
+                           ("handshake_timeout_ms", 3600001), ("server_idle_timeout_ms", True)):
+            with self.subTest(key=key):
+                cfg = self.copy_config()
+                self.write_bench(cfg, lambda bench: bench["tls"].update({key: value}))
+                self.assert_usage_error(lambda: self.load_context(config_dir=cfg), key)
+
     def test_invalid_cpu_affinity_exit_2(self):
         cfg = self.copy_config()
 

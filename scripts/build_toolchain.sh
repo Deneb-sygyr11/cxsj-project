@@ -439,7 +439,7 @@ check_git_source() {
             return 1
         fi
         log "$name source $dir at '${actual:-unknown}'; resetting to pinned commit $commit (--reset-sources)"
-        if ! git -c safe.directory='*' -C "$dir" fetch --tags --quiet origin >>"$LOG_FILE" 2>&1; then
+        if [ "$NO_DOWNLOAD" -eq 0 ] && ! git -c safe.directory='*' -C "$dir" fetch --tags --quiet origin >>"$LOG_FILE" 2>&1; then
             warn "$name: git fetch failed; trying local checkout of $commit"
         fi
         if ! git -c safe.directory='*' -C "$dir" checkout --force --detach "$commit" >>"$LOG_FILE" 2>&1; then
@@ -467,10 +467,6 @@ ensure_source() {
         fi
         return 0
     fi
-    if [ "$NO_DOWNLOAD" -eq 1 ]; then
-        fail "$name source missing at $dir and --no-download was given"
-        return 1
-    fi
     local archive="$DOWNLOADS_DIR/$archive_name"
     mkdir -p "$DOWNLOADS_DIR" "$(dirname -- "$dir")" "$(dirname -- "$logfile")" 2>/dev/null || true
     if [ -f "$archive" ]; then
@@ -482,6 +478,10 @@ ensure_source() {
         fi
         ok "$name cached archive SHA256 verified ($archive)"
     else
+        if [ "$NO_DOWNLOAD" -eq 1 ]; then
+            fail "$name source missing at $dir and no cached archive at $archive (--no-download)"
+            return 1
+        fi
         log "downloading $name archive: $archive_url"
         local tmp="$archive.part.$$"
         if command -v curl >/dev/null 2>&1; then
