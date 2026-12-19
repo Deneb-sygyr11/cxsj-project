@@ -3052,6 +3052,8 @@ def _aggregate_tls_probe(ctx: _RunContext, group: str, sid: str, files: Mapping[
         error_messages.append(f"orchestrator failure: {failure_info.get('reason')}")
     if not valid and (client_path or server_path):
         error_messages.append("no valid measured probe pairs")
+    if probe_errors.get("total") or _process_failed(proc_client) or _process_failed(proc_server):
+        error_messages.append("incomplete heap probe, S_mem_heap unavailable")
     return {
         "scenario": sid,
         "heap_alloc_scope": HEAP_ALLOC_SCOPE_NOTE,
@@ -3302,7 +3304,8 @@ def _build_tls_memory_section(
             break
 
     # Process RSS for the memory section: probe process preferred, else timing, else long-run.
-    probe_proc = (probe or {}).get("process") or {}
+    incomplete_probe = bool(probe and (probe.get("failure") or probe.get("error_messages")))
+    probe_proc = {} if incomplete_probe else (probe or {}).get("process") or {}
     longrun_proc = (longrun or {}).get("process") or {}
     rss_scenario = probe_sid or longrun_sid or (ctx.scenario_ids[0] if ctx.scenario_ids else None)
     timing_block = scenarios.get(probe_sid) if probe_sid else None
@@ -3326,7 +3329,7 @@ def _build_tls_memory_section(
             entry["origin"] = origin
         rss_entries[role] = entry
 
-    has_probe = bool(probe and (probe.get("server") or probe.get("client")))
+    has_probe = bool(not incomplete_probe and probe and (probe.get("server") or probe.get("client")))
     has_rss = any(rss_entries.get(role) is not None for role in ("server", "client"))
     has_trend = bool(rss_trend and (rss_trend.get("server") or rss_trend.get("client")))
     pieces = [has_probe, has_rss, has_trend]
@@ -3836,6 +3839,10 @@ def _heap_delta_for_scenario(
     probe_sid = single.get("scenario")
     if probe_sid != sid:
         return None, f"heap probe recorded at {probe_sid!r} only"
+    # Retain the valid samples for diagnosis without turning a failed run
+    # into a comparison against a complete baseline (or vice versa).
+    if single.get("failure") or single.get("error_messages"):
+        return None, "incomplete heap probe"
     entry = single.get(role)
     if not isinstance(entry, Mapping) or not entry.get("n"):
         return None, f"no valid {role} heap probe samples"

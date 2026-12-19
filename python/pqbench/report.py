@@ -426,7 +426,7 @@ def _section_method(summary: Mapping[str, Any]) -> str:
         "return); server median is reported separately from server `duration_ns` (after `accept()` through "
         "`SSL_accept()`). CPU medians use each side's own `cpu_ns`. `tcp_connect_ns` is client-only.",
         f"- **TCP policy:** `TCP_NODELAY` on both TLS peers is **{policy}**. "
-        "Compare settings in separate runs with the same group, RTT and certificate.",
+        "Compare settings in separate runs with the same group, RTT and certificate profile.",
         "- **Bytes:** median of `handshake_wire_bytes` when `bytes_scope == \"wire\"`; otherwise the fallback "
         "`handshake_message_bytes` when `bytes_scope == \"handshake_messages\"`. Scopes are never mixed: `S_bytes` "
         "requires baseline and group to share a known scope, otherwise it is null with a note.",
@@ -1467,7 +1467,8 @@ def _section_memory(summary: Mapping[str, Any], ctx: Mapping[str, Any]) -> str:
             "Scope: " + HEAP_ALLOC_SCOPE_TEXT + " Server and client are joined on `connection_index`; both sides must be "
             "valid, `phase=measure`, `ok`, and `timing_instrumented=true`. Warmup and invalid attempts are excluded and "
             "counted in `Excluded attempts` / `errors`. `heap_peak_delta_bytes` is the S_mem_heap numerator; "
-            "client-side ratios are retained in `summary.json`."
+            "client-side ratios are retained in `summary.json`. Partial probes retain diagnostic samples, "
+            "but a failed group or baseline probe suppresses the corresponding heap ratios."
         )
         lines.append("")
     else:

@@ -637,10 +637,18 @@ static void err_queue_string(char *buf, size_t buflen)
     if (buf == NULL || buflen == 0)
         return;
     buf[0] = '\0';
-    while (n < 4 && (e = ERR_get_error()) != 0) {
+    const char *func = NULL;
+    int line = 0;
+    /* A generic "internal error" alone cannot identify the failing TLS step.
+     * Include only the library function and line, not paths or error data. */
+    while (n < 4 && (e = ERR_get_error_all(NULL, &line, &func, NULL, NULL)) != 0) {
         char b[256];
         size_t bl;
         ERR_error_string_n(e, b, sizeof(b));
+        if (func != NULL && func[0] != '\0') {
+            bl = strlen(b);
+            snprintf(b + bl, sizeof(b) - bl, " (%s:%d)", func, line);
+        }
         bl = strlen(b);
         if (pos + bl + 3 >= buflen)
             break;

@@ -21,7 +21,8 @@ The optional `tls.tcp_nodelay` setting applies to both peers and defaults to
 `false`. See [the paired experiment](docs/METHODOLOGY.md#45-tcp-statistics-and-extra-rtts).
 Before re-analysis, run `python3 scripts/verify_run.py results/<run-id>`
 on a complete matrix. It now checks manifest digests, absolute sample counts
-and medians, paired endpoints and measured-RTT classifications. The original
+and medians, paired endpoints, memory probes and measured-RTT classifications.
+It reports recorded runtime failures and rejects failed `--strict` runs. The original
 verification counts below describe the delivered version. Regenerating a
 report refreshes the manifest, so preserve the original run separately.
 

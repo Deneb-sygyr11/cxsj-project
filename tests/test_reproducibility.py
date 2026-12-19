@@ -63,6 +63,15 @@ class Reproducibility(unittest.TestCase):
         verifier.check_timing(checker, "flagged", [{"duration_ns": 8}], {"n": 1, "median_ns": 9})
         self.assertIn("median_ns", str(checker.errors))
 
+    def test_recorded_probe_failure_cannot_verify_as_a_clean_run(self):
+        row = dict(group="hqc256", scenario="rtt_0ms", stage="heap_probe", reason="handshake_failed")
+        for strict in (False, True):
+            checker = verifier.Checker()
+            meta = {"argv": ["run", "--strict"] if strict else ["run"], "runtime_failures": [row]}
+            verifier.check_run_failures(checker, meta)
+            self.assertEqual(bool(checker.errors), strict)
+            self.assertIn("hqc256/heap_probe", str(checker.errors if strict else checker.warnings))
+
     def test_missing_ping_skips_loopback(self):
         ctx = load_context()
         with mock.patch.object(netem.shutil, "which", return_value=None):

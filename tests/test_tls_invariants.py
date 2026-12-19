@@ -291,6 +291,26 @@ class InvalidPairExclusion(_InvariantBase):
         failures = [f for f in summary["tls"]["failures"] if f.get("group") == KYBER and f.get("connection_index") == 1]
         self.assertEqual(failures[0].get("category"), "other")
 
+    def test_partial_heap_probe_does_not_supply_a_slowdown(self):
+        for group in (KYBER, "x25519"):
+            with self.subTest(group=group):
+                run_dir = self.new_run(f"partial-heap-{group}")
+                path = self.tls_path(run_dir, group, "server", filename="heap_probe.server.jsonl")
+                rows = support.read_jsonl_strict(path)
+                first = next(r["connection_index"] for r in rows if r["phase"] == "measure")
+                self.rewrite(path, lambda r: None if r["connection_index"] == first else r)
+                summary = self.analyze(run_dir)
+                probe = summary["memory"]["tls"][group]["single_handshake"]
+                self.assertGreater(probe["records"]["measured"], 0)
+                self.assertTrue(probe["error_messages"])
+                self.assertEqual(summary["memory"]["tls"][group]["status"], "partial")
+                slowdown = self.slowdown(summary)
+                self.assertEqual(slowdown["status"], "ok")
+                self.assertIsNotNone(slowdown["S_time"])
+                for key in ("S_mem_heap", "S_mem_heap_client", "S_mem_heap_server"):
+                    self.assertIsNone(slowdown[key])
+                self.assertIn("incomplete heap probe", slowdown["note"])
+
     def test_mismatched_socket_policies_are_excluded(self):
         def mismatch(rec, role):
             rec["tcp_nodelay"] = role == "client"

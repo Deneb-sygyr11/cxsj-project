@@ -584,7 +584,11 @@ S_cpu_client,S_cpu_server,S_bytes,S_mem_peak_rss,S_mem_heap,status,note`.
   slowdowns (the `memory.tls.<group>.status` field uses `ok`/`partial`/
   `missing`).
 - **Scenario scope of memory ratios:** `S_mem_heap*` is computed only for the
-  scenario where the heap probe ran (`rtt_0ms` by config).
+  scenario where the heap probe ran (`rtt_0ms` by config). If a probe
+  fails, valid samples stay in the diagnostic tables. Heap ratios using
+  that probe (as target or baseline) are null. The independent verifier
+  checks each planned probe, reports recorded failures, and rejects
+  failed strict runs even when their timing passes all succeeded.
   `S_mem_peak_rss*` uses the process peak RSS recorded for that scenario: the
   timing-process RSS (or the memory-probe process RSS when it belongs to the
   same scenario and the timing RSS is invalid), so it is available for both

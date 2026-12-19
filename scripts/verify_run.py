@@ -154,7 +154,7 @@ def check_timing(c: Checker, label: str, rows: list[dict], reported: dict) -> No
 
 
 def check_pair(c: Checker, label: str, client: dict, server: dict, metadata: dict,
-               group: str, scenario: str, nodelay: bool | None) -> None:
+               group: str, scenario: str, nodelay: bool | None, *, instrumented: bool = False) -> None:
     for role, r in (("client", client), ("server", server)):
         expected = {
             "role": role, "group": group, "scenario": scenario,
@@ -162,7 +162,7 @@ def check_pair(c: Checker, label: str, client: dict, server: dict, metadata: dic
             "negotiated_group": group, "cipher_suite": "TLS_AES_128_GCM_SHA256",
             "tls_version": "TLSv1.3", "session_reused": False, "hrr": False,
             "early_data": False, "new_session_tickets": 0, "client_key_shares": 1,
-            "server_key_shares": 1, "client_supported_groups": 1, "timing_instrumented": False,
+            "server_key_shares": 1, "client_supported_groups": 1, "timing_instrumented": instrumented,
         }
         if nodelay is not None:
             expected["tcp_nodelay"] = nodelay
@@ -185,6 +185,75 @@ def check_pair(c: Checker, label: str, client: dict, server: dict, metadata: dic
                 or sent + received != client.get("handshake_wire_bytes")
                 or sent + received != server.get("handshake_wire_bytes")):
             c.fail(f"{label}: handshake wire bytes do not mirror across endpoints")
+
+
+def check_run_failures(c: Checker, metadata: dict) -> None:
+    """Preserve the runner's distinction between strict and best-effort runs."""
+    report = c.fail if "--strict" in (metadata.get("argv") or []) else c.warn
+    for row in metadata.get("runtime_failures") or []:
+        report(f"{row.get('scenario')}/{row.get('group')}/{row.get('stage')}: "
+               f"recorded runtime failure: {row.get('reason')}")
+    for kind, targets in (metadata.get("target_failures") or {}).items():
+        if targets:
+            report(f"{kind}: target failures recorded for {list(targets)[:8]}")
+    if ((metadata.get("memory") or {}).get("kem") or {}).get("failed"):
+        report("metadata records failed KEM memory probes")
+    if metadata.get("correctness_failures"):
+        c.fail("metadata records correctness failures")
+
+
+def verify_tls_probes(c: Checker, root: Path, metadata: dict, summary: dict,
+                      nodelay: bool | None) -> None:
+    """Check each requested heap/RSS pass, including reported partial failures."""
+    dirs = {(p.parent.name, p.name): p for p in root.glob("*/*") if p.is_dir() and not p.is_symlink()}
+    recorded = {(r.get("scenario"), r.get("group"), r.get("stage"))
+                for r in metadata.get("runtime_failures") or []}
+    for stage in ("heap_probe", "long_run"):
+        plan = (metadata.get("memory") or {}).get(stage) or {}
+        if not plan.get("enabled"):
+            continue
+        sid = plan["scenario"]
+        ran = set(plan.get("ran") or [])
+        failed = {item["group"] for item in plan.get("failed") or []}
+        c.check(not ran.intersection(failed) and ran.union(failed) == set(plan.get("groups") or []),
+                f"{stage}: planned groups accounted for")
+        for group in sorted(failed):
+            label = f"TLS {sid}/{group}/{stage}"
+            if (sid, group, stage) not in recorded:
+                c.fail(f"{label}: probe failure is absent from runtime_failures")
+            if stage == "heap_probe":
+                ratios = summary["tls"]["groups"][group]["slowdowns"][sid]
+                if any(v is not None for k, v in ratios.items() if k.startswith("S_mem_heap")):
+                    c.fail(f"{label}: incomplete probe supplied a heap ratio")
+        for group in sorted(ran):
+            label = f"TLS {sid}/{group}/{stage}"
+            directory = dirs.get((sid, group))
+            if not directory or (directory / f"{stage}.failure.json").exists():
+                c.fail(f"{label}: missing directory or conflicting failure record")
+                continue
+            peers = {}
+            warmup, count = plan["warmup"], plan["iterations"]
+            for role in ("client", "server"):
+                prefix = directory / f"{stage}.{role}"
+                process = Path(f"{prefix}.process.json")
+                if not process.is_file() or load_json(process).get("status") != "ok":
+                    c.fail(f"{label}: missing or failed {role} process")
+                rows = load_jsonl(Path(f"{prefix}.jsonl"))
+                entries = {r.get("connection_index"): r for r in rows}
+                if len(entries) != len(rows) or set(entries) != set(range(warmup + count)):
+                    c.fail(f"{label}: missing or duplicate {role} samples")
+                    continue
+                for i, r in entries.items():
+                    field = "heap_peak_delta_bytes" if stage == "heap_probe" else "rss_kib"
+                    if (r.get("ok") is not True or r.get("phase") != ("warmup" if i < warmup else "measure")
+                            or as_float(r.get(field)) is None):
+                        c.fail(f"{label}: invalid {role} sample {i} or missing {field}")
+                        break
+                peers[role] = entries
+            if len(peers) == 2:
+                for i, row in peers["client"].items():
+                    check_pair(c, f"{label}/{i}", row, peers["server"][i], metadata, group, sid,
+                               nodelay, instrumented=(stage == "heap_probe"))
 
 
 def verify(run_dir: Path) -> Checker:
@@ -220,6 +289,7 @@ def verify(run_dir: Path) -> Checker:
         c.fail(f"summary.json unreadable: {exc}")
 
     verify_manifest(c, run_dir, metadata)
+    check_run_failures(c, metadata)
     for key in ("run_id", "profile", "data_class", "formal_data", "environment_class"):
         c.check(key in metadata and metadata[key] == summary.get(key), f"summary {key} matches metadata")
 
@@ -364,9 +434,17 @@ def verify(run_dir: Path) -> Checker:
         if not (raw_kem / adir / "timing.process.json").exists():
             c.fail(f"KEM {adir}: missing timing.process.json")
         mem_path = raw_kem / adir / "memory.jsonl"
+        mem_plan = (metadata.get("memory") or {}).get("kem") or {}
+        if adir in (mem_plan.get("ran") or []) and not mem_path.is_file():
+            c.fail(f"KEM {adir}: missing memory samples")
         if mem_path.exists():
             mrows = load_jsonl(mem_path)
             mvals = [r for r in mrows if r.get("record_type") == "sample" and r.get("phase") == "measure" and r.get("ok") is True]
+            if adir in (mem_plan.get("ran") or []):
+                c.check(len(mvals) == 3 * mem_plan["iterations"]
+                        and all(sum(r.get("operation") == op for r in mvals) == mem_plan["iterations"]
+                                for op in ("keygen", "encaps", "decaps")),
+                        f"KEM {adir}: complete measured memory samples")
             for r in mvals:
                 if "heap_peak_delta_bytes" not in r:
                     c.fail(f"KEM {adir}: memory sample missing heap fields")
@@ -638,7 +716,8 @@ def verify(run_dir: Path) -> Checker:
         c.ok(f"figures present ({len(figs)} PNG)")
     else:
         c.warn("no figures produced (matplotlib may be unavailable)")
-    if (run_dir / "raw" / "tls").is_dir():
+    if raw_tls.is_dir():
+        verify_tls_probes(c, raw_tls, metadata, summary, nodelay)
         heap_files = list((run_dir / "raw" / "tls").glob("*/**/heap_probe.client.jsonl"))
         long_files = list((run_dir / "raw" / "tls").glob("*/**/long_run.client.jsonl"))
         c.check(len(heap_files) > 0, f"TLS heap probe raw present ({len(heap_files)} groups)")
