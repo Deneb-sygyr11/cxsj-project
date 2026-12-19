@@ -123,6 +123,8 @@ def verify_manifest(c: Checker, run_dir: Path, metadata: dict) -> None:
         return
     c.check(bool(entries) and len(entries) == len(by_path), "manifest file list is nonempty with unique paths")
     c.check(bool(metadata.get("run_id")) and manifest.get("run_id") == metadata.get("run_id"), "manifest run_id matches metadata")
+    if manifest.get("analysis_error"):
+        c.fail(f"manifest records an analysis error: {manifest['analysis_error']}")
     # Only open files found in this directory, never paths supplied by a manifest.
     actual = {p.relative_to(run_dir).as_posix(): p for p in run_dir.rglob("*")
               if p.is_file() and not p.is_symlink()}
@@ -157,24 +159,31 @@ def check_pair(c: Checker, label: str, client: dict, server: dict, metadata: dic
                group: str, scenario: str, nodelay: bool | None, *, instrumented: bool = False) -> None:
     for role, r in (("client", client), ("server", server)):
         expected = {
-            "role": role, "group": group, "scenario": scenario,
+            "role": role, "group": group, "expected_group": group, "scenario": scenario,
             "run_id": metadata.get("run_id"), "profile": metadata.get("profile"),
             "negotiated_group": group, "cipher_suite": "TLS_AES_128_GCM_SHA256",
             "tls_version": "TLSv1.3", "session_reused": False, "hrr": False,
             "early_data": False, "new_session_tickets": 0, "client_key_shares": 1,
             "server_key_shares": 1, "client_supported_groups": 1, "timing_instrumented": instrumented,
+            "clienthello_count": 1, "serverhello_count": 1, "extra_rtts": 0,
         }
         if nodelay is not None:
             expected["tcp_nodelay"] = nodelay
         if role == "client":
             expected["cert_verify_ok"] = True
         wrong = [key for key, value in expected.items() if r.get(key) != value]
+        if role == "client" and (r.get("checks") or {}).get("cert_fingerprint_ok") is not True:
+            wrong.append("cert_fingerprint_ok")
         if (as_float(r.get("clienthello_bytes")) or 0) <= 0:
             wrong.append("clienthello_bytes")
         if r.get("status") != "ok" or any(v is False for v in (r.get("checks") or {}).values()):
             wrong.append("status/checks")
         if wrong:
             c.fail(f"{label}: {role} invariant mismatch: {wrong}")
+    ids = [r.get(field) for r in (client, server)
+           for field in ("client_key_share_group_id", "server_selected_group_id")]
+    if not ids[0] or any(i != ids[0] for i in ids):
+        c.fail(f"{label}: key share group IDs do not match across endpoints")
     if client.get("bytes_scope") not in ("wire", "handshake_messages"):
         c.fail(f"{label}: missing or invalid byte scope")
     if client.get("bytes_scope") == "wire":
@@ -190,6 +199,16 @@ def check_pair(c: Checker, label: str, client: dict, server: dict, metadata: dic
 def check_run_failures(c: Checker, metadata: dict) -> None:
     """Preserve the runner's distinction between strict and best-effort runs."""
     report = c.fail if "--strict" in (metadata.get("argv") or []) else c.warn
+    if "run_exit_code" in metadata and metadata["run_exit_code"] != 0:
+        c.fail(f"original benchmark command exited with code {metadata['run_exit_code']}")
+    # The runner records only mandatory, non-downgraded skips here (exit 6).
+    for row in metadata.get("required_rtt_missing") or []:
+        c.fail(f"{row.get('scenario')}: required RTT unavailable: {row.get('reason')}")
+    if metadata.get("baseline_failures"):
+        c.fail("metadata records baseline failures")
+    for key in ("failed_kems", "failed_groups"):
+        if (metadata.get("discovery") or {}).get(key):
+            report(f"discovery records {key}")
     for row in metadata.get("runtime_failures") or []:
         report(f"{row.get('scenario')}/{row.get('group')}/{row.get('stage')}: "
                f"recorded runtime failure: {row.get('reason')}")
@@ -200,6 +219,33 @@ def check_run_failures(c: Checker, metadata: dict) -> None:
         report("metadata records failed KEM memory probes")
     if metadata.get("correctness_failures"):
         c.fail("metadata records correctness failures")
+
+
+def check_timing_process(c: Checker, label: str, rows: list[dict], process: dict,
+                         metadata: dict, role: str, group: str, scenario: str,
+                         nodelay: bool | None) -> None:
+    """Compare both warmup and measured records with the driver's connection counters."""
+    d = process.get("details") or {}
+    if (process.get("run_id") != metadata.get("run_id") or process.get("profile") != metadata.get("profile")
+            or d.get("role") != role or d.get("group") != group or d.get("scenario") != scenario
+            or (nodelay is not None and d.get("tcp_nodelay") is not nodelay)):
+        c.fail(f"{label}: unrelated {role} timing process or incorrect TCP policy")
+    warmup, count = d.get("warmup"), d.get("handshakes")
+    if not isinstance(warmup, int) or not isinstance(count, int) or warmup < 0 or count < 1:
+        c.fail(f"{label}: missing {role} timing schedule")
+        return
+    samples = [r for r in rows if r.get("record_type") == "sample"]
+    total = len(samples)
+    good = sum(r.get("ok") is True for r in samples)
+    if (total != d.get("completed_connections") or good != d.get("ok_connections")
+            or total - good != d.get("failed_connections") or warmup + count != d.get("total_connections")):
+        c.fail(f"{label}: {role} process counters differ from timing samples")
+    if any(r.get("connection_index") != i or r.get("phase") != ("warmup" if i < warmup else "measure")
+           for i, r in enumerate(samples)):
+        c.fail(f"{label}: invalid {role} sample index or phase")
+    if process.get("status") != "ok" or good != warmup + count:
+        report = c.fail if "--strict" in (metadata.get("argv") or []) else c.warn
+        report(f"{label}: incomplete {role} timing pass ({good}/{warmup + count} successful)")
 
 
 def verify_tls_probes(c: Checker, root: Path, metadata: dict, summary: dict,
@@ -491,13 +537,13 @@ def verify(run_dir: Path) -> Checker:
             if not crows or not srows:
                 c.fail(f"TLS {scen}/{gdir.name}: empty client/server raw")
                 continue
-            if not (gdir / "timing.client.process.json").exists() or not (gdir / "timing.server.process.json").exists():
-                c.fail(f"TLS {scen}/{gdir.name}: missing process JSON")
             label = f"TLS {scen}/{gdir.name}"
             for role, rows in (("client", crows), ("server", srows)):
-                indices = [r.get("connection_index") for r in rows if r.get("record_type") == "sample"]
-                if None in indices or len(set(indices)) != len(indices):
-                    c.fail(f"{label}: duplicate or missing {role} connection index")
+                path = gdir / f"timing.{role}.process.json"
+                if not path.is_file():
+                    c.fail(f"{label}: missing {role} process JSON")
+                else:
+                    check_timing_process(c, label, rows, load_json(path), metadata, role, gdir.name, scen, nodelay)
             smap = {(r.get("connection_index"), r.get("phase")): r for r in srows
                     if r.get("record_type", "sample") == "sample"}
             if set(smap) != {(r.get("connection_index"), r.get("phase")) for r in crows

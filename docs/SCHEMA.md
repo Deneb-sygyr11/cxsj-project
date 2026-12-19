@@ -577,6 +577,7 @@ self-describing and kept with every run):
 | `perf` | `available`, `reason`, events, counts, logs |
 | `memory` | Memory-probe and long-run RSS selection/config and status |
 | `target_failures` | Explicit target failures per KEM/TLS group |
+| `run_exit_code` | Original command result saved on finalization. Re-analysis preserves it. Older captures lack this field, so verification also checks the individual failure lists. |
 | `tls` | Per-group discovery/smoke metadata and baseline group |
 | `discovery` | Discovery summary: counts, smoke statuses (KEM/TLS), baseline checks, failed entries, warnings, inventory path/time |
 | `warnings`, `skipped` | Run-level warnings and skips |

@@ -72,6 +72,52 @@ class Reproducibility(unittest.TestCase):
             self.assertEqual(bool(checker.errors), strict)
             self.assertIn("hqc256/heap_probe", str(checker.errors if strict else checker.warnings))
 
+    def test_required_rtt_and_baseline_failures_always_fail_acceptance(self):
+        skipped = dict(scenario="rtt_50ms", reason="netem unavailable")
+        for args in ([], ["--strict"]):
+            for name in ("required_rtt_missing", "baseline_failures"):
+                checker = verifier.Checker()
+                verifier.check_run_failures(checker, {"argv": args, name: [skipped]})
+                self.assertTrue(checker.errors, name)
+        checker = verifier.Checker()
+        verifier.check_run_failures(checker, {"argv": ["--allow-missing-rtt"], "required_rtt_missing": [],
+                                              "skipped": [skipped]})
+        self.assertFalse(checker.errors)
+
+    def test_verifier_honors_original_command_result(self):
+        for code in (0, 4, 5, 6):
+            checker = verifier.Checker()
+            verifier.check_run_failures(checker, {"run_exit_code": code, "argv": ["run"]})
+            self.assertEqual(bool(checker.errors), code != 0)
+
+    def test_discovery_failures_obey_strict_flag(self):
+        for args in ([], ["--strict"]):
+            checker = verifier.Checker()
+            verifier.check_run_failures(checker, {"argv": args, "discovery": {"failed_groups": ["hqc128"]}})
+            self.assertEqual(bool(checker.errors), bool(args))
+            self.assertEqual(bool(checker.warnings), not args)
+
+    def test_matching_peer_truncation_is_detected_by_process_counters(self):
+        meta = dict(run_id="test", profile="p", argv=["run", "--strict"])
+        details = dict(role="server", group="x25519", scenario="loop", warmup=1, handshakes=2,
+                       tcp_nodelay=True, total_connections=3, completed_connections=3, ok_connections=3,
+                       failed_connections=0)
+        proc = dict(run_id="test", profile="p", details=details, status="ok")
+        rows = [dict(record_type="sample", phase="measure" if i else "warmup",
+                     connection_index=i, ok=True) for i in range(3)]
+
+        def errors(samples):
+            c = verifier.Checker()
+            verifier.check_timing_process(c, "fixture", samples, proc, meta, "server", "x25519", "loop", True)
+            return c.errors
+
+        self.assertFalse(errors(rows))
+        self.assertIn("counters", str(errors(rows[:-1])))
+        self.assertIn("phase", str(errors([dict(rows[0], phase="measure"), *rows[1:]])))
+        self.assertIn("index", str(errors([*rows[:2], rows[1]])))
+        details["tcp_nodelay"] = False
+        self.assertIn("TCP policy", str(errors(rows)))
+
     def test_missing_ping_skips_loopback(self):
         ctx = load_context()
         with mock.patch.object(netem.shutil, "which", return_value=None):

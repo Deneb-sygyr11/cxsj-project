@@ -196,6 +196,7 @@ class E2ERunArtifacts(_E2EBase):
 
     def test_metadata_environment_toolchain_and_config_snapshots(self):
         meta = self.metadata
+        self.assertEqual(meta["run_exit_code"], self.proc.returncode)
         self.assertEqual(meta.get("profile"), support.DEFAULT_PROFILE)
         self.assertEqual(meta.get("data_class"), "development-validation")
         self.assertIs(meta.get("formal_data"), False)
@@ -689,6 +690,8 @@ class E2ERecomputation(_E2EBase):
         raw_after = {str(p.relative_to(copy_dir)): _sha256(p)
                      for p in (copy_dir / "raw").rglob("*") if p.is_file()}
         self.assertEqual(raw_before, raw_after, "analyze must not modify raw data")
+        self.assertEqual(support.read_json_strict(copy_dir / "metadata.json")["run_exit_code"],
+                         self.proc.returncode)
         regen = support.read_json_strict(copy_dir / "summary.json")
         self.assertEqual(regen.get("data_class"), "development-validation")
         self.assertIs(regen.get("formal_data"), False)

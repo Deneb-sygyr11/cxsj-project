@@ -296,6 +296,10 @@ def _write_and_analyze(
 
 def _finish_run(ctx, logger, run_dir, metadata, analysis, command, exit_code):
     """Seal the manifest only after the last write to logs/run.log."""
+    # Re-analysis refreshes the manifest. Keep the original command result
+    # with the measurements so regenerating a report cannot erase a failure.
+    metadata["run_exit_code"] = int(exit_code)
+    write_metadata(run_dir, metadata)
     logger.info(f"{command} run finished: exit {exit_code}")
     logger.close()
     build_manifest(
@@ -1201,7 +1205,7 @@ def _render_tls_summary(tls_result: Mapping[str, Any], run_dir: Path, exit_code:
                 lines.append(f"  - {g} [{sid}/{info.get('stage')}]: {str(info.get('reason'))[:180]}")
     runtime = tls_result.get("runtime_failures") or []
     if runtime:
-        lines.append(f"Runtime memory/probe failures: {len(runtime)}")
+        lines.append(f"TLS runtime failures: {len(runtime)}")
         for item in runtime:
             lines.append(f"  - {item.get('group')} [{item.get('scenario')}/{item.get('stage')}]: {str(item.get('reason'))[:180]}")
     lines.append(f"Exit code: {exit_code}")
@@ -1847,6 +1851,14 @@ def _render_run_summary(
             )
     else:
         lines.append("TLS: skipped")
+    runtime = (tls_result or {}).get("runtime_failures") or []
+    if runtime:
+        lines.append(f"TLS runtime failures ({len(runtime)}):")
+        for item in runtime[:10]:
+            lines.append(f"  - {item.get('group')} [{item.get('scenario')}/{item.get('stage')}]: "
+                         f"{str(item.get('reason'))[:180]}")
+        if len(runtime) > 10:
+            lines.append("  See metadata.json for the remaining failures.")
     if baseline_failed:
         lines.append("Baseline failures:")
         for b in baseline_failed:
