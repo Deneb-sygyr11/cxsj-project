@@ -140,7 +140,9 @@ typedef struct tls_opts_st {
     int handshakes;      /* measured */
     int warmup;          /* warmup */
     int total;           /* warmup + handshakes */
-    int timeout_ms;      /* TCP connect + TLS handshake socket timeout */
+    int timeout_ms;      /* TLS handshake socket timeout */
+    int connect_timeout_ms; /* client poll() timeout, defaults to timeout_ms */
+    int tcp_nodelay;     /* controlled on both endpoints, off by default */
     int idle_timeout_ms; /* server accept timeout */
     int memory_probe;
     int rss_trace;
@@ -1290,6 +1292,7 @@ static void sample_emit(FILE *out, const tls_opts *o, const char *role, tls_samp
     oj_str(out, s->error[0] != '\0' ? s->error : NULL);
 
     /* TLS timing */
+    fprintf(out, ",\"tcp_nodelay\":%s", o->tcp_nodelay ? "true" : "false");
     fputs(",\"tcp_connect_ns\":", out);
     oj_u64(out, is_client && s->has_tcp_connect, s->tcp_connect_ns);
     fputs(",\"tcp_connect_cpu_ns\":", out);
@@ -1492,6 +1495,9 @@ static char *build_details_json(const tls_opts *o, const run_summary *sum,
     jb_u64(&b, "ok_connections", (uint64_t)sum->ok, &first);
     jb_u64(&b, "failed_connections", (uint64_t)sum->failed, &first);
     jb_u64(&b, "timeout_ms", (uint64_t)o->timeout_ms, &first);
+    if (!o->is_server)
+        jb_u64(&b, "connect_timeout_ms", (uint64_t)o->connect_timeout_ms, &first);
+    jb_bool(&b, "tcp_nodelay", o->tcp_nodelay, &first);
     if (o->is_server)
         jb_u64(&b, "idle_timeout_ms", (uint64_t)o->idle_timeout_ms, &first);
     else
@@ -1667,13 +1673,18 @@ static int configure_tls_ctx(SSL_CTX *ctx, int is_server, const tls_opts *o,
 /* Network helpers                                                            */
 /* ------------------------------------------------------------------------- */
 
-static void set_socket_timeouts(int fd, int timeout_ms)
+static int configure_peer_socket(int fd, const tls_opts *o, char *err, size_t errlen)
 {
     struct timeval tv;
-    tv.tv_sec = timeout_ms / 1000;
-    tv.tv_usec = (timeout_ms % 1000) * 1000;
-    (void)setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-    (void)setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+    tv.tv_sec = o->timeout_ms / 1000;
+    tv.tv_usec = (o->timeout_ms % 1000) * 1000;
+    if (setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)) < 0
+        || setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv)) < 0
+        || setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &o->tcp_nodelay, sizeof(o->tcp_nodelay)) < 0) {
+        set_err(err, errlen, "setting TLS socket options: %s", strerror(errno));
+        return -1;
+    }
+    return 0;
 }
 
 static int create_listener(const struct sockaddr *sa, socklen_t salen, int *fd_out,
@@ -1750,10 +1761,11 @@ static int write_ready_file(const char *path, int port, char *err, size_t errlen
  * tcp_connect_cpu_ns around connect establishment only, then restores blocking
  * mode and applies SO_RCVTIMEO/SO_SNDTIMEO for the handshake.
  */
-static int tcp_connect(const struct sockaddr *sa, socklen_t salen, int timeout_ms,
+static int tcp_connect(const struct sockaddr *sa, socklen_t salen, const tls_opts *o,
                        int *fd_out, int *timed_out, uint64_t *connect_ns,
                        uint64_t *connect_cpu_ns, char *err, size_t errlen)
 {
+    int timeout_ms = o->connect_timeout_ms;
     int fd, flags, r, saved, pr, soerr = 0;
     socklen_t sl;
     struct pollfd pfd;
@@ -1834,19 +1846,22 @@ static int tcp_connect(const struct sockaddr *sa, socklen_t salen, int timeout_m
         close(fd);
         return -1;
     }
-    set_socket_timeouts(fd, timeout_ms);
+    if (configure_peer_socket(fd, o, err, errlen) != 0) {
+        close(fd);
+        return -1;
+    }
     *fd_out = fd;
     return 0;
 }
 
 /*
  * Wait for and accept one connection; idle_timeout_ms bounds the accept wait
- * and handshake_timeout_ms is applied as SO_RCVTIMEO/SO_SNDTIMEO on the
+ * and timeout_ms is applied as SO_RCVTIMEO/SO_SNDTIMEO on the
  * accepted socket so a stalled client cannot hang the server.
  */
-static int server_accept(int listen_fd, int idle_timeout_ms, int handshake_timeout_ms,
-                         int *timed_out, char *err, size_t errlen)
+static int server_accept(int listen_fd, const tls_opts *o, int *timed_out, char *err, size_t errlen)
 {
+    int idle_timeout_ms = o->idle_timeout_ms;
     struct pollfd pfd;
     int pr, fd;
     *timed_out = 0;
@@ -1873,7 +1888,10 @@ static int server_accept(int listen_fd, int idle_timeout_ms, int handshake_timeo
         set_err(err, errlen, "accept: %s", strerror(errno));
         return -1;
     }
-    set_socket_timeouts(fd, handshake_timeout_ms);
+    if (configure_peer_socket(fd, o, err, errlen) != 0) {
+        close(fd);
+        return -1;
+    }
     return fd;
 }
 
@@ -2316,7 +2334,7 @@ static void client_attempt(const tls_opts *o, runtime *rt, tls_sample *s)
     ms.client_supported_groups = -1;
     ms.server_key_shares = -1;
 
-    if (tcp_connect((const struct sockaddr *)&rt->addr, rt->addrlen, o->timeout_ms, &fd,
+    if (tcp_connect((const struct sockaddr *)&rt->addr, rt->addrlen, o, &fd,
                     &timed_out, &tcp_ns, &tcp_cpu_ns, err, sizeof(err)) != 0) {
         s->has_tcp_connect = 1;
         s->tcp_connect_ns = tcp_ns;
@@ -2886,8 +2904,7 @@ static int run_peer(const tls_opts *o, int argc, char **argv)
             int fd;
             uint64_t t_accept;
             sample_init(&s, o, i);
-            fd = server_accept(rt.listen_fd, o->idle_timeout_ms, o->timeout_ms,
-                               &timed_out, aerr, sizeof(aerr));
+            fd = server_accept(rt.listen_fd, o, &timed_out, aerr, sizeof(aerr));
             if (fd < 0) {
                 int j;
                 s.status = timed_out ? "timeout" : "accept_failed";
@@ -3210,15 +3227,16 @@ static void print_usage(FILE *f)
         "                   [--bind-host HOST] [--handshakes N] [--warmup W]\n"
         "                   [--timeout-ms MS] [--idle-timeout-ms MS] [--ready-file PATH]\n"
         "                   [--jsonl PATH] [--process-json PATH] [--memory-probe]\n"
-        "                   [--rss-trace] [--provider-path DIR] [--allow-subnet CIDR]...\n"
+        "                   [--tcp-nodelay] [--rss-trace] [--provider-path DIR] [--allow-subnet CIDR]...\n"
         "                   [--scenario ID] [--algorithm NAME] [--family F]\n"
         "                   [--category C] [--classical-component NAME]\n"
         "                   [--run-id ID] [--profile P] [--environment-class C]\n"
         "                   [--tool-version T] [--bytes-scope auto|wire|messages]\n"
         "  tls_bench client --group G --cert FILE --host HOST --port PORT\n"
+        "                   [--connect-timeout-ms MS]\n"
         "                   [--handshakes N] [--warmup W] [--timeout-ms MS]\n"
         "                   [--jsonl PATH] [--process-json PATH] [--memory-probe]\n"
-        "                   [--rss-trace] [--provider-path DIR] [--allow-subnet CIDR]...\n"
+        "                   [--tcp-nodelay] [--rss-trace] [--provider-path DIR] [--allow-subnet CIDR]...\n"
         "                   [--scenario ID] [--algorithm NAME] [--family F]\n"
         "                   [--category C] [--classical-component NAME]\n"
         "                   [--run-id ID] [--profile P] [--environment-class C]\n"
@@ -3331,6 +3349,10 @@ static int parse_peer_args(int argc, char **argv, tls_opts *o)
             o->memory_probe = 1;
             continue;
         }
+        if (strcmp(a, "--tcp-nodelay") == 0) {
+            o->tcp_nodelay = 1;
+            continue;
+        }
         if (strcmp(a, "--rss-trace") == 0) {
             o->rss_trace = 1;
             continue;
@@ -3367,6 +3389,12 @@ static int parse_peer_args(int argc, char **argv, tls_opts *o)
             if ((v = opt_value(argc, argv, &i)) == NULL
                 || parse_uint_opt(v, &o->warmup, 0, TLS_MAX_CONNECTIONS) != 0) {
                 fprintf(stderr, "tls_bench: invalid --warmup value\n");
+                return -1;
+            }
+        } else if (!o->is_server && opt_is(a, "--connect-timeout-ms")) {
+            if ((v = opt_value(argc, argv, &i)) == NULL
+                || parse_uint_opt(v, &o->connect_timeout_ms, 1, TLS_MAX_TIMEOUT_MS) != 0) {
+                fprintf(stderr, "tls_bench: invalid --connect-timeout-ms value\n");
                 return -1;
             }
         } else if (opt_is(a, "--timeout-ms")) {
@@ -3545,6 +3573,8 @@ static int parse_peer_args(int argc, char **argv, tls_opts *o)
                 TLS_MAX_CONNECTIONS);
         return -1;
     }
+    if (!o->connect_timeout_ms)
+        o->connect_timeout_ms = o->timeout_ms;
     o->total = o->handshakes + o->warmup;
     return 0;
 }

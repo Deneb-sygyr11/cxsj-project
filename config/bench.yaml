@@ -102,6 +102,8 @@ tls:
   warmup: 2
   iterations: 15
   time_budget_s: 20.0
+  # Explicitly control Nagle on both peers. False preserves the original runs.
+  tcp_nodelay: false
   connect_timeout_ms: 5000
   handshake_timeout_ms: 5000
   server_ready_timeout_s: 20
@@ -183,13 +185,10 @@ analysis:
   # large_message/extra_rtt and must not receive a finite slowdown ratio).
   # A scenario whose measured RTT is >= min_measured_rtt_ms is checked:
   # observed_rtts = median(client TLS handshake duration) / measured mean RTT.
-  # If observed_rtts > threshold, the handshake completed but needed extra
-  # RTT(s); scenario/group status becomes "large_message", the transport
-  # classification is recorded (observed_rtts, bytes, segments), and finite
-  # S_* ratios are not computed for that scenario. At 0 ms RTT the measured
-  # RTT (~0.03 ms) makes this test inapplicable, so 0 ms slowdowns remain
-  # valid even for large-message groups. HRR is separately forbidden and
-  # never valid (hrr must be 0).
+  # A value above the threshold flags a completed handshake as "large_message"
+  # and suppresses finite S_* ratios for that scenario. This heuristic includes
+  # CPU and scheduling time. It cannot identify the cause or count round trips.
+  # No measured RTT means no classification. HRR is independently excluded.
   extra_rtt:
     enabled: true
     min_measured_rtt_ms: 5.0
@@ -200,11 +199,8 @@ analysis:
     # so 1.5 separates the two clusters cleanly. Recorded values are retained
     # in summary.json for audit/recompute.
     note: >-
-      Observed multi-RTT at the 50 ms scenario is correlated with large TLS
-      handshake flights (ClientHello/ServerHello key shares and certificate
-      flight); all affected handshakes completed with TLS 1.3, no HRR, one
-      supported group and one key share. They are classified large_message /
-      extra RTT and excluded from finite slowdown ratios at that scenario.
+      Compare client handshake duration to measured RTT. Retain raw values
+      even when the extra RTT heuristic suppresses the slowdown ratios.
   # Default slowdown formulas. Raw T/CPU/bytes are always retained so other
   # definitions can be added/recomputed without rerunning.
   slowdown_formulas:

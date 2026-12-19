@@ -79,6 +79,11 @@ die() {
 }
 
 while [ $# -gt 0 ]; do
+    # A failed 'shift 2' with a missing value would otherwise loop forever.
+    case "$1" in
+        --server-ns|--client-ns|--server-veth|--client-veth|--server-cidr|--client-cidr|--delay-ms|--count|--interval|--target|--log)
+            [ "$#" -ge 2 ] && [ -n "$2" ] && [[ "$2" != --* ]] || die 2 "$1 requires a value" ;;
+    esac
     case "$1" in
         --server-ns) SERVER_NS="${2:-}"; shift 2 ;;
         --server-ns=*) SERVER_NS="${1#*=}"; shift ;;
@@ -146,23 +151,22 @@ setup_fail() {
     code="$(err_code "$out")"
     log "$label failed (rc=$rc, reason=$reason): $out"
     printf 'FAILED %s rc=%s reason=%s detail=%s\n' "$label" "$rc" "$reason" "$out"
-    cleanup_stale
+    cleanup_created
     return "$code"
 }
 
 ns_exists() {
-    ip netns list 2>/dev/null | awk '{print $1}' | grep -qx "$1"
+    ip netns list 2>/dev/null | awk '{print $1}' | grep -Fqx -- "$1"
 }
 
-cleanup_stale() {
-    local ns
-    for ns in "$SERVER_NS" "$CLIENT_NS"; do
-        if ns_exists "$ns"; then
-            ip netns del "$ns" >/dev/null 2>&1 || true
-        fi
-    done
-    ip link del "$SERVER_VETH" >/dev/null 2>&1 || true
-    ip link del "$CLIENT_VETH" >/dev/null 2>&1 || true
+# Roll back only resources acquired by this setup attempt. A second run may
+# use the same names. It must not tear down the first run's measurement.
+cleanup_created() {
+    if [ "$created_server" = 1 ]; then ip netns del "$SERVER_NS" >/dev/null 2>&1 || true; fi
+    if [ "$created_client" = 1 ]; then ip netns del "$CLIENT_NS" >/dev/null 2>&1 || true; fi
+    if [ "$created_pair" = 1 ]; then
+        ip link del "$SERVER_VETH" >/dev/null 2>&1 || true
+    fi
 }
 
 do_setup() {
@@ -172,8 +176,7 @@ do_setup() {
         printf 'FAILED setup rc=10 reason=permission_denied detail=not root\n'
         return 10
     fi
-    cleanup_stale
-
+    local created_server=0 created_client=0 created_pair=0
     local out rc
     # 1. namespaces
     out="$(ip netns add "$SERVER_NS" 2>&1)"; rc=$?
@@ -181,12 +184,14 @@ do_setup() {
         setup_fail "setup_netns($SERVER_NS)" "$rc" "$out"
         return $?
     fi
+    created_server=1
     out="$(ip netns add "$CLIENT_NS" 2>&1)"; rc=$?
     if [ $rc -ne 0 ]; then
-        ip netns del "$SERVER_NS" >/dev/null 2>&1 || true
         setup_fail "setup_netns($CLIENT_NS)" "$rc" "$out"
         return $?
     fi
+
+    created_client=1
 
     # 2. veth pair
     out="$(ip link add "$SERVER_VETH" type veth peer name "$CLIENT_VETH" 2>&1)"; rc=$?
@@ -194,6 +199,7 @@ do_setup() {
         setup_fail "setup_veth" "$rc" "$out"
         return $?
     fi
+    created_pair=1
     out="$(ip link set "$SERVER_VETH" netns "$SERVER_NS" 2>&1)"; rc=$?
     if [ $rc -ne 0 ]; then setup_fail "move_veth($SERVER_NS)" "$rc" "$out"; return $?; fi
     out="$(ip link set "$CLIENT_VETH" netns "$CLIENT_NS" 2>&1)"; rc=$?
@@ -230,7 +236,7 @@ do_setup() {
         if ! ip netns exec "$CLIENT_NS" ping -c 1 -W 3 "$TARGET" >/dev/null 2>&1; then
             log "verification ping from $CLIENT_NS to $TARGET failed"
             printf 'FAILED verify_ping reason=setup_failed detail=ping from %s to %s failed\n' "$CLIENT_NS" "$TARGET"
-            cleanup_stale
+            cleanup_created
             return 12
         fi
     else
@@ -248,8 +254,7 @@ do_teardown() {
     for attempt in 1 2 3; do
         ip netns del "$SERVER_NS" >/dev/null 2>&1 || true
         ip netns del "$CLIENT_NS" >/dev/null 2>&1 || true
-        ip link del "$SERVER_VETH" >/dev/null 2>&1 || true
-        ip link del "$CLIENT_VETH" >/dev/null 2>&1 || true
+        # Removing the namespaces also removes their veth pair. Leave host links alone.
         if ! ns_exists "$SERVER_NS" && ! ns_exists "$CLIENT_NS"; then
             printf 'OK netem teardown: namespaces %s/%s removed\n' "$SERVER_NS" "$CLIENT_NS"
             return 0

@@ -291,6 +291,13 @@ class InvalidPairExclusion(_InvariantBase):
         failures = [f for f in summary["tls"]["failures"] if f.get("group") == KYBER and f.get("connection_index") == 1]
         self.assertEqual(failures[0].get("category"), "other")
 
+    def test_mismatched_socket_policies_are_excluded(self):
+        def mismatch(rec, role):
+            rec["tcp_nodelay"] = role == "client"
+            return rec
+
+        self._inject("tcp_mismatch", mismatch, _errs(other=1))
+
     def test_cipher_check_failure_is_excluded(self):
         def bad_cipher(rec, role):
             checks = dict(rec.get("checks") or {})
@@ -496,6 +503,21 @@ class ExtraRttLargeMessage(_InvariantBase):
             return rec
 
         self.rewrite(path, apply)
+
+    def test_no_classification_from_configured_or_unmeasured_rtt(self):
+        for idx, actual in enumerate(({}, {"measured": False, "mean_ms": 50})):
+            with self.subTest(actual=actual):
+                run_dir = self.new_run(f"missing_rtt_{idx}")
+                self.mutate_50ms_client_durations(run_dir, KYBER, self.DURATIONS)
+                path = run_dir / "metadata.json"
+                meta = json.loads(path.read_text(encoding="utf-8"))
+                meta["rtt"]["rtt_50ms"]["actual"] = actual
+                path.write_text(json.dumps(meta), encoding="utf-8")
+                sc = self.scenario(self.analyze(run_dir), KYBER, "rtt_50ms")
+                self.assertIsNone(sc["observed_rtts"])
+                self.assertIs(sc["extra_rtt"]["applicable"], False)
+                self.assertIsNone(sc["extra_rtt"]["measured_rtt_ms"])
+                self.assertIn("unavailable", sc["extra_rtt"]["reason"])
 
     def test_large_message_classified_with_no_finite_slowdowns(self):
         import csv

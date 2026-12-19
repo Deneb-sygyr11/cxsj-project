@@ -530,13 +530,13 @@ def validate_bench_config(ctx: ConfigContext) -> None:
             errs.append(f"tls.{key}: must be a non-negative integer")
     if "iterations" in tls and isinstance(tls["iterations"], int) and tls["iterations"] < 1:
         errs.append("tls.iterations: must be >= 1")
-    if "handshake_timeout_ms" in tls and not _positive_number(tls["handshake_timeout_ms"]):
-        errs.append("tls.handshake_timeout_ms: must be a positive number")
-    if "connect_timeout_ms" in tls and not _positive_number(tls["connect_timeout_ms"]):
-        errs.append("tls.connect_timeout_ms: must be a positive number")
-    for key in ("server_ready_timeout_s", "server_idle_timeout_ms"):
-        if key in tls and not _positive_number(tls[key]):
-            errs.append(f"tls.{key}: must be a positive number")
+    if "tcp_nodelay" in tls and not isinstance(tls["tcp_nodelay"], bool):
+        errs.append("tls.tcp_nodelay: must be a boolean")
+    for key in ("connect_timeout_ms", "handshake_timeout_ms", "server_idle_timeout_ms"):
+        if key in tls and not (type(tls[key]) is int and 1 <= tls[key] <= 3600000):
+            errs.append(f"tls.{key}: must be an integer from 1 to 3600000")
+    if "server_ready_timeout_s" in tls and not _positive_number(tls["server_ready_timeout_s"]):
+        errs.append("tls.server_ready_timeout_s: must be a positive number")
 
     scenarios = tls.get("rtt_scenarios")
     if not isinstance(scenarios, list) or not scenarios:

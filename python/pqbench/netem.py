@@ -8,6 +8,7 @@ scenario is marked ``skipped`` with an explicit reason and no RTT is invented.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 from pathlib import Path
@@ -192,6 +193,8 @@ def prepare_scenario(
     tolerance = scenario.get("tolerance_ms")
     ping_count = int(scenario.get("ping_count", 10) or 10)
     ping_interval = scenario.get("ping_interval_s", 0.2)
+    # iputils localizes both labels and decimal separators.
+    ping_env = dict(os.environ, LC_ALL="C")
 
     if mode == "loopback":
         target = str(scenario.get("client_host") or scenario.get("bind_host"))
@@ -205,7 +208,7 @@ def prepare_scenario(
             warnings.append("loopback RTT not measured: ping binary not found")
         else:
             command = [ping_bin, "-c", str(ping_count), "-i", str(ping_interval), "-W", "2", target]
-            res = run_capture(command, timeout=max(15.0, ping_count * float(ping_interval or 0.2) + 10.0))
+            res = run_capture(command, env=ping_env, timeout=max(15.0, ping_count * float(ping_interval or 0.2) + 10.0))
             text = (res.get("stdout") or "") + (res.get("stderr") or "")
             ping_log_path.write_text(
                 f"$ {' '.join(command)}\n# exit_code={res['exit_code']}\n{text}",
@@ -217,7 +220,11 @@ def prepare_scenario(
             if not parsed.get("measured"):
                 warnings.append(f"loopback RTT measurement failed: {parsed.get('error')}")
         rtt = _rtt_block(parsed, scenario=scenario, raw_log=ping_log_rel, command=command, packets_expected=ping_count)
+        status = "ok" if rtt["measured"] else "skipped"
+        reason = None if rtt["measured"] else rtt["error"]
         raw_payload = {
+            "status": status,
+            "reason": reason,
             "schema_version": "1.0",
             "record_type": "rtt_measurement",
             "scenario": scenario_id,
@@ -231,8 +238,8 @@ def prepare_scenario(
         return _build_scenario_runtime(
             ctx,
             scenario,
-            status="ok",
-            reason=None,
+            status=status,
+            reason=reason,
             rtt_block=rtt,
             raw_rtt=raw_rel,
             ping_log=ping_log_rel,
@@ -401,7 +408,7 @@ def prepare_scenario(
         "--log",
         str(setup_log_path),
     ]
-    ping = run_capture(ping_args, timeout=max(20.0, ping_count * float(ping_interval or 0.2) + 15.0))
+    ping = run_capture(ping_args, env=ping_env, timeout=max(20.0, ping_count * float(ping_interval or 0.2) + 15.0))
     ping_text = (ping.get("stdout") or "") + (ping.get("stderr") or "")
     ping_log_rel = f"logs/ping_{scenario_id}.log"
     ping_log_path = logs_dir / f"ping_{scenario_id}.log"
@@ -426,6 +433,15 @@ def prepare_scenario(
             f"scenario {scenario_id}: measured mean RTT {rtt.get('mean_ms')} ms outside configured "
             f"{configured} ms +/- {tolerance} ms (recorded, not adjusted)"
         )
+    status = "ok" if rtt["measured"] else "skipped"
+    reason = None if rtt["measured"] else rtt["error"]
+    # The runner only tears down runnable scenarios. A successful setup with a
+    # failed ping must therefore be unwound here.
+    teardown = None
+    if not rtt["measured"] or not keep_netem:
+        teardown = teardown_scenario(ctx, scenario, run_dir, log_dir=log_dir)
+        if not teardown.get("ok"):
+            warnings.append(f"netem teardown failed: {teardown.get('error') or teardown.get('reason')}")
     raw_rel = _write_rtt_raw(
         run_dir,
         scenario_id,
@@ -434,7 +450,8 @@ def prepare_scenario(
             "record_type": "rtt_measurement",
             "scenario": scenario_id,
             "mode": mode,
-            "status": "ok",
+            "status": status,
+            "reason": reason,
             "measured_at_utc": iso_utc(),
             "target": target,
             "netns": netns_meta,
@@ -448,8 +465,9 @@ def prepare_scenario(
     return _build_scenario_runtime(
         ctx,
         scenario,
-        status="ok",
-        reason=None,
+        status=status,
+        reason=reason,
+        teardown_log=(teardown or {}).get("log"),
         rtt_block=rtt,
         raw_rtt=raw_rel,
         ping_log=ping_log_rel,

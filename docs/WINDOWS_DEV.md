@@ -1,5 +1,11 @@
 # Windows development guide (WSL2 / Docker)
 
+New Windows checkouts keep Linux scripts and source files in LF format via
+`.gitattributes`. The `results/` tree is exempt from line-ending conversion
+so that byte counts and SHA-256 digests survive a checkout. For an older
+CRLF checkout, use a fresh clone in WSL or a clean worktree. Preserve local
+edits before replacing files. Avoid running `dos2unix` on run evidence.
+
 This guide covers working on and running the PQ KEM TLS benchmark platform
 from a Windows machine. The benchmark is a **Linux x86_64** workload:
 

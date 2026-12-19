@@ -606,9 +606,11 @@ build.
   `openssl-3.2.0-alpha2.tar.gz`, `liboqs-0.7.2.tar.gz`,
   `oqs-provider-0.4.0.tar.gz`.
 - **Offline rebuild:** if the sources/tarballs are already present, run with
-  `--no-download` (and optionally `--src-dir`/`--downloads-dir`). Existing git
-  source trees must be at the pinned commit; `--reset-sources` checks out the
-  pinned commit. The script never silently switches versions.
+  `--no-download` (and optionally `--src-dir`/`--downloads-dir`). If the source
+  directory is missing, the script verifies the pinned SHA-256 of the local
+  archive before extraction. Missing and corrupt archives fail offline.
+  An existing git checkout must already contain the pinned commit locally.
+  `--reset-sources` can select it without fetching.
 - **Air-gapped hosts:** copy the repository plus the three source trees or
   tarballs (and, if needed, pre-installed apt packages) to the target host,
   point `--src-dir`/`--downloads-dir` at them and use `--no-download`. A
@@ -773,10 +775,12 @@ the scenario is required (`--require-rtt` or `required: true` in
 `config/bench.yaml`, or you explicitly selected it) the run exits **6**.
 Never fake RTT: the actual RTT is measured with ping in the client netns and
 recorded. To enable it, run with `sudo -E ./pqbench ...` (preserve the
-environment) or grant `CAP_NET_ADMIN`. Stale namespaces/qdiscs from an
-interrupted run are cleaned up by `scripts/netem_env.sh` teardown / next setup;
-see `logs/netem_setup.log` and `logs/netem_teardown.log` in the run dir. A
-`ping` or `tc` binary missing gives the same skipped/exit-6 path.
+environment) or grant `CAP_NET_ADMIN`. Setup refuses to replace an existing namespace or
+veth. Check `scripts/netem_env.sh status` and the setup/teardown logs. If an
+interrupted run left its namespaces behind, confirm they are idle and owned
+by that run before using `scripts/netem_env.sh teardown` with its original
+names. An unavailable measurement (including a failed or unparseable ping
+on loopback) follows the skipped/exit-6 path for the affected scenario.
 
 ### 12.8 CPU affinity warnings
 

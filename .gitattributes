@@ -1,0 +1,5 @@
+# Linux/WSL entry points and source snapshots must survive Windows checkouts.
+* text=auto eol=lf
+*.png binary
+# Evidence is byte-for-byte, including SHA-256 manifests and binary figures.
+results/** -text
